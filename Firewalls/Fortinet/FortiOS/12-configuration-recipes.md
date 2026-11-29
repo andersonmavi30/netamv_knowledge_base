@@ -247,3 +247,27 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Not lab-verified.
+
+## 10. Add a static route through the IPsec virtual interface
+
+**Goal:** Route the branch subnet through the route-based IPsec interface.
+
+**Steps (CLI):**
+
+```text
+config router static
+    edit 0
+        set dst 10.20.20.0 255.255.255.0
+        set device "VPN-LAB-BRANCH"
+        set comment "Route lab remote network over IPsec"
+    next
+end
+```
+
+- **Arguments:** `edit 0`: create new route; `dst`: remote subnet; `device`: virtual tunnel interface; omit `gateway` for this route-based example.
+- **Use case:** Provide an explicit route to the peer subnet when auto-route is disabled or not used.
+- **Verification:** `get router info routing-table all`
+- **Caution:** Example IPs are documentation placeholders. The peer must be configured symmetrically, with an authorized strong secret; verify WAN reachability, subnet overlap and policy precedence. Restrict `ALL` services in production.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.

@@ -247,3 +247,27 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Pendiente de validación en laboratorio.
+
+## 10. Agregar ruta estática por la interfaz virtual IPsec
+
+**Objetivo:** Enrutar la subred de la sucursal por la interfaz IPsec route-based.
+
+**Pasos (CLI):**
+
+```text
+config router static
+    edit 0
+        set dst 10.20.20.0 255.255.255.0
+        set device "VPN-LAB-BRANCH"
+        set comment "Route lab remote network over IPsec"
+    next
+end
+```
+
+- **Parámetros:** `edit 0`: nueva ruta; `dst`: red remota; `device`: interfaz virtual IPsec; omitir `gateway` en este ejemplo route-based.
+- **Caso de uso:** Establecer ruta explícita a la red remota cuando no se usa creación automática de rutas.
+- **Verificación:** `get router info routing-table all`
+- **Precaución:** Las IP son ejemplos reservados para documentación. El peer requiere configuración simétrica y una clave fuerte autorizada; revisar WAN, redes solapadas y orden de políticas. Restringir `ALL` en producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
