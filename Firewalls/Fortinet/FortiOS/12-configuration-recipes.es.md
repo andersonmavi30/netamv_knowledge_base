@@ -192,3 +192,30 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Pendiente de validación en laboratorio.
+
+## 8. Configurar fase 1 de VPN IPsec route-based (IKEv2)
+
+**Objetivo:** Definir el extremo IKEv2 y parámetros criptográficos para un peer remoto estático.
+
+**Pasos (CLI):**
+
+```text
+config vpn ipsec phase1-interface
+    edit "VPN-LAB-BRANCH"
+        set interface "port1"
+        set ike-version 2
+        set remote-gw 203.0.113.2
+        set proposal aes256-sha256
+        set dhgrp 14
+        set psksecret "REPLACE_WITH_A_STRONG_UNIQUE_PSK"
+    next
+end
+```
+
+- **Parámetros:** `interface`: WAN física; `ike-version 2`: IKEv2; `remote-gw`: IP del peer; `proposal`: cifrado/integridad; `dhgrp`: grupo Diffie–Hellman; `psksecret`: secreto compartido.
+- **Caso de uso:** Preparar un enlace de laboratorio con IKE compatible en ambos extremos.
+- **Verificación:** `show vpn ipsec phase1-interface VPN-LAB-BRANCH`
+- **Precaución:** Las IP son ejemplos reservados para documentación. El peer requiere configuración simétrica y una clave fuerte autorizada; revisar WAN, redes solapadas y orden de políticas. Restringir `ALL` en producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.

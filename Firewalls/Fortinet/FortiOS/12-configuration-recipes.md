@@ -192,3 +192,30 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Not lab-verified.
+
+## 8. Configure route-based IPsec VPN phase 1 (IKEv2)
+
+**Goal:** Define the IKEv2 tunnel endpoint and cryptographic parameters for a static remote peer.
+
+**Steps (CLI):**
+
+```text
+config vpn ipsec phase1-interface
+    edit "VPN-LAB-BRANCH"
+        set interface "port1"
+        set ike-version 2
+        set remote-gw 203.0.113.2
+        set proposal aes256-sha256
+        set dhgrp 14
+        set psksecret "REPLACE_WITH_A_STRONG_UNIQUE_PSK"
+    next
+end
+```
+
+- **Arguments:** `interface`: physical WAN; `ike-version 2`: IKEv2; `remote-gw`: peer public IP; `proposal`: encryption/integrity; `dhgrp`: Diffie–Hellman; `psksecret`: shared secret.
+- **Use case:** Prepare a lab connection with the same IKE settings at both ends.
+- **Verification:** `show vpn ipsec phase1-interface VPN-LAB-BRANCH`
+- **Caution:** Example IPs are documentation placeholders. The peer must be configured symmetrically, with an authorized strong secret; verify WAN reachability, subnet overlap and policy precedence. Restrict `ALL` services in production.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
