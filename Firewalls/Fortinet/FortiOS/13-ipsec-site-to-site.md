@@ -336,3 +336,22 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Not lab-verified. Capture only authorized traffic; stop running diagnostics after use.
+
+## Step 14 — Verify S2S tunnel and diagnose common problems
+
+- **Goal:** Validate IKE/ESP SAs, selectors, static routes and test flow visibility on each device.
+- **Run on:** both FortiGates
+
+```text
+get vpn ipsec tunnel summary
+diagnose vpn tunnel list
+get router info routing-table all
+diagnose sniffer packet any 'host 10.10.10.10 and host 10.20.20.10' 4 10 a
+```
+
+- **Arguments:** `get vpn ipsec tunnel summary`: condensed tunnel state; `diagnose vpn tunnel list`: phase2/selectors and counters; `get router info routing-table all`: active routes; `diagnose sniffer packet`: capture packets; `any`: all interfaces; filter: test hosts; `4`: packet detail level; `10`: up to ten packets; `a`: absolute timestamp.
+- **Verification:** `get vpn ipsec tunnel summary`
+- **Use case:** Generate an authorized PING/HTTPS flow between reachable test hosts, checking host firewalls and return routes. If down: examine peer WAN/UDP 500/4500, PSK, proposals, selectors and policy order; captures can contain sensitive data.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified. Capture only authorized traffic; stop running diagnostics after use.

@@ -336,3 +336,22 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Pendiente de validación en laboratorio. Capturar solo tráfico autorizado y detener los diagnósticos al terminar.
+
+## Paso 14 — Validar túnel S2S y diagnosticar problemas comunes
+
+- **Objetivo:** Validar SA IKE/ESP, selectores, rutas y visibilidad de tráfico en ambos equipos.
+- **Ejecutar en:** ambos FortiGate
+
+```text
+get vpn ipsec tunnel summary
+diagnose vpn tunnel list
+get router info routing-table all
+diagnose sniffer packet any 'host 10.10.10.10 and host 10.20.20.10' 4 10 a
+```
+
+- **Parámetros:** `get vpn ipsec tunnel summary`: estado resumido; `diagnose vpn tunnel list`: fase 2 y contadores; `get router info routing-table all`: rutas; `diagnose sniffer packet`: captura; `any`: interfaces; filtro: hosts de prueba; `4`: detalle; `10`: diez paquetes; `a`: tiempo absoluto.
+- **Verificación:** `get vpn ipsec tunnel summary`
+- **Caso de uso:** Generar PING/HTTPS autorizado entre hosts de prueba; revisar firewall local y rutas de retorno. Si falla: WAN peer/UDP 500/4500, PSK, propuestas, selectores y prioridad de reglas; la captura puede incluir datos sensibles.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio. Capturar solo tráfico autorizado y detener los diagnósticos al terminar.
