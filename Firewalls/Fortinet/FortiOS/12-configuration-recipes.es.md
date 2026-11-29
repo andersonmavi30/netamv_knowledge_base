@@ -77,3 +77,34 @@ end
 
 > Pendiente de validación en laboratorio.
 
+
+## 4. Crear una política de LAN a WAN
+
+**Objetivo:** Permitir HTTPS/DNS desde LAN a WAN aplicando SNAT con la IP de interfaz.
+
+**Pasos (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-LAN-TO-WAN"
+        set srcintf "port2"
+        set dstintf "port1"
+        set srcaddr "LAB-LOCAL"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "HTTPS" "DNS"
+        set nat enable
+        set logtraffic all
+    next
+end
+```
+
+- **Parámetros:** `edit 0`: nuevo ID de política; `srcintf/dstintf`: sentido; `srcaddr/dstaddr`: objetos; `service`: protocolos autorizados; `nat`: SNAT de interfaz; `logtraffic`: registros.
+- **Caso de uso:** Permitir salida controlada a internet desde la LAN del laboratorio.
+- **Verificación:** `show firewall policy` — Revisar la entrada y el ID asignado.
+- **Precaución:** Adaptar interfaces y redes alcanzables. El orden de políticas y el SNAT centralizado pueden cambiar el comportamiento. Revisar impactos antes de producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.

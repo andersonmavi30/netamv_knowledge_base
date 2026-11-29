@@ -77,3 +77,34 @@ end
 
 > Not lab-verified.
 
+
+## 4. Create a LAN-to-WAN firewall policy
+
+**Goal:** Allow controlled HTTPS/DNS traffic from an internal LAN to the WAN with interface-address SNAT.
+
+**Steps (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-LAN-TO-WAN"
+        set srcintf "port2"
+        set dstintf "port1"
+        set srcaddr "LAB-LOCAL"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "HTTPS" "DNS"
+        set nat enable
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `edit 0`: create a new policy ID; `srcintf/dstintf`: traffic direction; `srcaddr/dstaddr`: address objects; `service`: allowed applications/ports; `nat`: interface SNAT; `logtraffic`: logging.
+- **Use case:** Offer controlled internet egress to the local lab network.
+- **Verification:** `show firewall policy` — Inspect the new entry and its actual ID.
+- **Caution:** Examples require real interface names and reachable networks. Existing policy order and central SNAT mode may alter behavior. Check route/policy impact before any live change.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
