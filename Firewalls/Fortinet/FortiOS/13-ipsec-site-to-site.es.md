@@ -72,3 +72,29 @@ end
 
 > Pendiente de validación en laboratorio; revisar versión y configuración existente.
 
+
+## Paso 4 — Configurar fase 1 IKEv2 en sede
+
+- **Objetivo:** Crear el peer IKE de sede y desactivar rutas automáticas para instalar una ruta explícita.
+- **Ejecutar en:** FortiGate sede principal
+
+```text
+config vpn ipsec phase1-interface
+    edit "S2S-HQ-BR"
+        set interface "port1"
+        set ike-version 2
+        set remote-gw 203.0.113.20
+        set proposal aes256-sha256
+        set dhgrp 14
+        set add-route disable
+        set psksecret "REPLACE_WITH_PRIVATE_PSK"
+    next
+end
+```
+
+- **Parámetros:** `interface`: WAN; `ike-version 2`: IKEv2; `remote-gw`: WAN sucursal; `proposal`: cifrado/integridad IKE; `dhgrp`: grupo DH; `add-route disable`: ruta manual; `psksecret`: clave compartida.
+- **Verificación:** `show vpn ipsec phase1-interface S2S-HQ-BR`
+- **Caso de uso:** Usar la misma PSK fuerte en sucursal y confirmar IP/algoritmos.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; adaptar claves, interfaces WAN e IP a cada sede.

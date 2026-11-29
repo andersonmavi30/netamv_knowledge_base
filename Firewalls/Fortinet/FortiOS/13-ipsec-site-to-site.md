@@ -72,3 +72,29 @@ end
 
 > Not lab-verified; check exact FortiOS release and existing configuration.
 
+
+## Step 4 — Configure IKEv2 phase 1 at HQ
+
+- **Goal:** Create HQ's route-based IKE peer; turn off automatic routes because the guide installs an explicit route.
+- **Run on:** HQ FortiGate
+
+```text
+config vpn ipsec phase1-interface
+    edit "S2S-HQ-BR"
+        set interface "port1"
+        set ike-version 2
+        set remote-gw 203.0.113.20
+        set proposal aes256-sha256
+        set dhgrp 14
+        set add-route disable
+        set psksecret "REPLACE_WITH_PRIVATE_PSK"
+    next
+end
+```
+
+- **Arguments:** `interface`: WAN; `ike-version 2`: IKEv2; `remote-gw`: branch WAN; `proposal`: IKE encryption/integrity; `dhgrp`: key exchange group; `add-route disable`: use manual route; `psksecret`: shared key.
+- **Verification:** `show vpn ipsec phase1-interface S2S-HQ-BR`
+- **Use case:** Use an identical strong PSK on the branch and confirm peer IP/crypto match.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; change secrets, WAN interfaces and IPs for the real site.
