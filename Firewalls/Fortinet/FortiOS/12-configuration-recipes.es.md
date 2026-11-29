@@ -31,3 +31,26 @@ end
 
 > Pendiente de validación en laboratorio.
 
+## 2. Crear el objeto IPv4 remoto
+
+**Objetivo:** Crear el objeto de red destino para una VPN IPsec site-to-site.
+
+**Pasos (CLI):**
+
+```text
+config firewall address
+    edit "LAB-REMOTE"
+        set subnet 10.20.20.0 255.255.255.0
+        set comment "Remote VPN laboratory network"
+    next
+end
+```
+
+- **Parámetros:** `edit`: nombre del objeto; `set subnet`: red remota y máscara; `next/end`: guardar.
+- **Caso de uso:** Usar la subred remota en reglas de VPN entrantes y salientes.
+- **Verificación:** `show firewall address LAB-REMOTE`
+- **Precaución:** Confirmar nombres, VDOM y referencias previas; no sobrescribir configuraciones de producción sin revisar.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+

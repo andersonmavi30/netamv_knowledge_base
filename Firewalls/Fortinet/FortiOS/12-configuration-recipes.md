@@ -31,3 +31,26 @@ end
 
 > Not lab-verified.
 
+## 2. Create the remote IPv4 address object
+
+**Goal:** Create the destination subnet object for a site-to-site IPsec VPN.
+
+**Steps (CLI):**
+
+```text
+config firewall address
+    edit "LAB-REMOTE"
+        set subnet 10.20.20.0 255.255.255.0
+        set comment "Remote VPN laboratory network"
+    next
+end
+```
+
+- **Arguments:** `edit`: object name; `set subnet`: remote network and mask; `next/end`: save.
+- **Use case:** Match the remote subnet in outbound and inbound VPN rules.
+- **Verification:** `show firewall address LAB-REMOTE`
+- **Caution:** Confirm object names, VDOM scope and pre-existing references; never overwrite live settings blindly.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
