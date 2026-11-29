@@ -28,3 +28,25 @@ get vpn ipsec tunnel summary
 
 > Not lab-verified; check exact FortiOS release and existing configuration.
 
+## Step 2 — Create HQ's local and remote address objects
+
+- **Goal:** Create address objects for HQ policy source and branch destination.
+- **Run on:** HQ FortiGate
+
+```text
+config firewall address
+    edit "S2S-HQ-LAN"
+        set subnet 10.10.10.0 255.255.255.0
+    next
+    edit "S2S-BR-LAN"
+        set subnet 10.20.20.0 255.255.255.0
+    next
+end
+```
+
+- **Arguments:** `edit`: object name; `set subnet`: IPv4 network and mask; `next`: save each object; `end`: exit.
+- **Use case / check:** show firewall address S2S-HQ-LAN
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; check exact FortiOS release and existing configuration.
+

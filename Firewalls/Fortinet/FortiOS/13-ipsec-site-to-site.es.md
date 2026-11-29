@@ -28,3 +28,25 @@ get vpn ipsec tunnel summary
 
 > Pendiente de validación en laboratorio; revisar versión y configuración existente.
 
+## Paso 2 — Crear objetos de red local y remota en sede principal
+
+- **Objetivo:** Crear objetos de dirección para origen en sede principal y destino sucursal.
+- **Ejecutar en:** FortiGate sede principal
+
+```text
+config firewall address
+    edit "S2S-HQ-LAN"
+        set subnet 10.10.10.0 255.255.255.0
+    next
+    edit "S2S-BR-LAN"
+        set subnet 10.20.20.0 255.255.255.0
+    next
+end
+```
+
+- **Parámetros:** `edit`: nombre; `set subnet`: red y máscara; `next`: guardar objeto; `end`: salir.
+- **Caso de uso / validación:** Reuse these objects in HQ's outgoing and incoming VPN policies.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; revisar versión y configuración existente.
+
