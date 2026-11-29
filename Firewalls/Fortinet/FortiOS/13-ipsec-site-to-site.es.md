@@ -278,3 +278,32 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Pendiente de validación en laboratorio; revisar equipo, versión, VDOM y orden de políticas.
+
+## Paso 12 — Crear política LAN a IPsec en sucursal
+
+- **Objetivo:** Permitir sesiones desde LAN de sucursal hacia sede sin NAT.
+- **Ejecutar en:** FortiGate sucursal
+
+```text
+config firewall policy
+    edit 0
+        set name "S2S-BR-TO-HQ"
+        set srcintf "port2"
+        set dstintf "S2S-BR-HQ"
+        set srcaddr "S2S-BR-LAN"
+        set dstaddr "S2S-HQ-LAN"
+        set action accept
+        set schedule "always"
+        set service "PING" "HTTPS"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Parámetros:** `edit 0`: ID nuevo; `srcintf/dstintf`: LAN/VPN; `srcaddr/dstaddr`: redes protegidas; `service`: PING, HTTPS; `nat disable`: conservar IP.
+- **Verificación:** `show firewall policy`
+- **Caso de uso:** Colocar con prioridad correcta respecto a reglas generales.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; revisar equipo, versión, VDOM y orden de políticas.

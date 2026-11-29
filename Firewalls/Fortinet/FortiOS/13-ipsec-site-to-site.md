@@ -278,3 +278,32 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Not lab-verified; check model, release, VDOM and existing policy order.
+
+## Step 12 — Create branch LAN-to-IPsec policy
+
+- **Goal:** Permit permitted sessions initiated from branch LAN towards HQ without NAT.
+- **Run on:** branch FortiGate
+
+```text
+config firewall policy
+    edit 0
+        set name "S2S-BR-TO-HQ"
+        set srcintf "port2"
+        set dstintf "S2S-BR-HQ"
+        set srcaddr "S2S-BR-LAN"
+        set dstaddr "S2S-HQ-LAN"
+        set action accept
+        set schedule "always"
+        set service "PING" "HTTPS"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `edit 0`: new ID; `srcintf/dstintf`: LAN/VPN; `srcaddr/dstaddr`: protected networks; `service`: PING, HTTPS; `nat disable`: preserve IP.
+- **Verification:** `show firewall policy`
+- **Use case:** Ensure this policy is above more general deny/egress policies where needed.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; check model, release, VDOM and existing policy order.
