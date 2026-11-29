@@ -54,3 +54,26 @@ end
 
 > Not lab-verified.
 
+## 3. Create an address group from existing objects
+
+**Goal:** Group existing address objects into a reusable list.
+
+**Steps (CLI):**
+
+```text
+config firewall addrgrp
+    edit "GRP-LAB-NETWORKS"
+        set member "LAB-LOCAL" "LAB-REMOTE"
+        set comment "Example group for lab references"
+    next
+end
+```
+
+- **Arguments:** `edit`: group name; `set member`: replace full member list; `set comment`: label; `next/end`: save.
+- **Use case:** Simplify policies or inventory checks referencing several subnets.
+- **Verification:** `show firewall addrgrp GRP-LAB-NETWORKS`
+- **Caution:** Confirm object names, VDOM scope and pre-existing references; never overwrite live settings blindly.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+

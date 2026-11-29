@@ -54,3 +54,26 @@ end
 
 > Pendiente de validación en laboratorio.
 
+## 3. Crear un grupo con objetos existentes
+
+**Objetivo:** Agrupar objetos de dirección ya existentes.
+
+**Pasos (CLI):**
+
+```text
+config firewall addrgrp
+    edit "GRP-LAB-NETWORKS"
+        set member "LAB-LOCAL" "LAB-REMOTE"
+        set comment "Example group for lab references"
+    next
+end
+```
+
+- **Parámetros:** `edit`: nombre del grupo; `set member`: reemplaza la lista completa de miembros; `set comment`: descripción; `next/end`: guardar.
+- **Caso de uso:** Simplificar políticas o revisiones de inventario de varias redes.
+- **Verificación:** `show firewall addrgrp GRP-LAB-NETWORKS`
+- **Precaución:** Confirmar nombres, VDOM y referencias previas; no sobrescribir configuraciones de producción sin revisar.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+
