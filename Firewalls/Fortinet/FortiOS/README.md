@@ -41,3 +41,12 @@ Identify the precise firmware and use `?` at the appropriate CLI level.
 - `config system virtual-wan-link` is legacy syntax; FortiOS 7.x uses `config system sdwan`.
 
 **References:** https://docs.fortinet.com/document/fortigate/7.0.8/administration-guide/335646/inter-vdom-routing · https://docs.fortinet.com/document/fortigate/7.4.4/administration-guide/256518/configuring-sd-wan-in-the-cli
+
+## 🧪 Step-by-step configuration labs
+
+- [Configuration recipes: address objects, groups, firewall policies, NAT IP pools, static routes (`edit 0`) and IPsec S2S VPN](12-configuration-recipes.md)
+- [Spanish version / Versión en español](12-configuration-recipes.es.md)
+
+**Workflow:** address objects → group → firewall policies/NAT → static routes → IKEv2 phase 1 → IPsec phase 2 → tunnel route → policies → operational checks.
+
+> Documentation-only IPs and PSK placeholders. Not lab-verified; test against the actual FortiOS release and VDOM context.

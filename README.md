@@ -60,3 +60,9 @@ This README is kept aligned with the repository’s current implementation and d
 
 **Anderson Martinez Virviescas**  
 *Network Administrator | Firewall Administrator | Linux Administrator | NetDevOps - Network Automation Specialist*
+
+## 🛡️ FortiOS configuration walkthroughs
+
+The [FortiOS step-by-step configuration recipes](Firewalls/Fortinet/FortiOS/12-configuration-recipes.md) document address objects and groups, LAN/WAN and IP-pool SNAT policies, IPv4 static routes with `edit 0`, and route-based IKEv2 IPsec site-to-site VPNs (phase 1/2, routing, bidirectional policy and operational verification). Every example has a [Spanish counterpart](Firewalls/Fortinet/FortiOS/12-configuration-recipes.es.md), command context and lab-safety notes.
+
+> Lab-only examples, not validated on a physical FortiGate. Replace sample networks, interface names and the PSK before execution.

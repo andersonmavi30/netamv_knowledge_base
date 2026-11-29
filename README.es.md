@@ -60,3 +60,9 @@ Este README se mantiene alineado con la implementación y la estructura document
 
 **Anderson Martinez Virviescas**  
 *Network Administrator | Firewall Administrator | Linux Administrator | NetDevOps - Network Automation Specialist*
+
+## 🛡️ Guías paso a paso de configuración FortiOS
+
+Las [recetas de configuración FortiOS](Firewalls/Fortinet/FortiOS/12-configuration-recipes.es.md) incluyen objetos y grupos, políticas LAN/WAN con SNAT e IP pool, rutas estáticas IPv4 con `edit 0` y VPN IPsec site-to-site IKEv2 basada en rutas (fases 1/2, enrutamiento, políticas bidireccionales y verificación operativa). Cada ejemplo también está en [inglés](Firewalls/Fortinet/FortiOS/12-configuration-recipes.md), con explicación de comandos y precauciones.
+
+> Ejemplos exclusivos de laboratorio, no validados en un FortiGate físico. Reemplazar IP, interfaces y PSK antes de aplicar.
