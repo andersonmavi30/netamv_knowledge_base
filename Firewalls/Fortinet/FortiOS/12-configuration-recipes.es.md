@@ -166,3 +166,29 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Pendiente de validación en laboratorio.
+
+## 7. Agregar una ruta estática con edit 0
+
+**Objetivo:** Crear una ruta IPv4 nueva sin seleccionar un ID de ruta existente.
+
+**Pasos (CLI):**
+
+```text
+config router static
+    edit 0
+        set dst 203.0.113.0 255.255.255.0
+        set gateway 198.51.100.1
+        set device "port1"
+        set distance 10
+        set comment "Documentation-only lab route"
+    next
+end
+```
+
+- **Parámetros:** `edit 0`: asignar siguiente entrada libre; `dst`: red destino; `gateway`: siguiente salto alcanzable; `device`: interfaz; `distance`: distancia administrativa.
+- **Caso de uso:** Enrutar una red de documentación hacia un gateway WAN de laboratorio.
+- **Verificación:** `get router info routing-table all` — Revisar la entrada y el ID asignado.
+- **Precaución:** Adaptar interfaces y redes alcanzables. El orden de políticas y el SNAT centralizado pueden cambiar el comportamiento. Revisar impactos antes de producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.

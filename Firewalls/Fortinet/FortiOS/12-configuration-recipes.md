@@ -166,3 +166,29 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Not lab-verified.
+
+## 7. Add a static route with edit 0
+
+**Goal:** Create a new numbered IPv4 route without selecting an existing route ID.
+
+**Steps (CLI):**
+
+```text
+config router static
+    edit 0
+        set dst 203.0.113.0 255.255.255.0
+        set gateway 198.51.100.1
+        set device "port1"
+        set distance 10
+        set comment "Documentation-only lab route"
+    next
+end
+```
+
+- **Arguments:** `edit 0`: allocate next unused entry; `dst`: destination prefix; `gateway`: reachable next-hop; `device`: output interface; `distance`: administrative distance.
+- **Use case:** Route a documentation subnet via a lab WAN gateway.
+- **Verification:** `get router info routing-table all` — Inspect the new entry and its actual ID.
+- **Caution:** Examples require real interface names and reachable networks. Existing policy order and central SNAT mode may alter behavior. Check route/policy impact before any live change.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
