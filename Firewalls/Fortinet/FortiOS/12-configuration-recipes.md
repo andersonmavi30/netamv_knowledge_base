@@ -1,0 +1,33 @@
+---
+tags: [cli, fortinet, fortios, configuration, recipes]
+validation: not-lab-verified
+---
+# 🧪 FortiOS configuration recipes — step by step
+
+[🇬🇧 English](12-configuration-recipes.md) · [🇨🇴 Español](12-configuration-recipes.es.md) · [↩ FortiOS](README.md)
+
+**Lab scope:** FortiOS 7.x, single VDOM. Examples use non-routable/private or documentation-only IPs; change names, interfaces, gateways and secrets for your environment. Configuration modifies live state. Back up and validate syntax before applying in production.
+
+## 1. Create the local IPv4 address object
+
+**Goal:** Create a reusable subnet address object for LAN and VPN policies.
+
+**Steps (CLI):**
+
+```text
+config firewall address
+    edit "LAB-LOCAL"
+        set subnet 10.10.10.0 255.255.255.0
+        set comment "Local laboratory network"
+    next
+end
+```
+
+- **Arguments:** `edit`: object name; `set subnet`: network/netmask; `set comment`: description; `next/end`: save and exit.
+- **Use case:** Reference the local subnet in the upcoming address group.
+- **Verification:** `show firewall address LAB-LOCAL`
+- **Caution:** Confirm object names, VDOM scope and pre-existing references; never overwrite live settings blindly.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
