@@ -41,3 +41,12 @@ Confirma la versión exacta y revisa la ayuda contextual (usa `?` en el nivel co
 - `config system virtual-wan-link` es sintaxis antigua; FortiOS 7.x utiliza `config system sdwan`.
 
 **Referencias:** https://docs.fortinet.com/document/fortigate/7.0.8/administration-guide/335646/inter-vdom-routing · https://docs.fortinet.com/document/fortigate/7.4.4/administration-guide/256518/configuring-sd-wan-in-the-cli
+
+## 🧪 Laboratorios de configuración paso a paso
+
+- [Recetas: objetos, grupos, políticas, IP pools NAT, rutas estáticas (`edit 0`) y VPN IPsec S2S](12-configuration-recipes.es.md)
+- [English version / Versión en inglés](12-configuration-recipes.md)
+
+**Secuencia:** objetos → grupo → políticas/NAT → rutas → fase 1 IKEv2 → fase 2 IPsec → ruta del túnel → políticas → verificaciones.
+
+> IP de documentación y PSK de ejemplo. Pendiente de validación en laboratorio; comprobar versión FortiOS y contexto VDOM.
