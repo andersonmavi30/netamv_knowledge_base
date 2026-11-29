@@ -256,3 +256,25 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Not lab-verified; check model, release, VDOM and existing policy order.
+
+## Step 11 — Install branch route to HQ LAN
+
+- **Goal:** Route HQ traffic from branch through its IPsec virtual interface.
+- **Run on:** branch FortiGate
+
+```text
+config router static
+    edit 0
+        set dst 10.10.10.0 255.255.255.0
+        set device "S2S-BR-HQ"
+        set comment "HQ LAN over IPsec"
+    next
+end
+```
+
+- **Arguments:** `edit 0`: allocate ID; `dst`: HQ LAN; `device`: route-based IPsec interface; `comment`: description.
+- **Verification:** `get router info routing-table all`
+- **Use case:** Record the real created route ID and inspect route preference.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; check model, release, VDOM and existing policy order.
