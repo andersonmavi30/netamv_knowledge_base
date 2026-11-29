@@ -133,3 +133,36 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Not lab-verified.
+
+## 6. Apply a NAT IP pool in a firewall policy
+
+**Goal:** Create a specific egress policy using the previously defined IP pool.
+
+**Steps (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-LAN-SNAT-POOL"
+        set srcintf "port2"
+        set dstintf "port1"
+        set srcaddr "LAB-LOCAL"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "HTTPS"
+        set nat enable
+        set ippool enable
+        set poolname "POOL-LAB-WAN"
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `ippool enable`: use pool NAT; `poolname`: select pool; `edit 0`: assign new policy ID; `nat enable`: turn on SNAT.
+- **Use case:** Control explicit public source IP for selected HTTPS flows.
+- **Verification:** `show firewall policy` — Inspect the new entry and its actual ID.
+- **Caution:** Examples require real interface names and reachable networks. Existing policy order and central SNAT mode may alter behavior. Check route/policy impact before any live change.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.

@@ -133,3 +133,36 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Pendiente de validación en laboratorio.
+
+## 6. Aplicar el IP pool NAT en una política
+
+**Objetivo:** Crear una política de salida que utilice el pool IP definido anteriormente.
+
+**Pasos (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-LAN-SNAT-POOL"
+        set srcintf "port2"
+        set dstintf "port1"
+        set srcaddr "LAB-LOCAL"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "HTTPS"
+        set nat enable
+        set ippool enable
+        set poolname "POOL-LAB-WAN"
+        set logtraffic all
+    next
+end
+```
+
+- **Parámetros:** `ippool enable`: usar NAT por pool; `poolname`: elegir pool; `edit 0`: nueva política; `nat enable`: activar SNAT.
+- **Caso de uso:** Controlar la IP de origen pública de ciertos flujos HTTPS.
+- **Verificación:** `show firewall policy` — Revisar la entrada y el ID asignado.
+- **Precaución:** Adaptar interfaces y redes alcanzables. El orden de políticas y el SNAT centralizado pueden cambiar el comportamiento. Revisar impactos antes de producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
