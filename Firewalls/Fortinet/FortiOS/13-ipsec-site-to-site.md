@@ -50,3 +50,25 @@ end
 
 > Not lab-verified; check exact FortiOS release and existing configuration.
 
+## Step 3 — Create branch's local and remote address objects
+
+- **Goal:** Prepare the same two subnet objects on the branch FortiGate.
+- **Run on:** branch FortiGate
+
+```text
+config firewall address
+    edit "S2S-BR-LAN"
+        set subnet 10.20.20.0 255.255.255.0
+    next
+    edit "S2S-HQ-LAN"
+        set subnet 10.10.10.0 255.255.255.0
+    next
+end
+```
+
+- **Arguments:** `edit`: create/select an address object; `set subnet`: matching protected subnet; `next/end`: save and leave.
+- **Use case / check:** show firewall address S2S-BR-LAN
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; check exact FortiOS release and existing configuration.
+

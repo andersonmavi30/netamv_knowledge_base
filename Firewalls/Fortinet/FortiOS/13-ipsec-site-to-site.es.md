@@ -50,3 +50,25 @@ end
 
 > Pendiente de validación en laboratorio; revisar versión y configuración existente.
 
+## Paso 3 — Crear objetos locales y remotos en sucursal
+
+- **Objetivo:** Preparar los objetos de las dos redes en el FortiGate de sucursal.
+- **Ejecutar en:** FortiGate sucursal
+
+```text
+config firewall address
+    edit "S2S-BR-LAN"
+        set subnet 10.20.20.0 255.255.255.0
+    next
+    edit "S2S-HQ-LAN"
+        set subnet 10.10.10.0 255.255.255.0
+    next
+end
+```
+
+- **Parámetros:** `edit`: crear/seleccionar objeto; `set subnet`: red protegida; `next/end`: guardar y salir.
+- **Caso de uso / validación:** The branch uses 10.20.20.0/24 as source and 10.10.10.0/24 as destination.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; revisar versión y configuración existente.
+
