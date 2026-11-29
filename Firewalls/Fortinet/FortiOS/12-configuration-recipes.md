@@ -108,3 +108,28 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Not lab-verified.
+
+## 5. Create an overload NAT IP pool
+
+**Goal:** Define an explicit source-NAT pool for outbound lab traffic.
+
+**Steps (CLI):**
+
+```text
+config firewall ippool
+    edit "POOL-LAB-WAN"
+        set type overload
+        set startip 198.51.100.50
+        set endip 198.51.100.50
+        set arp-reply disable
+    next
+end
+```
+
+- **Arguments:** `type overload`: share source IP using ports; `startip/endip`: inclusive pool range; `arp-reply disable`: do not answer ARP for lab example.
+- **Use case:** Document IP-pool-based SNAT before attaching it to a policy.
+- **Verification:** `show firewall ippool POOL-LAB-WAN` — Inspect the new entry and its actual ID.
+- **Caution:** Examples require real interface names and reachable networks. Existing policy order and central SNAT mode may alter behavior. Check route/policy impact before any live change.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.

@@ -108,3 +108,28 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Pendiente de validación en laboratorio.
+
+## 5. Crear un IP pool NAT tipo overload
+
+**Objetivo:** Definir un pool SNAT explícito para tráfico saliente de laboratorio.
+
+**Pasos (CLI):**
+
+```text
+config firewall ippool
+    edit "POOL-LAB-WAN"
+        set type overload
+        set startip 198.51.100.50
+        set endip 198.51.100.50
+        set arp-reply disable
+    next
+end
+```
+
+- **Parámetros:** `type overload`: compartir IP con puertos; `startip/endip`: rango del pool; `arp-reply disable`: no responder ARP en este ejemplo.
+- **Caso de uso:** Documentar SNAT con pool antes de asociarlo a una política.
+- **Verificación:** `show firewall ippool POOL-LAB-WAN` — Revisar la entrada y el ID asignado.
+- **Precaución:** Adaptar interfaces y redes alcanzables. El orden de políticas y el SNAT centralizado pueden cambiar el comportamiento. Revisar impactos antes de producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
