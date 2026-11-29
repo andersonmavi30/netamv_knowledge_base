@@ -219,3 +219,31 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Not lab-verified.
+
+## 9. Configure IPsec phase 2 with subnet selectors
+
+**Goal:** Define the data-plane encryption profile and local/remote traffic selectors.
+
+**Steps (CLI):**
+
+```text
+config vpn ipsec phase2-interface
+    edit "VPN-LAB-BRANCH-P2"
+        set phase1name "VPN-LAB-BRANCH"
+        set proposal aes256-sha256
+        set pfs enable
+        set dhgrp 14
+        set src-subnet 10.10.10.0 255.255.255.0
+        set dst-subnet 10.20.20.0 255.255.255.0
+        set auto-negotiate enable
+    next
+end
+```
+
+- **Arguments:** `phase1name`: linked phase 1; `proposal`: ESP cipher/integrity; `pfs/dhgrp`: forward secrecy; `src-subnet/dst-subnet`: selectors; `auto-negotiate`: initiate phase 2.
+- **Use case:** Match selectors with the remote peer, reversing local/remote roles there.
+- **Verification:** `show vpn ipsec phase2-interface VPN-LAB-BRANCH-P2`
+- **Caution:** Example IPs are documentation placeholders. The peer must be configured symmetrically, with an authorized strong secret; verify WAN reachability, subnet overlap and policy precedence. Restrict `ALL` services in production.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.

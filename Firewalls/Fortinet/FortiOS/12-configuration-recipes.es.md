@@ -219,3 +219,31 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Pendiente de validación en laboratorio.
+
+## 9. Configurar fase 2 IPsec con selectores de subred
+
+**Objetivo:** Definir cifrado de datos y selectores de tráfico local/remoto.
+
+**Pasos (CLI):**
+
+```text
+config vpn ipsec phase2-interface
+    edit "VPN-LAB-BRANCH-P2"
+        set phase1name "VPN-LAB-BRANCH"
+        set proposal aes256-sha256
+        set pfs enable
+        set dhgrp 14
+        set src-subnet 10.10.10.0 255.255.255.0
+        set dst-subnet 10.20.20.0 255.255.255.0
+        set auto-negotiate enable
+    next
+end
+```
+
+- **Parámetros:** `phase1name`: fase 1 asociada; `proposal`: ESP; `pfs/dhgrp`: secreto perfecto; `src-subnet/dst-subnet`: selectores; `auto-negotiate`: iniciar fase 2.
+- **Caso de uso:** Hacer coincidir selectores en el peer remoto, invirtiendo los roles local/remoto.
+- **Verificación:** `show vpn ipsec phase2-interface VPN-LAB-BRANCH-P2`
+- **Precaución:** Las IP son ejemplos reservados para documentación. El peer requiere configuración simétrica y una clave fuerte autorizada; revisar WAN, redes solapadas y orden de políticas. Restringir `ALL` en producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
