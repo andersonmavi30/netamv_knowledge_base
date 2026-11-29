@@ -1,0 +1,30 @@
+---
+tags: [cli, fortinet, fortios, ipsec, vpn, site-to-site]
+validation: not-lab-verified
+---
+# 🔐 VPN IPsec sitio a sitio — dos FortiGate, guía CLI completa
+
+[🇬🇧 English](13-ipsec-site-to-site.md) · [🇨🇴 Español](13-ipsec-site-to-site.es.md) · [↩ Índice FortiOS](README.es.md)
+
+**Topología:** sede principal WAN `port1` = 198.51.100.10; LAN `port2` = 10.10.10.0/24. Sucursal WAN `port1` = 203.0.113.20; LAN `port2` = 10.20.20.0/24. IPsec route-based IKEv2, autenticación PSK, VDOM único, NAT por política (SNAT central deshabilitado). Las IP WAN son **reservadas para documentación y no enrutan en Internet**. Reemplazar por IP reales alcanzables. Cada equipo requiere WAN/LAN y ruta predeterminada operativas, accesibilidad UDP 500/4500 y ESP, y redes sin solapamiento. No ejecutar en producción sin adaptar.
+
+**Orden:** requisitos → objetos de ambos sitios → IKE/ESP/ruta/políticas sede → IKE/ESP/ruta/políticas sucursal → verificaciones. Usar la misma PSK fuerte, privada y almacenada con seguridad, nunca el texto del ejemplo.
+
+## Paso 1 — Revisar requisitos previos en ambos FortiGate
+
+- **Objetivo:** Confirmar versión, direcciones WAN/LAN y conectividad antes de configurar.
+- **Ejecutar en:** ambos FortiGate
+
+```text
+get system status
+get system interface
+get router info routing-table all
+get vpn ipsec tunnel summary
+```
+
+- **Parámetros:** `get system status`: versión; `get system interface`: IP de interfaces; `get router info routing-table all`: rutas; `get vpn ipsec tunnel summary`: túneles existentes.
+- **Caso de uso / validación:** En ambos FortiGate, registrar WAN port1, LAN port2 y ruta por defecto. Confirmar alcance del peer por el proveedor.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; revisar versión y configuración existente.
+
