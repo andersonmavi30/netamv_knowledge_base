@@ -333,3 +333,28 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Pendiente de validación en laboratorio.
+
+## 13. Validar objetos, ruta, políticas y túnel IPsec
+
+**Objetivo:** Comprobar objetos, políticas, rutas instaladas y presencia del túnel negociado.
+
+**Pasos (CLI):**
+
+```text
+show firewall address LAB-LOCAL
+show firewall address LAB-REMOTE
+show firewall addrgrp GRP-LAB-NETWORKS
+show firewall ippool POOL-LAB-WAN
+show firewall policy
+get router info routing-table all
+get vpn ipsec tunnel summary
+diagnose vpn tunnel list
+```
+
+- **Parámetros:** `show`: consultar configuración; `get router info`: tabla de rutas operativa; `get vpn ipsec tunnel summary`: resumen VPN; `diagnose vpn tunnel list`: estados y selectores detallados.
+- **Caso de uso:** Confirmar la VPN después de configurar el peer remoto y generar tráfico autorizado.
+- **Verificación:** `get vpn ipsec tunnel summary`
+- **Precaución:** Limitar servicios amplios al laboratorio. Registrar los IDs reales de política/ruta; `edit 0` crea un ID y no identifica la entrada 0 para editarla después. No divulgar PSK reales.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.

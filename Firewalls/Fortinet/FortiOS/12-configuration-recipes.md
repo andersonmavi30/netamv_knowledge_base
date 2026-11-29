@@ -333,3 +333,28 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Not lab-verified.
+
+## 13. Verify objects, route, policies and IPsec tunnel
+
+**Goal:** Check that the prerequisite objects and policies exist, routes are installed and the negotiated tunnel is present.
+
+**Steps (CLI):**
+
+```text
+show firewall address LAB-LOCAL
+show firewall address LAB-REMOTE
+show firewall addrgrp GRP-LAB-NETWORKS
+show firewall ippool POOL-LAB-WAN
+show firewall policy
+get router info routing-table all
+get vpn ipsec tunnel summary
+diagnose vpn tunnel list
+```
+
+- **Arguments:** `show`: inspect configuration; `get router info`: operational routing table; `get vpn ipsec tunnel summary`: IPsec summary; `diagnose vpn tunnel list`: detailed tunnel/selector state.
+- **Use case:** Confirm VPN connectivity after applying matching peer-side configuration and generating permitted test traffic.
+- **Verification:** `get vpn ipsec tunnel summary`
+- **Caution:** Limit broad services to the lab. Record generated policy and route IDs; `edit 0` allocates an ID and must not be assumed to refer to item 0 for later edits. Never expose actual PSKs.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
