@@ -50,3 +50,9 @@ Confirma la versión exacta y revisa la ayuda contextual (usa `?` en el nivel co
 **Secuencia:** objetos → grupo → políticas/NAT → rutas → fase 1 IKEv2 → fase 2 IPsec → ruta del túnel → políticas → verificaciones.
 
 > IP de documentación y PSK de ejemplo. Pendiente de validación en laboratorio; comprobar versión FortiOS y contexto VDOM.
+
+## 🔐 VPN sitio a sitio — guía CLI completa en dos FortiGate
+
+**Empieza aquí:** [VPN S2S paso a paso (Español)](13-ipsec-site-to-site.es.md) · [S2S VPN walkthrough (English)](13-ipsec-site-to-site.md)
+
+Guía **independiente de 14 pasos** para sede y sucursal: requisitos, objetos de red en ambos equipos, fase 1 IKEv2, fase 2 ESP, rutas estáticas para VPN route-based (`edit 0`), políticas en ambos sentidos y verificaciones. Es distinta de las [recetas generales](12-configuration-recipes.es.md).

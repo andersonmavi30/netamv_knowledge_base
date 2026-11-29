@@ -66,3 +66,10 @@ Este README se mantiene alineado con la implementación y la estructura document
 Las [recetas de configuración FortiOS](Firewalls/Fortinet/FortiOS/12-configuration-recipes.es.md) incluyen objetos y grupos, políticas LAN/WAN con SNAT e IP pool, rutas estáticas IPv4 con `edit 0` y VPN IPsec site-to-site IKEv2 basada en rutas (fases 1/2, enrutamiento, políticas bidireccionales y verificación operativa). Cada ejemplo también está en [inglés](Firewalls/Fortinet/FortiOS/12-configuration-recipes.md), con explicación de comandos y precauciones.
 
 > Ejemplos exclusivos de laboratorio, no validados en un FortiGate físico. Reemplazar IP, interfaces y PSK antes de aplicar.
+
+## 🔐 Laboratorio VPN IPsec FortiGate a FortiGate (CLI)
+
+- **[Guía paso a paso de VPN sitio a sitio — Español](Firewalls/Fortinet/FortiOS/13-ipsec-site-to-site.es.md)**
+- **[Full site-to-site VPN walkthrough — English](Firewalls/Fortinet/FortiOS/13-ipsec-site-to-site.md)**
+
+Incluye ambos equipos (sede y sucursal): requisitos, objetos de dirección, fase 1 IKEv2, fase 2 IPsec, rutas con `edit 0`, políticas en ambos sentidos, consideraciones NAT y verificación. Los ejemplos son de laboratorio y requieren IP, interfaces y PSK privadas propias.

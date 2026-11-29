@@ -358,3 +358,7 @@ diagnose vpn tunnel list
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Not lab-verified.
+
+## 🔐 Full site-to-site VPN deployment (both peers)
+
+For a **complete numbered configuration on two FortiGates**, use the dedicated [IPsec site-to-site walkthrough in English](13-ipsec-site-to-site.md) or [Spanish](13-ipsec-site-to-site.es.md). This page is a collection of shorter configuration recipes; the separate guide includes both endpoints and validation.

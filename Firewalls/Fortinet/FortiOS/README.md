@@ -50,3 +50,9 @@ Identify the precise firmware and use `?` at the appropriate CLI level.
 **Workflow:** address objects → group → firewall policies/NAT → static routes → IKEv2 phase 1 → IPsec phase 2 → tunnel route → policies → operational checks.
 
 > Documentation-only IPs and PSK placeholders. Not lab-verified; test against the actual FortiOS release and VDOM context.
+
+## 🔐 Site-to-site VPN — full two-FortiGate CLI walkthrough
+
+**Start here:** [Step-by-step VPN S2S (English)](13-ipsec-site-to-site.md) · [VPN sitio a sitio (Español)](13-ipsec-site-to-site.es.md)
+
+A separate **14-step walkthrough** for both FortiGates covers prerequisites, both address-object sets, IKEv2 phase 1, ESP phase 2, route-based VPN static routes (`edit 0`), traffic policies in both directions and verification. This is different from the shorter [general configuration recipes](12-configuration-recipes.md).
