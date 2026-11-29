@@ -302,3 +302,34 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Pendiente de validación en laboratorio.
+
+## 12. Permitir sesiones VPN a LAN sin NAT
+
+**Objetivo:** Permitir sesiones iniciadas por la sucursal remota; el retorno de sesiones iniciadas desde LAN es stateful y no requiere esta segunda regla.
+
+**Pasos (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-IPSEC-TO-LAN"
+        set srcintf "VPN-LAB-BRANCH"
+        set dstintf "port2"
+        set srcaddr "LAB-REMOTE"
+        set dstaddr "LAB-LOCAL"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Parámetros:** `srcintf/dstintf`: sentido VPN-LAN; `srcaddr/dstaddr`: redes remota/local; `nat disable`: sin traducción; `edit 0`: nueva política.
+- **Caso de uso:** Permitir que la sucursal inicie sesiones autorizadas hacia la sede principal.
+- **Verificación:** `show firewall policy`
+- **Precaución:** Limitar servicios amplios al laboratorio. Registrar los IDs reales de política/ruta; `edit 0` crea un ID y no identifica la entrada 0 para editarla después. No divulgar PSK reales.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.

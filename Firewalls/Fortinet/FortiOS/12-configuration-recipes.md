@@ -302,3 +302,34 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Not lab-verified.
+
+## 12. Allow VPN-to-LAN sessions without NAT
+
+**Goal:** Allow sessions initiated by the remote branch; established return traffic for LAN-initiated sessions is stateful and does not separately require this policy.
+
+**Steps (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-IPSEC-TO-LAN"
+        set srcintf "VPN-LAB-BRANCH"
+        set dstintf "port2"
+        set srcaddr "LAB-REMOTE"
+        set dstaddr "LAB-LOCAL"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `srcintf/dstintf`: tunnel-to-LAN direction; `srcaddr/dstaddr`: remote/local objects; `nat disable`: no translation; `edit 0`: new policy.
+- **Use case:** Permit branch users to initiate authorized sessions toward the headquarters.
+- **Verification:** `show firewall policy`
+- **Caution:** Limit broad services to the lab. Record generated policy and route IDs; `edit 0` allocates an ID and must not be assumed to refer to item 0 for later edits. Never expose actual PSKs.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
