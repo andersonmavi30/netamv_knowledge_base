@@ -230,3 +230,29 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Not lab-verified; verify real policy priority, crypto compatibility and VDOM.
+
+## Step 10 — Configure IPsec phase 2 at branch
+
+- **Goal:** Create phase 2 selectors reversed from HQ, with compatible ESP and PFS.
+- **Run on:** branch FortiGate
+
+```text
+config vpn ipsec phase2-interface
+    edit "S2S-BR-HQ-P2"
+        set phase1name "S2S-BR-HQ"
+        set proposal aes256-sha256
+        set pfs enable
+        set dhgrp 14
+        set src-subnet 10.20.20.0 255.255.255.0
+        set dst-subnet 10.10.10.0 255.255.255.0
+        set auto-negotiate enable
+    next
+end
+```
+
+- **Arguments:** `phase1name`: tunnel reference; `proposal`: ESP; `pfs/dhgrp`: PFS; `src-subnet`: branch LAN; `dst-subnet`: HQ LAN; `auto-negotiate`: start phase2.
+- **Verification:** `show vpn ipsec phase2-interface S2S-BR-HQ-P2`
+- **Use case:** Check proposal and selectors match HQ in reverse.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; check model, release, VDOM and existing policy order.

@@ -230,3 +230,29 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Pendiente de validación en laboratorio; confirmar prioridad de políticas, cifrado y VDOM.
+
+## Paso 10 — Configurar fase 2 IPsec en sucursal
+
+- **Objetivo:** Crear selectores de fase 2 invertidos respecto a sede, con ESP y PFS compatibles.
+- **Ejecutar en:** FortiGate sucursal
+
+```text
+config vpn ipsec phase2-interface
+    edit "S2S-BR-HQ-P2"
+        set phase1name "S2S-BR-HQ"
+        set proposal aes256-sha256
+        set pfs enable
+        set dhgrp 14
+        set src-subnet 10.20.20.0 255.255.255.0
+        set dst-subnet 10.10.10.0 255.255.255.0
+        set auto-negotiate enable
+    next
+end
+```
+
+- **Parámetros:** `phase1name`: túnel; `proposal`: ESP; `pfs/dhgrp`: PFS; `src-subnet`: LAN sucursal; `dst-subnet`: LAN sede; `auto-negotiate`: iniciar fase 2.
+- **Verificación:** `show vpn ipsec phase2-interface S2S-BR-HQ-P2`
+- **Caso de uso:** Comprobar propuesta y selectores inversos.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; revisar equipo, versión, VDOM y orden de políticas.
