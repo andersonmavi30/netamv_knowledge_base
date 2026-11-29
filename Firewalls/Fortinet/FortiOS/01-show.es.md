@@ -126,3 +126,16 @@ show full-configuration
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.0/cli-reference
 
 > Pendiente de validación en laboratorio; no publiques configuraciones, logs ni secretos.
+
+## `get system interface port1`
+
+```text
+get system interface port1
+```
+
+- **Sirve para:** Consultar dirección IPv4 y datos operativos de una interfaz específica sin listar todos los puertos.
+- **Parámetros:** `get system interface`: información de interfaces; `port1`: nombre de la interfaz (reemplazar según el equipo); sin flags.
+- **Ejemplo de uso:** Antes de un failover de ISP, revisar la IP y el estado de la WAN `port1`. Si la consulta exacta no se admite en tu versión, usar `get system interface` o `show system interface port1`.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/administration-guide/901037/connecting-to-the-cli
+
+> Pendiente de validación en laboratorio; confirmar soporte en la versión FortiOS instalada.
