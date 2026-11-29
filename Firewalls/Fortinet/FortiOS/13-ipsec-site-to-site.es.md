@@ -124,3 +124,25 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Pendiente de validación en laboratorio; adaptar claves, interfaces WAN e IP a cada sede.
+
+## Paso 6 — Instalar ruta estática hacia sucursal en sede
+
+- **Objetivo:** Enviar tráfico hacia la red sucursal mediante interfaz virtual IPsec.
+- **Ejecutar en:** FortiGate sede principal
+
+```text
+config router static
+    edit 0
+        set dst 10.20.20.0 255.255.255.0
+        set device "S2S-HQ-BR"
+        set comment "S2S branch LAN via IPsec"
+    next
+end
+```
+
+- **Parámetros:** `edit 0`: crea ID nuevo; `dst`: LAN remota; `device`: interfaz IPsec; `comment`: descripción; no se requiere gateway en este ejemplo.
+- **Verificación:** `get router info routing-table all`
+- **Caso de uso:** Verificar selección de ruta y registrar el ID real asignado.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; adaptar claves, interfaces WAN e IP a cada sede.
