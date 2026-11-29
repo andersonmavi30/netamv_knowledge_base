@@ -271,3 +271,34 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Pendiente de validación en laboratorio.
+
+## 11. Permitir tráfico LAN a VPN sin NAT
+
+**Objetivo:** Permitir sesiones originadas en LAN hacia el túnel IPsec sin traducir origen.
+
+**Pasos (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-LAN-TO-IPSEC"
+        set srcintf "port2"
+        set dstintf "VPN-LAB-BRANCH"
+        set srcaddr "LAB-LOCAL"
+        set dstaddr "LAB-REMOTE"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Parámetros:** `srcintf/dstintf`: LAN/túnel; `srcaddr/dstaddr`: redes; `service ALL`: servicios amplios solo en laboratorio; `nat disable`: preservar IP origen.
+- **Caso de uso:** Probar acceso LAN a sucursal después de disponer de peer y ruta.
+- **Verificación:** `show firewall policy`
+- **Precaución:** Las IP son ejemplos reservados para documentación. El peer requiere configuración simétrica y una clave fuerte autorizada; revisar WAN, redes solapadas y orden de políticas. Restringir `ALL` en producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.

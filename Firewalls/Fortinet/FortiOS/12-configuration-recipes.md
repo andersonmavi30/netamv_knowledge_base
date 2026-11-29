@@ -271,3 +271,34 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Not lab-verified.
+
+## 11. Allow LAN-to-VPN traffic without NAT
+
+**Goal:** Permit LAN-initiated flows into the IPsec tunnel without source translation.
+
+**Steps (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-LAN-TO-IPSEC"
+        set srcintf "port2"
+        set dstintf "VPN-LAB-BRANCH"
+        set srcaddr "LAB-LOCAL"
+        set dstaddr "LAB-REMOTE"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `srcintf/dstintf`: LAN/tunnel; `srcaddr/dstaddr`: subnet objects; `service ALL`: lab-only broad service match; `nat disable`: keep original source IP.
+- **Use case:** Test LAN-initiated branch access after the peer and route are ready.
+- **Verification:** `show firewall policy`
+- **Caution:** Example IPs are documentation placeholders. The peer must be configured symmetrically, with an authorized strong secret; verify WAN reachability, subnet overlap and policy precedence. Restrict `ALL` services in production.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
