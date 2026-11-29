@@ -98,3 +98,29 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Not lab-verified; change secrets, WAN interfaces and IPs for the real site.
+
+## Step 5 — Configure IPsec phase 2 at HQ
+
+- **Goal:** Bind phase 2 to the HQ tunnel with HQ-to-branch selectors.
+- **Run on:** HQ FortiGate
+
+```text
+config vpn ipsec phase2-interface
+    edit "S2S-HQ-BR-P2"
+        set phase1name "S2S-HQ-BR"
+        set proposal aes256-sha256
+        set pfs enable
+        set dhgrp 14
+        set src-subnet 10.10.10.0 255.255.255.0
+        set dst-subnet 10.20.20.0 255.255.255.0
+        set auto-negotiate enable
+    next
+end
+```
+
+- **Arguments:** `phase1name`: parent tunnel; `proposal`: ESP profile; `pfs/dhgrp`: perfect forward secrecy; `src-subnet/dst-subnet`: traffic selectors; `auto-negotiate`: initiate phase2.
+- **Verification:** `show vpn ipsec phase2-interface S2S-HQ-BR-P2`
+- **Use case:** Confirm the branch uses the same crypto and inverted selectors.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; change secrets, WAN interfaces and IPs for the real site.

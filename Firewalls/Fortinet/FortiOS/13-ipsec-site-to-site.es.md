@@ -98,3 +98,29 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Pendiente de validación en laboratorio; adaptar claves, interfaces WAN e IP a cada sede.
+
+## Paso 5 — Configurar fase 2 IPsec en sede
+
+- **Objetivo:** Vincular fase 2 con selectores origen sede y destino sucursal.
+- **Ejecutar en:** FortiGate sede principal
+
+```text
+config vpn ipsec phase2-interface
+    edit "S2S-HQ-BR-P2"
+        set phase1name "S2S-HQ-BR"
+        set proposal aes256-sha256
+        set pfs enable
+        set dhgrp 14
+        set src-subnet 10.10.10.0 255.255.255.0
+        set dst-subnet 10.20.20.0 255.255.255.0
+        set auto-negotiate enable
+    next
+end
+```
+
+- **Parámetros:** `phase1name`: túnel asociado; `proposal`: ESP; `pfs/dhgrp`: secreto perfecto; `src-subnet/dst-subnet`: selectores; `auto-negotiate`: iniciar fase 2.
+- **Verificación:** `show vpn ipsec phase2-interface S2S-HQ-BR-P2`
+- **Caso de uso:** Confirmar cifrado idéntico en sucursal y selectores invertidos.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; adaptar claves, interfaces WAN e IP a cada sede.
