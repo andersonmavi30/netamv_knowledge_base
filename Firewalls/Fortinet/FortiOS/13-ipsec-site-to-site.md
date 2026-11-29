@@ -146,3 +146,32 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Not lab-verified; change secrets, WAN interfaces and IPs for the real site.
+
+## Step 7 — Create HQ LAN-to-IPsec firewall policy
+
+- **Goal:** Permit defined HQ-initiated traffic to branch without NAT.
+- **Run on:** HQ FortiGate
+
+```text
+config firewall policy
+    edit 0
+        set name "S2S-HQ-TO-BR"
+        set srcintf "port2"
+        set dstintf "S2S-HQ-BR"
+        set srcaddr "S2S-HQ-LAN"
+        set dstaddr "S2S-BR-LAN"
+        set action accept
+        set schedule "always"
+        set service "PING" "HTTPS"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `edit 0`: new policy ID; `srcintf/dstintf`: LAN to VPN; `srcaddr/dstaddr`: address objects; `service`: PING/HTTPS; `nat disable`: preserve origin IP; `logtraffic all`: record traffic.
+- **Verification:** `show firewall policy`
+- **Use case:** Allow approved HQ-to-branch sessions; check policy order after creation.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; verify real policy priority, crypto compatibility and VDOM.
