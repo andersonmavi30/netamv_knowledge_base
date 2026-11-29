@@ -204,3 +204,29 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Not lab-verified; verify real policy priority, crypto compatibility and VDOM.
+
+## Step 9 — Configure IKEv2 phase 1 at branch
+
+- **Goal:** Create branch's reciprocal phase 1 pointing at HQ's WAN.
+- **Run on:** branch FortiGate
+
+```text
+config vpn ipsec phase1-interface
+    edit "S2S-BR-HQ"
+        set interface "port1"
+        set ike-version 2
+        set remote-gw 198.51.100.10
+        set proposal aes256-sha256
+        set dhgrp 14
+        set add-route disable
+        set psksecret "REPLACE_WITH_PRIVATE_PSK"
+    next
+end
+```
+
+- **Arguments:** `interface`: branch WAN; `ike-version`: IKEv2; `remote-gw`: HQ WAN; `proposal/dhgrp`: must match HQ; `add-route disable`: manual route; `psksecret`: shared PSK.
+- **Verification:** `show vpn ipsec phase1-interface S2S-BR-HQ`
+- **Use case:** Use exactly the same securely generated PSK and compatible IKE proposals on both peers.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; verify real policy priority, crypto compatibility and VDOM.

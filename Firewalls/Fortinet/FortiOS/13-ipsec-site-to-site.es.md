@@ -204,3 +204,29 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Pendiente de validación en laboratorio; confirmar prioridad de políticas, cifrado y VDOM.
+
+## Paso 9 — Configurar fase 1 IKEv2 en sucursal
+
+- **Objetivo:** Crear fase 1 recíproca apuntando a la WAN de sede.
+- **Ejecutar en:** FortiGate sucursal
+
+```text
+config vpn ipsec phase1-interface
+    edit "S2S-BR-HQ"
+        set interface "port1"
+        set ike-version 2
+        set remote-gw 198.51.100.10
+        set proposal aes256-sha256
+        set dhgrp 14
+        set add-route disable
+        set psksecret "REPLACE_WITH_PRIVATE_PSK"
+    next
+end
+```
+
+- **Parámetros:** `interface`: WAN sucursal; `ike-version`: IKEv2; `remote-gw`: WAN sede; `proposal/dhgrp`: iguales a sede; `add-route disable`: ruta manual; `psksecret`: PSK compartida.
+- **Verificación:** `show vpn ipsec phase1-interface S2S-BR-HQ`
+- **Caso de uso:** Usar la misma PSK generada de forma segura y propuestas IKE compatibles.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; confirmar prioridad de políticas, cifrado y VDOM.
