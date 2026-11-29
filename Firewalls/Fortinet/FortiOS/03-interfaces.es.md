@@ -47,19 +47,16 @@ end
 
 **Fuente del fabricante:** https://docs.fortinet.com/document/fortigate/7.4.0/cli-troubleshooting-cheat-sheet/420966
 
-## `config system interface`
+## `diagnose hardware deviceinfo nic port1`
 
 ```text
-config system interface
-    edit port1
-        show full-configuration
-    next
-end
+diagnose hardware deviceinfo nic port1
 ```
 
-- **Sirve para:** Mostrar todos los parámetros, incluidos predeterminados, de una interfaz desde su contexto.
-- **Parámetros:** `edit port1`: selecciona interfaz; `show full-configuration`: muestra todos los campos; no se usa `set`.
-- **Ejemplo de uso:** Auditar parámetros de interfaz durante un incidente de rutas o VDOM.
-- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.0/cli-reference
+- **Sirve para:** Consultar datos físicos de enlace, contadores y controlador de la NIC donde esté disponible.
+- **Parámetros:** `diagnose hardware deviceinfo nic`: diagnóstico de tarjeta de red; `port1`: interfaz que se consulta; sin flags.
+- **Caso de uso:** Investigar negociación o errores físicos en port1 cuando la WAN presenta intermitencia.
+- **Precaución:** Los datos varían por modelo FortiGate, ASIC y versión FortiOS.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.0/cli-troubleshooting-cheat-sheet/420966
 
-> Pendiente de validación en laboratorio. Atención: ver impacto antes de ejecutarlo.
+> Pendiente de validación en laboratorio.

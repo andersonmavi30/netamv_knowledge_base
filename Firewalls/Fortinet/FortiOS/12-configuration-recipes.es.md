@@ -358,3 +358,7 @@ diagnose vpn tunnel list
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
 
 > Pendiente de validación en laboratorio.
+
+## 🔐 Configuración completa de VPN sitio a sitio (ambos extremos)
+
+Para un **procedimiento numerado completo en dos FortiGate**, consulta la [guía IPsec site-to-site en español](13-ipsec-site-to-site.es.md) o [inglés](13-ipsec-site-to-site.md). Esta página reúne recetas de configuración breves; la guía independiente incluye ambos extremos y verificaciones.

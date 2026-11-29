@@ -66,3 +66,10 @@ This README is kept aligned with the repository’s current implementation and d
 The [FortiOS step-by-step configuration recipes](Firewalls/Fortinet/FortiOS/12-configuration-recipes.md) document address objects and groups, LAN/WAN and IP-pool SNAT policies, IPv4 static routes with `edit 0`, and route-based IKEv2 IPsec site-to-site VPNs (phase 1/2, routing, bidirectional policy and operational verification). Every example has a [Spanish counterpart](Firewalls/Fortinet/FortiOS/12-configuration-recipes.es.md), command context and lab-safety notes.
 
 > Lab-only examples, not validated on a physical FortiGate. Replace sample networks, interface names and the PSK before execution.
+
+## 🔐 FortiGate-to-FortiGate IPsec VPN lab (CLI)
+
+- **[Complete step-by-step site-to-site VPN walkthrough — English](Firewalls/Fortinet/FortiOS/13-ipsec-site-to-site.md)**
+- **[Guía completa VPN sitio a sitio — Español](Firewalls/Fortinet/FortiOS/13-ipsec-site-to-site.es.md)**
+
+Includes both peers (HQ and branch): prerequisites, address objects, IKEv2 phase 1, IPsec phase 2, `edit 0` routes, firewall policies in both directions, NAT handling, and operational validation. The examples are for a lab and require site-specific interfaces/IPs and a private PSK.
