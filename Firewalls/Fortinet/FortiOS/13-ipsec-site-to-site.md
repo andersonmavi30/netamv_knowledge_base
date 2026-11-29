@@ -175,3 +175,32 @@ end
 - **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Not lab-verified; verify real policy priority, crypto compatibility and VDOM.
+
+## Step 8 — Create HQ IPsec-to-LAN firewall policy
+
+- **Goal:** Allow the branch to initiate new sessions toward HQ LAN.
+- **Run on:** HQ FortiGate
+
+```text
+config firewall policy
+    edit 0
+        set name "S2S-BR-TO-HQ"
+        set srcintf "S2S-HQ-BR"
+        set dstintf "port2"
+        set srcaddr "S2S-BR-LAN"
+        set dstaddr "S2S-HQ-LAN"
+        set action accept
+        set schedule "always"
+        set service "PING" "HTTPS"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `srcintf/dstintf`: VPN to LAN; `srcaddr/dstaddr`: remote to local; `service`: permitted services; `nat disable`: no SNAT.
+- **Verification:** `show firewall policy`
+- **Use case:** Only required for branch-initiated sessions; return packets for an established HQ session are stateful.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; verify real policy priority, crypto compatibility and VDOM.

@@ -175,3 +175,32 @@ end
 - **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
 
 > Pendiente de validación en laboratorio; confirmar prioridad de políticas, cifrado y VDOM.
+
+## Paso 8 — Crear política IPsec a LAN en sede
+
+- **Objetivo:** Permitir que sucursal inicie nuevas sesiones hacia la LAN de sede.
+- **Ejecutar en:** FortiGate sede principal
+
+```text
+config firewall policy
+    edit 0
+        set name "S2S-BR-TO-HQ"
+        set srcintf "S2S-HQ-BR"
+        set dstintf "port2"
+        set srcaddr "S2S-BR-LAN"
+        set dstaddr "S2S-HQ-LAN"
+        set action accept
+        set schedule "always"
+        set service "PING" "HTTPS"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Parámetros:** `srcintf/dstintf`: VPN a LAN; `srcaddr/dstaddr`: remoto a local; `service`: servicios autorizados; `nat disable`: sin SNAT.
+- **Verificación:** `show firewall policy`
+- **Caso de uso:** Solo para sesiones iniciadas desde sucursal; el retorno de sesiones establecidas es stateful.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; confirmar prioridad de políticas, cifrado y VDOM.
