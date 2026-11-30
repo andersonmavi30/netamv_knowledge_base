@@ -26,3 +26,19 @@ set address S2S-HQ-LAN ip-netmask 10.10.10.0/24
 
 > Pending lab validation. No commit at this step.
 
+## 2. Create branch address object
+
+- **Purpose:** Create the remote branch LAN object for VPN policies.
+- **Command (configuration mode):**
+
+```text
+set address S2S-BR-LAN ip-netmask 10.20.20.0/24
+```
+
+- **Arguments / flags:** `set address`: create address; `S2S-BR-LAN`: object name; `ip-netmask`: remote subnet.
+- **Use case:** Reference the branch network as destination for outbound sessions.
+- **Candidate check:** `show address S2S-BR-LAN` (configuration mode; optionally `show | match S2S-` for a focused text filter).
+- **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
+
+> Pending lab validation. No commit at this step.
+

@@ -26,3 +26,19 @@ set address S2S-HQ-LAN ip-netmask 10.10.10.0/24
 
 > Pendiente de validación en laboratorio. No ejecutar commit en este paso.
 
+## 2. Crear objeto de la sucursal
+
+- **Sirve para:** Crear el objeto de red de la sucursal para las políticas VPN.
+- **Comando (modo configuración):**
+
+```text
+set address S2S-BR-LAN ip-netmask 10.20.20.0/24
+```
+
+- **Parámetros / flags:** `set address`: crear objeto; `S2S-BR-LAN`: nombre; `ip-netmask`: subred remota.
+- **Caso de uso:** Referenciar la red de sucursal como destino de las sesiones salientes.
+- **Validación candidata:** `show address S2S-BR-LAN` (en configuración; opcional `show | match S2S-` como filtro).
+- **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
+
+> Pendiente de validación en laboratorio. No ejecutar commit en este paso.
+
