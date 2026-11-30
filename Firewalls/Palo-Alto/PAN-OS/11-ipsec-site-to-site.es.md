@@ -74,3 +74,19 @@ set zone S2S-VPN network layer3 tunnel.1
 - **Referencia oficial:** https://docs.paloaltonetworks.com/ngfw/getting-started/segment-your-network-using-interfaces-and-zones/configure-interfaces-and-zones-on-the-ngfw
 
 > Pendiente de validación en laboratorio.
+
+## 5. Crear la interfaz de túnel lógica
+
+- **Sirve para:** Definir la interfaz lógica de una VPN IPsec route-based.
+
+```text
+set network interface tunnel units tunnel.1
+```
+
+- **Parámetros / flags:** `network interface tunnel`: jerarquía; `units tunnel.1`: identificador.
+- **Caso de uso:** Utilizar túnel como salida de ruta estática; no se exige IP de túnel para este ejemplo.
+- **Validación candidata:** `show network interface tunnel` (filtrar con `| match tunnel.1` si está disponible en el contexto).
+- **Precaución:** El laboratorio usa `virtual-router` clásico; Advanced Routing Engine tiene otras rutas CLI.
+- **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
+
+> Pendiente de validación en laboratorio.

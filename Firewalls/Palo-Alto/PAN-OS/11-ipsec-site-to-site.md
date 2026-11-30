@@ -74,3 +74,19 @@ set zone S2S-VPN network layer3 tunnel.1
 - **Official reference:** https://docs.paloaltonetworks.com/ngfw/getting-started/segment-your-network-using-interfaces-and-zones/configure-interfaces-and-zones-on-the-ngfw
 
 > Not lab-verified.
+
+## 5. Create the logical tunnel interface
+
+- **Purpose:** Define a route-based tunnel interface for the IPSec VPN.
+
+```text
+set network interface tunnel units tunnel.1
+```
+
+- **Arguments / flags:** `network interface tunnel`: tunnel interface hierarchy; `units tunnel.1`: tunnel number.
+- **Use case:** Use the interface as the next hop in the static route; an IP on tunnel.1 is optional for this static route example.
+- **Candidate check:** `show network interface tunnel` (narrow using `| match tunnel.1` if supported in current CLI context).
+- **Caution:** Classic `virtual-router` is used in this lab; PAN-OS Advanced Routing Engine uses different CLI paths.
+- **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
+
+> Not lab-verified.
