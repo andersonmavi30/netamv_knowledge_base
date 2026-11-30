@@ -263,3 +263,56 @@ commit
 - **Referencia oficial:** https://docs.paloaltonetworks.com/ngfw/pan-os-cli-quick-start/use-the-cli/cli-jump-start
 
 > Pendiente de validación en laboratorio.
+
+## 15. Verificar SA IKE/IPsec, ruta y políticas
+
+- **Sirve para:** Comprobar fase 1 IKE, fase 2 ESP, contadores y rutas después del commit aprobado.
+
+```text
+show vpn ike-sa
+show vpn ipsec-sa
+show vpn flow
+show routing route
+```
+
+- **Parámetros / flags:** `show vpn ike-sa`: asociaciones IKE; `show vpn ipsec-sa`: asociaciones ESP; `show vpn flow`: túnel y contadores; `show routing route`: rutas operativas (VR clásico).
+- **Filtros / caso práctico:** `show vpn ike-sa | match S2S`; `show vpn ipsec-sa | match S2S`; `show routing route | match 10.20.20`. Un filtro textual no demuestra tráfico por el túnel.
+- **Caso de uso:** Generar ICMP/HTTPS autorizado entre hosts; comprobar retorno, reglas, propuestas IKE/ESP, PSK y WAN UDP/500, UDP/4500/ESP si no aparecen SA.
+- **Referencia oficial:** https://docs.paloaltonetworks.com/ngfw/pan-os-cli-quick-start/cli-cheat-sheet-networking
+
+> Pendiente de validación en laboratorio. La sintaxis depende de PAN-OS y motor de rutas.
+
+## FortiGate no: Palo Alto de sucursal — configuración recíproca
+
+Los 15 pasos anteriores configuran la **sede principal**. **En el Palo Alto de sucursal**, crear los mismos dos objetos (`S2S-HQ-LAN`, `S2S-BR-LAN`), usar WAN existente `ethernet1/1` y LAN `ethernet1/2`, asociar `S2S-TRUST` a la **LAN local de sucursal**, `S2S-VPN` a `tunnel.1` y ambas interfaces al VR `default`. Replicar perfiles IKE/ESP de los pasos 7 y 8. Aplicar **peer, túnel, ruta y políticas inversas**:
+
+```text
+configure
+set network ike gateway S2S-HQ authentication pre-shared-key key REPLACE_WITH_PRIVATE_STRONG_PSK
+set network ike gateway S2S-HQ local-address interface ethernet1/1
+set network ike gateway S2S-HQ local-address ip 203.0.113.20
+set network ike gateway S2S-HQ peer-address ip 198.51.100.10
+set network ike gateway S2S-HQ protocol ikev2 ike-crypto-profile S2S-IKE
+set network tunnel ipsec S2S-IPSEC-BR tunnel-interface tunnel.1
+set network tunnel ipsec S2S-IPSEC-BR auto-key ike-gateway S2S-HQ
+set network tunnel ipsec S2S-IPSEC-BR auto-key ipsec-crypto-profile S2S-ESP
+set network virtual-router default routing-table ip static-route S2S-TO-HQ destination 10.10.10.0/24
+set network virtual-router default routing-table ip static-route S2S-TO-HQ interface tunnel.1
+set rulebase security rules S2S-BR-TO-HQ from S2S-TRUST
+set rulebase security rules S2S-BR-TO-HQ to S2S-VPN
+set rulebase security rules S2S-BR-TO-HQ source S2S-BR-LAN
+set rulebase security rules S2S-BR-TO-HQ destination S2S-HQ-LAN
+set rulebase security rules S2S-BR-TO-HQ application [ ping ssl web-browsing ]
+set rulebase security rules S2S-BR-TO-HQ service application-default
+set rulebase security rules S2S-BR-TO-HQ action allow
+set rulebase security rules S2S-HQ-TO-BR from S2S-VPN
+set rulebase security rules S2S-HQ-TO-BR to S2S-TRUST
+set rulebase security rules S2S-HQ-TO-BR source S2S-HQ-LAN
+set rulebase security rules S2S-HQ-TO-BR destination S2S-BR-LAN
+set rulebase security rules S2S-HQ-TO-BR application [ ping ssl web-browsing ]
+set rulebase security rules S2S-HQ-TO-BR service application-default
+set rulebase security rules S2S-HQ-TO-BR action allow
+show | match S2S-
+```
+
+**Verificaciones sucursal:** revisar candidato con `show config diff`, aprobar y ejecutar `commit` por separado. Después consultar `show vpn ike-sa | match S2S`, `show vpn ipsec-sa | match S2S`, `show routing route | match 10.10.10`. **No utilizar las WAN de ejemplo ni la PSK ficticia en producción.** En peers multivendor deben coincidir selectores/proxy IDs y rutas. Revisar reglas Panorama, exenciones NAT y servicios. Si existe una regla de NAT origen que también coincide con el tráfico VPN, puede requerirse una regla de no-NAT con precedencia; el ejemplo presupone que ninguna hace match.
