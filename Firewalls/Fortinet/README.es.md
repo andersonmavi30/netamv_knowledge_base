@@ -1231,3 +1231,927 @@ diagnose debug application miglogd 0x1000
 
 ---
 
+## 9. Verificaciones operativas extendidas
+
+### 🧭 Verificaciones operativas — ampliación · Fortinet FortiOS
+
+
+**Compatibilidad:** FortiOS 7.x. Los comandos no se han ejecutado en equipos; confirma la sintaxis con `?` y la documentación de tu versión.
+
+#### Estado SLA SD-WAN
+
+```text
+diagnose sys sdwan health-check | grep -i state
+```
+
+- **Sirve para:** Revisa latencia, pérdida y jitter de cada chequeo SD-WAN.
+- **Parámetros / flags:** health-check: sondas SD-WAN; nombre opcional según versión.
+- **Caso real:** Investigar si un ISP incumple el SLA.
+- **Filtro / comprobación:** `diagnose sys sdwan health-check | grep -i state`
+
+#### Rutas por políticas en forwarding
+
+```text
+diagnose firewall proute list | grep 198.51.100
+```
+
+- **Sirve para:** Muestra rutas por política y decisiones SD-WAN en el plano de datos.
+- **Parámetros / flags:** proute: routing por políticas; list: entradas y contadores.
+- **Caso real:** Verificar interfaz de salida seleccionada para un destino.
+- **Filtro / comprobación:** `diagnose firewall proute list | grep 198.51.100`
+
+#### Procesos y consumo de CPU
+
+```text
+diagnose sys top 1 10
+```
+
+- **Sirve para:** Observa los procesos de mayor consumo durante una prueba corta.
+- **Parámetros / flags:** 1: refresco en segundos; 10: cantidad de procesos; q: salir.
+- **Caso real:** Diagnosticar picos de CPU sin capturar tráfico.
+- **Filtro / comprobación:** `Interactive: press q to quit (no pipe).`
+
+#### Estado de vecinos OSPF
+
+```text
+get router info ospf neighbor | grep 192.0.2
+```
+
+- **Sirve para:** Lista vecinos OSPF y estado de adyacencia.
+- **Parámetros / flags:** ospf neighbor: vista de vecinos; requiere OSPF configurado.
+- **Caso real:** Detectar vecino que no alcanza Full.
+- **Filtro / comprobación:** `get router info ospf neighbor | grep 192.0.2`
+
+#### Estado de link-monitor
+
+```text
+diagnose sys link-monitor status | grep -i status
+```
+
+- **Sirve para:** Consulta estado de sondas link-monitor y failover.
+- **Parámetros / flags:** status: estado de monitores configurados.
+- **Caso real:** Identificar sonda WAN fallida antes de tocar rutas.
+- **Filtro / comprobación:** `diagnose sys link-monitor status | grep -i status`
+
+> ⚠️ Comandos de diagnóstico sobre funciones opcionales no devuelven información cuando esas funciones no están configuradas. Detén los monitores interactivos al terminar.
+
+**Referencia**: [Fortinet FortiOS](https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/818746/sd-wan-related-diagnose-commands)
+
+#### Estadísticas de sesiones
+
+```text
+diagnose sys session stat
+```
+
+- **Propósito:** Inspeccionar utilización de la tabla de sesiones y contadores de creación y expiración.
+- **Parámetros / flags:** stat: contadores agregados, sin listar cada flujo.
+- **Uso operativo:** Diagnosticar crecimiento repentino de sesiones.
+- **Referencia:** https://docs.fortinet.com/
+
+#### Resumen de túneles IPsec
+
+```text
+get vpn ipsec tunnel summary
+```
+
+- **Propósito:** Consultar túneles IPsec establecidos y sus contadores.
+- **Parámetros / flags:** summary: estado resumido; requiere IPsec configurado.
+- **Uso operativo:** Verificar la VPN antes de habilitar depuración IKE.
+
+#### Estado de rendimiento del sistema
+
+```text
+get system performance status
+```
+
+- **Propósito:** Consultar CPU, memoria, sesiones y tiempo de actividad.
+- **Parámetros / flags:** performance status: métricas generales; los campos dependen de la versión.
+- **Uso operativo:** Revisar saturación de recursos antes de activar depuración.
+- **Validación:** Pendiente de prueba en laboratorio; verificar versión y permisos.
+
+#### Estado del clúster HA
+
+```text
+get system ha status
+```
+
+- **Propósito:** Revisar modo HA, miembros del clúster y estado de conmutación.
+- **Parámetros / flags:** ha status: resumen de alta disponibilidad; requiere HA configurado.
+- **Uso operativo:** Confirmar la unidad primaria y la sincronización al analizar failover.
+- **Validación:** Pendiente de laboratorio; confirmar versión y contexto CLI.
+
+#### `diagnose sys top-summary`
+
+```text
+diagnose sys top-summary
+```
+
+- **Sirve para:** Mostrar resumen de consumo de recursos por procesos cuando esté disponible.
+- **Parámetros:** `top-summary`: resumen de procesos y recursos; disponibilidad depende de versión.
+- **Ejemplo de uso:** Detectar consumo alto de CPU antes de diagnósticos intensivos.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.0/cli-troubleshooting-cheat-sheet/420966
+
+> Pendiente de validación en laboratorio; confirma versión.
+
+#### `diagnose autoupdate versions`
+
+```text
+diagnose autoupdate versions
+```
+
+- **Sirve para:** Mostrar versiones instaladas de firmas y componentes FortiGuard.
+- **Parámetros:** `autoupdate versions`: lista versiones de paquetes; solo consulta.
+- **Ejemplo de uso:** Confirmar paquetes IPS/AV instalados tras actualizar.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.0/cli-troubleshooting-cheat-sheet/420966
+
+> Pendiente de validación en laboratorio; confirma versión.
+
+#### `diagnose sys vd list`
+
+```text
+diagnose sys vd list
+```
+
+- **Sirve para:** Mostrar identificadores de VDOM y estadísticas operativas relacionadas.
+- **Parámetros:** `sys vd list`: muestra metadatos y estado de VDOM.
+- **Ejemplo de uso:** Confirmar mapeo de VDOM antes de diagnóstico.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.0/cli-troubleshooting-cheat-sheet/420966
+
+> Pendiente de validación en laboratorio; confirma disponibilidad por versión.
+
+---
+
+## 10. Consultas específicas
+
+### Búsquedas de operación — Fortinet FortiOS
+
+
+> Los ejemplos son orientativos: valida el modelo, release y ayuda de CLI antes de usarlos.
+
+#### Decisiones SD-WAN
+
+```text
+diagnose sys sdwan service | grep -i member
+```
+
+- **Sirve para:** Decisiones SD-WAN.
+- **Opciones y filtros:** service: estado y selección
+- **Caso práctico:** Consultar solo los datos relevantes de este equipo para investigar una falla sin recorrer toda la salida.
+
+#### Sesiones por IP origen
+
+```text
+diagnose sys session list | grep 192.0.2.10
+```
+
+- **Sirve para:** Sesiones por IP origen.
+- **Opciones y filtros:** list: sesiones activas
+- **Caso práctico:** Consultar solo los datos relevantes de este equipo para investigar una falla sin recorrer toda la salida.
+
+#### Resumen de vecinos BGP
+
+```text
+get router info bgp summary | grep 192.0.2
+```
+
+- **Sirve para:** Resumen de vecinos BGP.
+- **Opciones y filtros:** summary: vecinos resumidos
+- **Caso práctico:** Consultar solo los datos relevantes de este equipo para investigar una falla sin recorrer toda la salida.
+
+#### Contadores físicos de NIC
+
+```text
+diagnose hardware deviceinfo nic port1 | grep -i error
+```
+
+- **Sirve para:** Contadores físicos de NIC.
+- **Opciones y filtros:** nic port1: interfaz
+- **Caso práctico:** Consultar solo los datos relevantes de este equipo para investigar una falla sin recorrer toda la salida.
+
+#### ARP de un host
+
+Consulta el comando `get system arp | grep 192.0.2.10` en la [guía de consultas](01-show.es.md).
+
+---
+
+## 11. Recetas de configuración paso a paso
+
+### 🧪 Recetas de configuración FortiOS — paso a paso
+
+
+**Alcance del laboratorio:** FortiOS 7.x, un VDOM. Los ejemplos usan IP privadas o reservadas para documentación; reemplaza nombres, interfaces, gateways y secretos por los de tu entorno. La configuración tiene efectos inmediatos. Respalda y verifica sintaxis antes de producción.
+
+#### 1. Crear el objeto IPv4 local
+
+**Objetivo:** Crear un objeto reutilizable para políticas LAN y VPN.
+
+**Pasos (CLI):**
+
+```text
+config firewall address
+    edit "LAB-LOCAL"
+        set subnet 10.10.10.0 255.255.255.0
+        set comment "Local laboratory network"
+    next
+end
+```
+
+- **Parámetros:** `edit`: nombre; `set subnet`: red/máscara; `set comment`: descripción; `next/end`: guardar/salir.
+- **Caso de uso:** Referenciar la red local dentro del grupo que se creará.
+- **Verificación:** `show firewall address LAB-LOCAL`
+- **Precaución:** Confirmar nombres, VDOM y referencias previas; no sobrescribir configuraciones de producción sin revisar.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+
+#### 2. Crear el objeto IPv4 remoto
+
+**Objetivo:** Crear el objeto de red destino para una VPN IPsec site-to-site.
+
+**Pasos (CLI):**
+
+```text
+config firewall address
+    edit "LAB-REMOTE"
+        set subnet 10.20.20.0 255.255.255.0
+        set comment "Remote VPN laboratory network"
+    next
+end
+```
+
+- **Parámetros:** `edit`: nombre del objeto; `set subnet`: red remota y máscara; `next/end`: guardar.
+- **Caso de uso:** Usar la subred remota en reglas de VPN entrantes y salientes.
+- **Verificación:** `show firewall address LAB-REMOTE`
+- **Precaución:** Confirmar nombres, VDOM y referencias previas; no sobrescribir configuraciones de producción sin revisar.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+
+#### 3. Crear un grupo con objetos existentes
+
+**Objetivo:** Agrupar objetos de dirección ya existentes.
+
+**Pasos (CLI):**
+
+```text
+config firewall addrgrp
+    edit "GRP-LAB-NETWORKS"
+        set member "LAB-LOCAL" "LAB-REMOTE"
+        set comment "Example group for lab references"
+    next
+end
+```
+
+- **Parámetros:** `edit`: nombre del grupo; `set member`: reemplaza la lista completa de miembros; `set comment`: descripción; `next/end`: guardar.
+- **Caso de uso:** Simplificar políticas o revisiones de inventario de varias redes.
+- **Verificación:** `show firewall addrgrp GRP-LAB-NETWORKS`
+- **Precaución:** Confirmar nombres, VDOM y referencias previas; no sobrescribir configuraciones de producción sin revisar.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+
+
+#### 4. Crear una política de LAN a WAN
+
+**Objetivo:** Permitir HTTPS/DNS desde LAN a WAN aplicando SNAT con la IP de interfaz.
+
+**Pasos (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-LAN-TO-WAN"
+        set srcintf "port2"
+        set dstintf "port1"
+        set srcaddr "LAB-LOCAL"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "HTTPS" "DNS"
+        set nat enable
+        set logtraffic all
+    next
+end
+```
+
+- **Parámetros:** `edit 0`: nuevo ID de política; `srcintf/dstintf`: sentido; `srcaddr/dstaddr`: objetos; `service`: protocolos autorizados; `nat`: SNAT de interfaz; `logtraffic`: registros.
+- **Caso de uso:** Permitir salida controlada a internet desde la LAN del laboratorio.
+- **Verificación:** `show firewall policy` — Revisar la entrada y el ID asignado.
+- **Precaución:** Adaptar interfaces y redes alcanzables. El orden de políticas y el SNAT centralizado pueden cambiar el comportamiento. Revisar impactos antes de producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+
+#### 5. Crear un IP pool NAT tipo overload
+
+**Objetivo:** Definir un pool SNAT explícito para tráfico saliente de laboratorio.
+
+**Pasos (CLI):**
+
+```text
+config firewall ippool
+    edit "POOL-LAB-WAN"
+        set type overload
+        set startip 198.51.100.50
+        set endip 198.51.100.50
+        set arp-reply disable
+    next
+end
+```
+
+- **Parámetros:** `type overload`: compartir IP con puertos; `startip/endip`: rango del pool; `arp-reply disable`: no responder ARP en este ejemplo.
+- **Caso de uso:** Documentar SNAT con pool antes de asociarlo a una política.
+- **Verificación:** `show firewall ippool POOL-LAB-WAN` — Revisar la entrada y el ID asignado.
+- **Precaución:** Adaptar interfaces y redes alcanzables. El orden de políticas y el SNAT centralizado pueden cambiar el comportamiento. Revisar impactos antes de producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+
+#### 6. Aplicar el IP pool NAT en una política
+
+**Objetivo:** Crear una política de salida que utilice el pool IP definido anteriormente.
+
+**Pasos (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-LAN-SNAT-POOL"
+        set srcintf "port2"
+        set dstintf "port1"
+        set srcaddr "LAB-LOCAL"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "HTTPS"
+        set nat enable
+        set ippool enable
+        set poolname "POOL-LAB-WAN"
+        set logtraffic all
+    next
+end
+```
+
+- **Parámetros:** `ippool enable`: usar NAT por pool; `poolname`: elegir pool; `edit 0`: nueva política; `nat enable`: activar SNAT.
+- **Caso de uso:** Controlar la IP de origen pública de ciertos flujos HTTPS.
+- **Verificación:** `show firewall policy` — Revisar la entrada y el ID asignado.
+- **Precaución:** Adaptar interfaces y redes alcanzables. El orden de políticas y el SNAT centralizado pueden cambiar el comportamiento. Revisar impactos antes de producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+
+#### 7. Agregar una ruta estática con edit 0
+
+**Objetivo:** Crear una ruta IPv4 nueva sin seleccionar un ID de ruta existente.
+
+**Pasos (CLI):**
+
+```text
+config router static
+    edit 0
+        set dst 203.0.113.0 255.255.255.0
+        set gateway 198.51.100.1
+        set device "port1"
+        set distance 10
+        set comment "Documentation-only lab route"
+    next
+end
+```
+
+- **Parámetros:** `edit 0`: asignar siguiente entrada libre; `dst`: red destino; `gateway`: siguiente salto alcanzable; `device`: interfaz; `distance`: distancia administrativa.
+- **Caso de uso:** Enrutar una red de documentación hacia un gateway WAN de laboratorio.
+- **Verificación:** `get router info routing-table all` — Revisar la entrada y el ID asignado.
+- **Precaución:** Adaptar interfaces y redes alcanzables. El orden de políticas y el SNAT centralizado pueden cambiar el comportamiento. Revisar impactos antes de producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+
+#### 8. Configurar fase 1 de VPN IPsec route-based (IKEv2)
+
+**Objetivo:** Definir el extremo IKEv2 y parámetros criptográficos para un peer remoto estático.
+
+**Pasos (CLI):**
+
+```text
+config vpn ipsec phase1-interface
+    edit "VPN-LAB-BRANCH"
+        set interface "port1"
+        set ike-version 2
+        set remote-gw 203.0.113.2
+        set proposal aes256-sha256
+        set dhgrp 14
+        set psksecret "REPLACE_WITH_A_STRONG_UNIQUE_PSK"
+    next
+end
+```
+
+- **Parámetros:** `interface`: WAN física; `ike-version 2`: IKEv2; `remote-gw`: IP del peer; `proposal`: cifrado/integridad; `dhgrp`: grupo Diffie–Hellman; `psksecret`: secreto compartido.
+- **Caso de uso:** Preparar un enlace de laboratorio con IKE compatible en ambos extremos.
+- **Verificación:** `show vpn ipsec phase1-interface VPN-LAB-BRANCH`
+- **Precaución:** Las IP son ejemplos reservados para documentación. El peer requiere configuración simétrica y una clave fuerte autorizada; revisar WAN, redes solapadas y orden de políticas. Restringir `ALL` en producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+
+#### 9. Configurar fase 2 IPsec con selectores de subred
+
+**Objetivo:** Definir cifrado de datos y selectores de tráfico local/remoto.
+
+**Pasos (CLI):**
+
+```text
+config vpn ipsec phase2-interface
+    edit "VPN-LAB-BRANCH-P2"
+        set phase1name "VPN-LAB-BRANCH"
+        set proposal aes256-sha256
+        set pfs enable
+        set dhgrp 14
+        set src-subnet 10.10.10.0 255.255.255.0
+        set dst-subnet 10.20.20.0 255.255.255.0
+        set auto-negotiate enable
+    next
+end
+```
+
+- **Parámetros:** `phase1name`: fase 1 asociada; `proposal`: ESP; `pfs/dhgrp`: secreto perfecto; `src-subnet/dst-subnet`: selectores; `auto-negotiate`: iniciar fase 2.
+- **Caso de uso:** Hacer coincidir selectores en el peer remoto, invirtiendo los roles local/remoto.
+- **Verificación:** `show vpn ipsec phase2-interface VPN-LAB-BRANCH-P2`
+- **Precaución:** Las IP son ejemplos reservados para documentación. El peer requiere configuración simétrica y una clave fuerte autorizada; revisar WAN, redes solapadas y orden de políticas. Restringir `ALL` en producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+
+#### 10. Agregar ruta estática por la interfaz virtual IPsec
+
+**Objetivo:** Enrutar la subred de la sucursal por la interfaz IPsec route-based.
+
+**Pasos (CLI):**
+
+```text
+config router static
+    edit 0
+        set dst 10.20.20.0 255.255.255.0
+        set device "VPN-LAB-BRANCH"
+        set comment "Route lab remote network over IPsec"
+    next
+end
+```
+
+- **Parámetros:** `edit 0`: nueva ruta; `dst`: red remota; `device`: interfaz virtual IPsec; omitir `gateway` en este ejemplo route-based.
+- **Caso de uso:** Establecer ruta explícita a la red remota cuando no se usa creación automática de rutas.
+- **Verificación:** `get router info routing-table all`
+- **Precaución:** Las IP son ejemplos reservados para documentación. El peer requiere configuración simétrica y una clave fuerte autorizada; revisar WAN, redes solapadas y orden de políticas. Restringir `ALL` en producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+
+#### 11. Permitir tráfico LAN a VPN sin NAT
+
+**Objetivo:** Permitir sesiones originadas en LAN hacia el túnel IPsec sin traducir origen.
+
+**Pasos (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-LAN-TO-IPSEC"
+        set srcintf "port2"
+        set dstintf "VPN-LAB-BRANCH"
+        set srcaddr "LAB-LOCAL"
+        set dstaddr "LAB-REMOTE"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Parámetros:** `srcintf/dstintf`: LAN/túnel; `srcaddr/dstaddr`: redes; `service ALL`: servicios amplios solo en laboratorio; `nat disable`: preservar IP origen.
+- **Caso de uso:** Probar acceso LAN a sucursal después de disponer de peer y ruta.
+- **Verificación:** `show firewall policy`
+- **Precaución:** Las IP son ejemplos reservados para documentación. El peer requiere configuración simétrica y una clave fuerte autorizada; revisar WAN, redes solapadas y orden de políticas. Restringir `ALL` en producción.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+
+#### 12. Permitir sesiones VPN a LAN sin NAT
+
+**Objetivo:** Permitir sesiones iniciadas por la sucursal remota; el retorno de sesiones iniciadas desde LAN es stateful y no requiere esta segunda regla.
+
+**Pasos (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-IPSEC-TO-LAN"
+        set srcintf "VPN-LAB-BRANCH"
+        set dstintf "port2"
+        set srcaddr "LAB-REMOTE"
+        set dstaddr "LAB-LOCAL"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Parámetros:** `srcintf/dstintf`: sentido VPN-LAN; `srcaddr/dstaddr`: redes remota/local; `nat disable`: sin traducción; `edit 0`: nueva política.
+- **Caso de uso:** Permitir que la sucursal inicie sesiones autorizadas hacia la sede principal.
+- **Verificación:** `show firewall policy`
+- **Precaución:** Limitar servicios amplios al laboratorio. Registrar los IDs reales de política/ruta; `edit 0` crea un ID y no identifica la entrada 0 para editarla después. No divulgar PSK reales.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+
+#### 13. Validar objetos, ruta, políticas y túnel IPsec
+
+**Objetivo:** Comprobar objetos, políticas, rutas instaladas y presencia del túnel negociado.
+
+**Pasos (CLI):**
+
+```text
+show firewall address LAB-LOCAL
+show firewall address LAB-REMOTE
+show firewall addrgrp GRP-LAB-NETWORKS
+show firewall ippool POOL-LAB-WAN
+show firewall policy
+get router info routing-table all
+get vpn ipsec tunnel summary
+diagnose vpn tunnel list
+```
+
+- **Parámetros:** `show`: consultar configuración; `get router info`: tabla de rutas operativa; `get vpn ipsec tunnel summary`: resumen VPN; `diagnose vpn tunnel list`: estados y selectores detallados.
+- **Caso de uso:** Confirmar la VPN después de configurar el peer remoto y generar tráfico autorizado.
+- **Verificación:** `get vpn ipsec tunnel summary`
+- **Precaución:** Limitar servicios amplios al laboratorio. Registrar los IDs reales de política/ruta; `edit 0` crea un ID y no identifica la entrada 0 para editarla después. No divulgar PSK reales.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Pendiente de validación en laboratorio.
+
+#### 🔐 Configuración completa de VPN sitio a sitio (ambos extremos)
+
+Para un **procedimiento numerado completo en dos FortiGate**, consulta la [guía IPsec site-to-site en español](13-ipsec-site-to-site.es.md) o [inglés](13-ipsec-site-to-site.md). Esta página reúne recetas de configuración breves; la guía independiente incluye ambos extremos y verificaciones.
+
+---
+
+## 12. VPN IPsec sitio a sitio completa: dos FortiGate
+
+### 🔐 VPN IPsec sitio a sitio — dos FortiGate, guía CLI completa
+
+
+**Topología:** sede principal WAN `port1` = 198.51.100.10; LAN `port2` = 10.10.10.0/24. Sucursal WAN `port1` = 203.0.113.20; LAN `port2` = 10.20.20.0/24. IPsec route-based IKEv2, autenticación PSK, VDOM único, NAT por política (SNAT central deshabilitado). Las IP WAN son **reservadas para documentación y no enrutan en Internet**. Reemplazar por IP reales alcanzables. Cada equipo requiere WAN/LAN y ruta predeterminada operativas, accesibilidad UDP 500/4500 y ESP, y redes sin solapamiento. No ejecutar en producción sin adaptar.
+
+**Orden:** requisitos → objetos de ambos sitios → IKE/ESP/ruta/políticas sede → IKE/ESP/ruta/políticas sucursal → verificaciones. Usar la misma PSK fuerte, privada y almacenada con seguridad, nunca el texto del ejemplo.
+
+#### Paso 1 — Revisar requisitos previos en ambos FortiGate
+
+- **Objetivo:** Confirmar versión, direcciones WAN/LAN y conectividad antes de configurar.
+- **Ejecutar en:** ambos FortiGate
+
+```text
+get system status
+get system interface
+get router info routing-table all
+get vpn ipsec tunnel summary
+```
+
+- **Parámetros:** `get system status`: versión; `get system interface`: IP de interfaces; `get router info routing-table all`: rutas; `get vpn ipsec tunnel summary`: túneles existentes.
+- **Caso de uso / validación:** En ambos FortiGate, registrar WAN port1, LAN port2 y ruta por defecto. Confirmar alcance del peer por el proveedor.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; revisar versión y configuración existente.
+
+#### Paso 2 — Crear objetos de red local y remota en sede principal
+
+- **Objetivo:** Crear objetos de dirección para origen en sede principal y destino sucursal.
+- **Ejecutar en:** FortiGate sede principal
+
+```text
+config firewall address
+    edit "S2S-HQ-LAN"
+        set subnet 10.10.10.0 255.255.255.0
+    next
+    edit "S2S-BR-LAN"
+        set subnet 10.20.20.0 255.255.255.0
+    next
+end
+```
+
+- **Parámetros:** `edit`: nombre; `set subnet`: red y máscara; `next`: guardar objeto; `end`: salir.
+- **Caso de uso / validación:** Reuse these objects in HQ's outgoing and incoming VPN policies.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; revisar versión y configuración existente.
+
+#### Paso 3 — Crear objetos locales y remotos en sucursal
+
+- **Objetivo:** Preparar los objetos de las dos redes en el FortiGate de sucursal.
+- **Ejecutar en:** FortiGate sucursal
+
+```text
+config firewall address
+    edit "S2S-BR-LAN"
+        set subnet 10.20.20.0 255.255.255.0
+    next
+    edit "S2S-HQ-LAN"
+        set subnet 10.10.10.0 255.255.255.0
+    next
+end
+```
+
+- **Parámetros:** `edit`: crear/seleccionar objeto; `set subnet`: red protegida; `next/end`: guardar y salir.
+- **Caso de uso / validación:** The branch uses 10.20.20.0/24 as source and 10.10.10.0/24 as destination.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; revisar versión y configuración existente.
+
+
+#### Paso 4 — Configurar fase 1 IKEv2 en sede
+
+- **Objetivo:** Crear el peer IKE de sede y desactivar rutas automáticas para instalar una ruta explícita.
+- **Ejecutar en:** FortiGate sede principal
+
+```text
+config vpn ipsec phase1-interface
+    edit "S2S-HQ-BR"
+        set interface "port1"
+        set ike-version 2
+        set remote-gw 203.0.113.20
+        set proposal aes256-sha256
+        set dhgrp 14
+        set add-route disable
+        set psksecret "REPLACE_WITH_PRIVATE_PSK"
+    next
+end
+```
+
+- **Parámetros:** `interface`: WAN; `ike-version 2`: IKEv2; `remote-gw`: WAN sucursal; `proposal`: cifrado/integridad IKE; `dhgrp`: grupo DH; `add-route disable`: ruta manual; `psksecret`: clave compartida.
+- **Verificación:** `show vpn ipsec phase1-interface S2S-HQ-BR`
+- **Caso de uso:** Usar la misma PSK fuerte en sucursal y confirmar IP/algoritmos.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; adaptar claves, interfaces WAN e IP a cada sede.
+
+#### Paso 5 — Configurar fase 2 IPsec en sede
+
+- **Objetivo:** Vincular fase 2 con selectores origen sede y destino sucursal.
+- **Ejecutar en:** FortiGate sede principal
+
+```text
+config vpn ipsec phase2-interface
+    edit "S2S-HQ-BR-P2"
+        set phase1name "S2S-HQ-BR"
+        set proposal aes256-sha256
+        set pfs enable
+        set dhgrp 14
+        set src-subnet 10.10.10.0 255.255.255.0
+        set dst-subnet 10.20.20.0 255.255.255.0
+        set auto-negotiate enable
+    next
+end
+```
+
+- **Parámetros:** `phase1name`: túnel asociado; `proposal`: ESP; `pfs/dhgrp`: secreto perfecto; `src-subnet/dst-subnet`: selectores; `auto-negotiate`: iniciar fase 2.
+- **Verificación:** `show vpn ipsec phase2-interface S2S-HQ-BR-P2`
+- **Caso de uso:** Confirmar cifrado idéntico en sucursal y selectores invertidos.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; adaptar claves, interfaces WAN e IP a cada sede.
+
+#### Paso 6 — Instalar ruta estática hacia sucursal en sede
+
+- **Objetivo:** Enviar tráfico hacia la red sucursal mediante interfaz virtual IPsec.
+- **Ejecutar en:** FortiGate sede principal
+
+```text
+config router static
+    edit 0
+        set dst 10.20.20.0 255.255.255.0
+        set device "S2S-HQ-BR"
+        set comment "S2S branch LAN via IPsec"
+    next
+end
+```
+
+- **Parámetros:** `edit 0`: crea ID nuevo; `dst`: LAN remota; `device`: interfaz IPsec; `comment`: descripción; no se requiere gateway en este ejemplo.
+- **Verificación:** `get router info routing-table all`
+- **Caso de uso:** Verificar selección de ruta y registrar el ID real asignado.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; adaptar claves, interfaces WAN e IP a cada sede.
+
+#### Paso 7 — Crear política LAN a IPsec en sede
+
+- **Objetivo:** Permitir tráfico iniciado desde sede hacia sucursal sin NAT.
+- **Ejecutar en:** FortiGate sede principal
+
+```text
+config firewall policy
+    edit 0
+        set name "S2S-HQ-TO-BR"
+        set srcintf "port2"
+        set dstintf "S2S-HQ-BR"
+        set srcaddr "S2S-HQ-LAN"
+        set dstaddr "S2S-BR-LAN"
+        set action accept
+        set schedule "always"
+        set service "PING" "HTTPS"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Parámetros:** `edit 0`: ID nuevo; `srcintf/dstintf`: LAN a VPN; `srcaddr/dstaddr`: objetos; `service`: PING/HTTPS; `nat disable`: sin traducción; `logtraffic all`: registrar tráfico.
+- **Verificación:** `show firewall policy`
+- **Caso de uso:** Autorizar sesiones sede-sucursal; revisar orden de las políticas.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; confirmar prioridad de políticas, cifrado y VDOM.
+
+#### Paso 8 — Crear política IPsec a LAN en sede
+
+- **Objetivo:** Permitir que sucursal inicie nuevas sesiones hacia la LAN de sede.
+- **Ejecutar en:** FortiGate sede principal
+
+```text
+config firewall policy
+    edit 0
+        set name "S2S-BR-TO-HQ"
+        set srcintf "S2S-HQ-BR"
+        set dstintf "port2"
+        set srcaddr "S2S-BR-LAN"
+        set dstaddr "S2S-HQ-LAN"
+        set action accept
+        set schedule "always"
+        set service "PING" "HTTPS"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Parámetros:** `srcintf/dstintf`: VPN a LAN; `srcaddr/dstaddr`: remoto a local; `service`: servicios autorizados; `nat disable`: sin SNAT.
+- **Verificación:** `show firewall policy`
+- **Caso de uso:** Solo para sesiones iniciadas desde sucursal; el retorno de sesiones establecidas es stateful.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; confirmar prioridad de políticas, cifrado y VDOM.
+
+#### Paso 9 — Configurar fase 1 IKEv2 en sucursal
+
+- **Objetivo:** Crear fase 1 recíproca apuntando a la WAN de sede.
+- **Ejecutar en:** FortiGate sucursal
+
+```text
+config vpn ipsec phase1-interface
+    edit "S2S-BR-HQ"
+        set interface "port1"
+        set ike-version 2
+        set remote-gw 198.51.100.10
+        set proposal aes256-sha256
+        set dhgrp 14
+        set add-route disable
+        set psksecret "REPLACE_WITH_PRIVATE_PSK"
+    next
+end
+```
+
+- **Parámetros:** `interface`: WAN sucursal; `ike-version`: IKEv2; `remote-gw`: WAN sede; `proposal/dhgrp`: iguales a sede; `add-route disable`: ruta manual; `psksecret`: PSK compartida.
+- **Verificación:** `show vpn ipsec phase1-interface S2S-BR-HQ`
+- **Caso de uso:** Usar la misma PSK generada de forma segura y propuestas IKE compatibles.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; confirmar prioridad de políticas, cifrado y VDOM.
+
+#### Paso 10 — Configurar fase 2 IPsec en sucursal
+
+- **Objetivo:** Crear selectores de fase 2 invertidos respecto a sede, con ESP y PFS compatibles.
+- **Ejecutar en:** FortiGate sucursal
+
+```text
+config vpn ipsec phase2-interface
+    edit "S2S-BR-HQ-P2"
+        set phase1name "S2S-BR-HQ"
+        set proposal aes256-sha256
+        set pfs enable
+        set dhgrp 14
+        set src-subnet 10.20.20.0 255.255.255.0
+        set dst-subnet 10.10.10.0 255.255.255.0
+        set auto-negotiate enable
+    next
+end
+```
+
+- **Parámetros:** `phase1name`: túnel; `proposal`: ESP; `pfs/dhgrp`: PFS; `src-subnet`: LAN sucursal; `dst-subnet`: LAN sede; `auto-negotiate`: iniciar fase 2.
+- **Verificación:** `show vpn ipsec phase2-interface S2S-BR-HQ-P2`
+- **Caso de uso:** Comprobar propuesta y selectores inversos.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; revisar equipo, versión, VDOM y orden de políticas.
+
+#### Paso 11 — Instalar ruta sucursal hacia LAN de sede
+
+- **Objetivo:** Enrutar tráfico hacia sede mediante interfaz IPsec virtual de sucursal.
+- **Ejecutar en:** FortiGate sucursal
+
+```text
+config router static
+    edit 0
+        set dst 10.10.10.0 255.255.255.0
+        set device "S2S-BR-HQ"
+        set comment "HQ LAN over IPsec"
+    next
+end
+```
+
+- **Parámetros:** `edit 0`: asignar ID; `dst`: LAN sede; `device`: interfaz IPsec; `comment`: descripción.
+- **Verificación:** `get router info routing-table all`
+- **Caso de uso:** Registrar ID real y verificar preferencia de ruta.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; revisar equipo, versión, VDOM y orden de políticas.
+
+#### Paso 12 — Crear política LAN a IPsec en sucursal
+
+- **Objetivo:** Permitir sesiones desde LAN de sucursal hacia sede sin NAT.
+- **Ejecutar en:** FortiGate sucursal
+
+```text
+config firewall policy
+    edit 0
+        set name "S2S-BR-TO-HQ"
+        set srcintf "port2"
+        set dstintf "S2S-BR-HQ"
+        set srcaddr "S2S-BR-LAN"
+        set dstaddr "S2S-HQ-LAN"
+        set action accept
+        set schedule "always"
+        set service "PING" "HTTPS"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Parámetros:** `edit 0`: ID nuevo; `srcintf/dstintf`: LAN/VPN; `srcaddr/dstaddr`: redes protegidas; `service`: PING, HTTPS; `nat disable`: conservar IP.
+- **Verificación:** `show firewall policy`
+- **Caso de uso:** Colocar con prioridad correcta respecto a reglas generales.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio; revisar equipo, versión, VDOM y orden de políticas.
+
+#### Paso 13 — Crear política IPsec a LAN en sucursal
+
+- **Objetivo:** Permitir que sede inicie sesiones nuevas hacia LAN de sucursal con objetos correctos.
+- **Ejecutar en:** FortiGate sucursal
+
+```text
+config firewall policy
+    edit 0
+        set name "S2S-HQ-TO-BR"
+        set srcintf "S2S-BR-HQ"
+        set dstintf "port2"
+        set srcaddr "S2S-HQ-LAN"
+        set dstaddr "S2S-BR-LAN"
+        set action accept
+        set schedule "always"
+        set service "PING" "HTTPS"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Parámetros:** `srcintf/dstintf`: VPN a LAN; `srcaddr/dstaddr`: redes sede/sucursal; `nat disable`: sin SNAT; `service`: limitar a servicios de prueba.
+- **Verificación:** `show firewall policy`
+- **Caso de uso:** El retorno de sesiones existentes es stateful; esta política permite sesiones iniciadas desde sede.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio. Capturar solo tráfico autorizado y detener los diagnósticos al terminar.
+
+#### Paso 14 — Validar túnel S2S y diagnosticar problemas comunes
+
+- **Objetivo:** Validar SA IKE/ESP, selectores, rutas y visibilidad de tráfico en ambos equipos.
+- **Ejecutar en:** ambos FortiGate
+
+```text
+get vpn ipsec tunnel summary
+diagnose vpn tunnel list
+get router info routing-table all
+diagnose sniffer packet any 'host 10.10.10.10 and host 10.20.20.10' 4 10 a
+```
+
+- **Parámetros:** `get vpn ipsec tunnel summary`: estado resumido; `diagnose vpn tunnel list`: fase 2 y contadores; `get router info routing-table all`: rutas; `diagnose sniffer packet`: captura; `any`: interfaces; filtro: hosts de prueba; `4`: detalle; `10`: diez paquetes; `a`: tiempo absoluto.
+- **Verificación:** `get vpn ipsec tunnel summary`
+- **Caso de uso:** Generar PING/HTTPS autorizado entre hosts de prueba; revisar firewall local y rutas de retorno. Si falla: WAN peer/UDP 500/4500, PSK, propuestas, selectores y prioridad de reglas; la captura puede incluir datos sensibles.
+- **Referencia oficial:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Pendiente de validación en laboratorio. Capturar solo tráfico autorizado y detener los diagnósticos al terminar.
+
+---
+

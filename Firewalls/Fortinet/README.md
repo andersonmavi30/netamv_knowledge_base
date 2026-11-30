@@ -1231,3 +1231,927 @@ diagnose debug application miglogd 0x1000
 
 ---
 
+## 9. Extended operational checks
+
+### 🧭 Operational checks — expanded · Fortinet FortiOS
+
+
+**Compatibility:** FortiOS 7.x. Commands have not been tested on devices; confirm syntax using `?` and release-specific docs.
+
+#### SD-WAN SLA status
+
+```text
+diagnose sys sdwan health-check | grep -i state
+```
+
+- **Purpose:** Inspect latency, loss and jitter per SD-WAN health check.
+- **Parameters / flags:** health-check: SD-WAN probes; optional probe name depends on release.
+- **Operational use:** Investigate whether an ISP is failing its SLA.
+- **Filter / check:** `diagnose sys sdwan health-check | grep -i state`
+
+#### Policy routes in the forwarding plane
+
+```text
+diagnose firewall proute list | grep 198.51.100
+```
+
+- **Purpose:** Display policy routes and SD-WAN steering decisions in the data plane.
+- **Parameters / flags:** proute: policy-based routing; list: entries and counters.
+- **Operational use:** Check the selected egress interface for a destination.
+- **Filter / check:** `diagnose firewall proute list | grep 198.51.100`
+
+#### Live process CPU inspection
+
+```text
+diagnose sys top 1 10
+```
+
+- **Purpose:** Watch the most active processes for a short troubleshooting window.
+- **Parameters / flags:** 1: refresh period in seconds; 10: number of processes; q: quit interactively.
+- **Operational use:** Investigate CPU spikes without enabling a packet capture.
+- **Filter / check:** `Interactive: press q to quit (no pipe).`
+
+#### OSPF neighbor state
+
+```text
+get router info ospf neighbor | grep 192.0.2
+```
+
+- **Purpose:** List OSPF neighbors and their current adjacency state.
+- **Parameters / flags:** ospf neighbor: OSPF neighbor view; requires OSPF configuration.
+- **Operational use:** Find a neighbor not reaching Full.
+- **Filter / check:** `get router info ospf neighbor | grep 192.0.2`
+
+#### Link monitor health
+
+```text
+diagnose sys link-monitor status | grep -i status
+```
+
+- **Purpose:** Inspect link-monitor probe and failover status.
+- **Parameters / flags:** status: status of configured link monitors.
+- **Operational use:** Identify a failing WAN probe before changing routes.
+- **Filter / check:** `diagnose sys link-monitor status | grep -i status`
+
+> ⚠️ Feature-specific commands may return no information if the feature is not configured. Stop interactive monitors when finished.
+
+**Reference**: [Fortinet FortiOS](https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/818746/sd-wan-related-diagnose-commands)
+
+#### Session table statistics
+
+```text
+diagnose sys session stat
+```
+
+- **Purpose:** Inspect session table utilization and setup/expiry counters.
+- **Parameters / flags:** stat: aggregate session counters, not a per-flow dump.
+- **Operational use:** Diagnose sudden session growth or session-table pressure.
+- **Reference:** https://docs.fortinet.com/
+
+#### IPsec tunnel summary
+
+```text
+get vpn ipsec tunnel summary
+```
+
+- **Purpose:** Review currently established IPsec tunnels and tunnel counters.
+- **Parameters / flags:** summary: condensed tunnel status; available when IPsec is configured.
+- **Operational use:** Check VPN health before enabling detailed IKE debug.
+
+#### System performance status
+
+```text
+get system performance status
+```
+
+- **Purpose:** Review CPU, memory, session and uptime indicators.
+- **Parameters / flags:** performance status: aggregate FortiOS system metrics; fields depend on release.
+- **Operational use:** Check resource pressure before enabling an intrusive debug.
+- **Validation:** Not lab-verified; check version and privileges.
+
+#### HA cluster status
+
+```text
+get system ha status
+```
+
+- **Purpose:** Inspect HA operating mode, cluster membership and failover state.
+- **Parameters / flags:** ha status: high-availability summary; relevant only on HA-configured FortiGates.
+- **Operational use:** Confirm the primary unit and synchronization during a failover investigation.
+- **Validation:** Not lab verified; confirm release and CLI context.
+
+#### `diagnose sys top-summary`
+
+```text
+diagnose sys top-summary
+```
+
+- **Purpose:** Show summarized process resource consumption where supported.
+- **Arguments:** `top-summary`: summary of CPU/memory-intensive processes; command availability varies by release.
+- **Use case:** Look for high CPU utilization before starting intensive packet diagnostics.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.0/cli-troubleshooting-cheat-sheet/420966
+
+> Not lab-verified; verify release.
+
+#### `diagnose autoupdate versions`
+
+```text
+diagnose autoupdate versions
+```
+
+- **Purpose:** Display installed FortiGuard signature and component versions.
+- **Arguments:** `autoupdate versions`: list current security package versions; read-only.
+- **Use case:** Confirm latest installed IPS/AV packages after updates.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.0/cli-troubleshooting-cheat-sheet/420966
+
+> Not lab-verified; verify release.
+
+#### `diagnose sys vd list`
+
+```text
+diagnose sys vd list
+```
+
+- **Purpose:** Show configured VDOM IDs and associated operational statistics.
+- **Arguments:** `sys vd list`: display virtual domain metadata and state.
+- **Use case:** Confirm correct VDOM mapping before advanced diagnostics.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.0/cli-troubleshooting-cheat-sheet/420966
+
+> Not lab-verified; verify release support.
+
+---
+
+## 10. Targeted queries
+
+### Targeted operational queries — Fortinet FortiOS
+
+
+> Illustrative examples: verify platform, release and CLI help before use.
+
+#### SD-WAN service steering
+
+```text
+diagnose sys sdwan service | grep -i member
+```
+
+- **Purpose:** SD-WAN service steering.
+- **Options and filters:** service: health and member selection
+- **Operational example:** Find relevant information while investigating an issue without reading all output.
+
+#### Sessions by source address
+
+```text
+diagnose sys session list | grep 192.0.2.10
+```
+
+- **Purpose:** Sessions by source address.
+- **Options and filters:** list: active sessions
+- **Operational example:** Find relevant information while investigating an issue without reading all output.
+
+#### BGP peer summary
+
+```text
+get router info bgp summary | grep 192.0.2
+```
+
+- **Purpose:** BGP peer summary.
+- **Options and filters:** summary: condensed peers
+- **Operational example:** Find relevant information while investigating an issue without reading all output.
+
+#### Physical NIC counters
+
+```text
+diagnose hardware deviceinfo nic port1 | grep -i error
+```
+
+- **Purpose:** Physical NIC counters.
+- **Options and filters:** nic port1: chosen interface
+- **Operational example:** Find relevant information while investigating an issue without reading all output.
+
+#### ARP entries for a host
+
+See `get system arp | grep 192.0.2.10` in the [Show and status guide](01-show.md).
+
+---
+
+## 11. Step-by-step configuration recipes
+
+### 🧪 FortiOS configuration recipes — step by step
+
+
+**Lab scope:** FortiOS 7.x, single VDOM. Examples use non-routable/private or documentation-only IPs; change names, interfaces, gateways and secrets for your environment. Configuration modifies live state. Back up and validate syntax before applying in production.
+
+#### 1. Create the local IPv4 address object
+
+**Goal:** Create a reusable subnet address object for LAN and VPN policies.
+
+**Steps (CLI):**
+
+```text
+config firewall address
+    edit "LAB-LOCAL"
+        set subnet 10.10.10.0 255.255.255.0
+        set comment "Local laboratory network"
+    next
+end
+```
+
+- **Arguments:** `edit`: object name; `set subnet`: network/netmask; `set comment`: description; `next/end`: save and exit.
+- **Use case:** Reference the local subnet in the upcoming address group.
+- **Verification:** `show firewall address LAB-LOCAL`
+- **Caution:** Confirm object names, VDOM scope and pre-existing references; never overwrite live settings blindly.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
+#### 2. Create the remote IPv4 address object
+
+**Goal:** Create the destination subnet object for a site-to-site IPsec VPN.
+
+**Steps (CLI):**
+
+```text
+config firewall address
+    edit "LAB-REMOTE"
+        set subnet 10.20.20.0 255.255.255.0
+        set comment "Remote VPN laboratory network"
+    next
+end
+```
+
+- **Arguments:** `edit`: object name; `set subnet`: remote network and mask; `next/end`: save.
+- **Use case:** Match the remote subnet in outbound and inbound VPN rules.
+- **Verification:** `show firewall address LAB-REMOTE`
+- **Caution:** Confirm object names, VDOM scope and pre-existing references; never overwrite live settings blindly.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
+#### 3. Create an address group from existing objects
+
+**Goal:** Group existing address objects into a reusable list.
+
+**Steps (CLI):**
+
+```text
+config firewall addrgrp
+    edit "GRP-LAB-NETWORKS"
+        set member "LAB-LOCAL" "LAB-REMOTE"
+        set comment "Example group for lab references"
+    next
+end
+```
+
+- **Arguments:** `edit`: group name; `set member`: replace full member list; `set comment`: label; `next/end`: save.
+- **Use case:** Simplify policies or inventory checks referencing several subnets.
+- **Verification:** `show firewall addrgrp GRP-LAB-NETWORKS`
+- **Caution:** Confirm object names, VDOM scope and pre-existing references; never overwrite live settings blindly.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
+
+#### 4. Create a LAN-to-WAN firewall policy
+
+**Goal:** Allow controlled HTTPS/DNS traffic from an internal LAN to the WAN with interface-address SNAT.
+
+**Steps (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-LAN-TO-WAN"
+        set srcintf "port2"
+        set dstintf "port1"
+        set srcaddr "LAB-LOCAL"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "HTTPS" "DNS"
+        set nat enable
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `edit 0`: create a new policy ID; `srcintf/dstintf`: traffic direction; `srcaddr/dstaddr`: address objects; `service`: allowed applications/ports; `nat`: interface SNAT; `logtraffic`: logging.
+- **Use case:** Offer controlled internet egress to the local lab network.
+- **Verification:** `show firewall policy` — Inspect the new entry and its actual ID.
+- **Caution:** Examples require real interface names and reachable networks. Existing policy order and central SNAT mode may alter behavior. Check route/policy impact before any live change.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
+#### 5. Create an overload NAT IP pool
+
+**Goal:** Define an explicit source-NAT pool for outbound lab traffic.
+
+**Steps (CLI):**
+
+```text
+config firewall ippool
+    edit "POOL-LAB-WAN"
+        set type overload
+        set startip 198.51.100.50
+        set endip 198.51.100.50
+        set arp-reply disable
+    next
+end
+```
+
+- **Arguments:** `type overload`: share source IP using ports; `startip/endip`: inclusive pool range; `arp-reply disable`: do not answer ARP for lab example.
+- **Use case:** Document IP-pool-based SNAT before attaching it to a policy.
+- **Verification:** `show firewall ippool POOL-LAB-WAN` — Inspect the new entry and its actual ID.
+- **Caution:** Examples require real interface names and reachable networks. Existing policy order and central SNAT mode may alter behavior. Check route/policy impact before any live change.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
+#### 6. Apply a NAT IP pool in a firewall policy
+
+**Goal:** Create a specific egress policy using the previously defined IP pool.
+
+**Steps (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-LAN-SNAT-POOL"
+        set srcintf "port2"
+        set dstintf "port1"
+        set srcaddr "LAB-LOCAL"
+        set dstaddr "all"
+        set action accept
+        set schedule "always"
+        set service "HTTPS"
+        set nat enable
+        set ippool enable
+        set poolname "POOL-LAB-WAN"
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `ippool enable`: use pool NAT; `poolname`: select pool; `edit 0`: assign new policy ID; `nat enable`: turn on SNAT.
+- **Use case:** Control explicit public source IP for selected HTTPS flows.
+- **Verification:** `show firewall policy` — Inspect the new entry and its actual ID.
+- **Caution:** Examples require real interface names and reachable networks. Existing policy order and central SNAT mode may alter behavior. Check route/policy impact before any live change.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
+#### 7. Add a static route with edit 0
+
+**Goal:** Create a new numbered IPv4 route without selecting an existing route ID.
+
+**Steps (CLI):**
+
+```text
+config router static
+    edit 0
+        set dst 203.0.113.0 255.255.255.0
+        set gateway 198.51.100.1
+        set device "port1"
+        set distance 10
+        set comment "Documentation-only lab route"
+    next
+end
+```
+
+- **Arguments:** `edit 0`: allocate next unused entry; `dst`: destination prefix; `gateway`: reachable next-hop; `device`: output interface; `distance`: administrative distance.
+- **Use case:** Route a documentation subnet via a lab WAN gateway.
+- **Verification:** `get router info routing-table all` — Inspect the new entry and its actual ID.
+- **Caution:** Examples require real interface names and reachable networks. Existing policy order and central SNAT mode may alter behavior. Check route/policy impact before any live change.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
+#### 8. Configure route-based IPsec VPN phase 1 (IKEv2)
+
+**Goal:** Define the IKEv2 tunnel endpoint and cryptographic parameters for a static remote peer.
+
+**Steps (CLI):**
+
+```text
+config vpn ipsec phase1-interface
+    edit "VPN-LAB-BRANCH"
+        set interface "port1"
+        set ike-version 2
+        set remote-gw 203.0.113.2
+        set proposal aes256-sha256
+        set dhgrp 14
+        set psksecret "REPLACE_WITH_A_STRONG_UNIQUE_PSK"
+    next
+end
+```
+
+- **Arguments:** `interface`: physical WAN; `ike-version 2`: IKEv2; `remote-gw`: peer public IP; `proposal`: encryption/integrity; `dhgrp`: Diffie–Hellman; `psksecret`: shared secret.
+- **Use case:** Prepare a lab connection with the same IKE settings at both ends.
+- **Verification:** `show vpn ipsec phase1-interface VPN-LAB-BRANCH`
+- **Caution:** Example IPs are documentation placeholders. The peer must be configured symmetrically, with an authorized strong secret; verify WAN reachability, subnet overlap and policy precedence. Restrict `ALL` services in production.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
+#### 9. Configure IPsec phase 2 with subnet selectors
+
+**Goal:** Define the data-plane encryption profile and local/remote traffic selectors.
+
+**Steps (CLI):**
+
+```text
+config vpn ipsec phase2-interface
+    edit "VPN-LAB-BRANCH-P2"
+        set phase1name "VPN-LAB-BRANCH"
+        set proposal aes256-sha256
+        set pfs enable
+        set dhgrp 14
+        set src-subnet 10.10.10.0 255.255.255.0
+        set dst-subnet 10.20.20.0 255.255.255.0
+        set auto-negotiate enable
+    next
+end
+```
+
+- **Arguments:** `phase1name`: linked phase 1; `proposal`: ESP cipher/integrity; `pfs/dhgrp`: forward secrecy; `src-subnet/dst-subnet`: selectors; `auto-negotiate`: initiate phase 2.
+- **Use case:** Match selectors with the remote peer, reversing local/remote roles there.
+- **Verification:** `show vpn ipsec phase2-interface VPN-LAB-BRANCH-P2`
+- **Caution:** Example IPs are documentation placeholders. The peer must be configured symmetrically, with an authorized strong secret; verify WAN reachability, subnet overlap and policy precedence. Restrict `ALL` services in production.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
+#### 10. Add a static route through the IPsec virtual interface
+
+**Goal:** Route the branch subnet through the route-based IPsec interface.
+
+**Steps (CLI):**
+
+```text
+config router static
+    edit 0
+        set dst 10.20.20.0 255.255.255.0
+        set device "VPN-LAB-BRANCH"
+        set comment "Route lab remote network over IPsec"
+    next
+end
+```
+
+- **Arguments:** `edit 0`: create new route; `dst`: remote subnet; `device`: virtual tunnel interface; omit `gateway` for this route-based example.
+- **Use case:** Provide an explicit route to the peer subnet when auto-route is disabled or not used.
+- **Verification:** `get router info routing-table all`
+- **Caution:** Example IPs are documentation placeholders. The peer must be configured symmetrically, with an authorized strong secret; verify WAN reachability, subnet overlap and policy precedence. Restrict `ALL` services in production.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
+#### 11. Allow LAN-to-VPN traffic without NAT
+
+**Goal:** Permit LAN-initiated flows into the IPsec tunnel without source translation.
+
+**Steps (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-LAN-TO-IPSEC"
+        set srcintf "port2"
+        set dstintf "VPN-LAB-BRANCH"
+        set srcaddr "LAB-LOCAL"
+        set dstaddr "LAB-REMOTE"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `srcintf/dstintf`: LAN/tunnel; `srcaddr/dstaddr`: subnet objects; `service ALL`: lab-only broad service match; `nat disable`: keep original source IP.
+- **Use case:** Test LAN-initiated branch access after the peer and route are ready.
+- **Verification:** `show firewall policy`
+- **Caution:** Example IPs are documentation placeholders. The peer must be configured symmetrically, with an authorized strong secret; verify WAN reachability, subnet overlap and policy precedence. Restrict `ALL` services in production.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
+#### 12. Allow VPN-to-LAN sessions without NAT
+
+**Goal:** Allow sessions initiated by the remote branch; established return traffic for LAN-initiated sessions is stateful and does not separately require this policy.
+
+**Steps (CLI):**
+
+```text
+config firewall policy
+    edit 0
+        set name "LAB-IPSEC-TO-LAN"
+        set srcintf "VPN-LAB-BRANCH"
+        set dstintf "port2"
+        set srcaddr "LAB-REMOTE"
+        set dstaddr "LAB-LOCAL"
+        set action accept
+        set schedule "always"
+        set service "ALL"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `srcintf/dstintf`: tunnel-to-LAN direction; `srcaddr/dstaddr`: remote/local objects; `nat disable`: no translation; `edit 0`: new policy.
+- **Use case:** Permit branch users to initiate authorized sessions toward the headquarters.
+- **Verification:** `show firewall policy`
+- **Caution:** Limit broad services to the lab. Record generated policy and route IDs; `edit 0` allocates an ID and must not be assumed to refer to item 0 for later edits. Never expose actual PSKs.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
+#### 13. Verify objects, route, policies and IPsec tunnel
+
+**Goal:** Check that the prerequisite objects and policies exist, routes are installed and the negotiated tunnel is present.
+
+**Steps (CLI):**
+
+```text
+show firewall address LAB-LOCAL
+show firewall address LAB-REMOTE
+show firewall addrgrp GRP-LAB-NETWORKS
+show firewall ippool POOL-LAB-WAN
+show firewall policy
+get router info routing-table all
+get vpn ipsec tunnel summary
+diagnose vpn tunnel list
+```
+
+- **Arguments:** `show`: inspect configuration; `get router info`: operational routing table; `get vpn ipsec tunnel summary`: IPsec summary; `diagnose vpn tunnel list`: detailed tunnel/selector state.
+- **Use case:** Confirm VPN connectivity after applying matching peer-side configuration and generating permitted test traffic.
+- **Verification:** `get vpn ipsec tunnel summary`
+- **Caution:** Limit broad services to the lab. Record generated policy and route IDs; `edit 0` allocates an ID and must not be assumed to refer to item 0 for later edits. Never expose actual PSKs.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.8/cli-reference
+
+> Not lab-verified.
+
+#### 🔐 Full site-to-site VPN deployment (both peers)
+
+For a **complete numbered configuration on two FortiGates**, use the dedicated [IPsec site-to-site walkthrough in English](13-ipsec-site-to-site.md) or [Spanish](13-ipsec-site-to-site.es.md). This page is a collection of shorter configuration recipes; the separate guide includes both endpoints and validation.
+
+---
+
+## 12. Complete site-to-site IPsec VPN: two FortiGates
+
+### 🔐 Site-to-site IPsec VPN — two FortiGates, complete CLI walkthrough
+
+
+**Topology:** HQ WAN `port1` = 198.51.100.10; LAN `port2` = 10.10.10.0/24. Branch WAN `port1` = 203.0.113.20; LAN `port2` = 10.20.20.0/24. IKEv2 route-based IPsec, PSK authentication, single VDOM, interface-mode NAT (central SNAT disabled). These WAN IPs are **documentation-only and not internet-routable**. Replace with real reachable peer IPs. Each firewall needs pre-existing working WAN/LAN configuration, default route, upstream UDP 500/4500 and ESP reachability, and no overlapping subnets. Do not paste into production unchanged.
+
+**Order:** prerequisites → both sites' address objects → HQ IKE/ESP/route/policies → branch IKE/ESP/route/policies → verification. Use the same strong private PSK on both ends, generated and stored securely, not the literal placeholder.
+
+#### Step 1 — Check prerequisites on both FortiGates
+
+- **Goal:** Confirm firmware, WAN/LAN addresses and internet reachability before configuration.
+- **Run on:** both FortiGates
+
+```text
+get system status
+get system interface
+get router info routing-table all
+get vpn ipsec tunnel summary
+```
+
+- **Arguments:** `get system status`: firmware; `get system interface`: interface addresses; `get router info routing-table all`: routing; `get vpn ipsec tunnel summary`: existing tunnels.
+- **Use case / check:** On both FortiGates, record port1 WAN, port2 LAN and default route. Confirm peer reachability upstream.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; check exact FortiOS release and existing configuration.
+
+#### Step 2 — Create HQ's local and remote address objects
+
+- **Goal:** Create address objects for HQ policy source and branch destination.
+- **Run on:** HQ FortiGate
+
+```text
+config firewall address
+    edit "S2S-HQ-LAN"
+        set subnet 10.10.10.0 255.255.255.0
+    next
+    edit "S2S-BR-LAN"
+        set subnet 10.20.20.0 255.255.255.0
+    next
+end
+```
+
+- **Arguments:** `edit`: object name; `set subnet`: IPv4 network and mask; `next`: save each object; `end`: exit.
+- **Use case / check:** show firewall address S2S-HQ-LAN
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; check exact FortiOS release and existing configuration.
+
+#### Step 3 — Create branch's local and remote address objects
+
+- **Goal:** Prepare the same two subnet objects on the branch FortiGate.
+- **Run on:** branch FortiGate
+
+```text
+config firewall address
+    edit "S2S-BR-LAN"
+        set subnet 10.20.20.0 255.255.255.0
+    next
+    edit "S2S-HQ-LAN"
+        set subnet 10.10.10.0 255.255.255.0
+    next
+end
+```
+
+- **Arguments:** `edit`: create/select an address object; `set subnet`: matching protected subnet; `next/end`: save and leave.
+- **Use case / check:** show firewall address S2S-BR-LAN
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; check exact FortiOS release and existing configuration.
+
+
+#### Step 4 — Configure IKEv2 phase 1 at HQ
+
+- **Goal:** Create HQ's route-based IKE peer; turn off automatic routes because the guide installs an explicit route.
+- **Run on:** HQ FortiGate
+
+```text
+config vpn ipsec phase1-interface
+    edit "S2S-HQ-BR"
+        set interface "port1"
+        set ike-version 2
+        set remote-gw 203.0.113.20
+        set proposal aes256-sha256
+        set dhgrp 14
+        set add-route disable
+        set psksecret "REPLACE_WITH_PRIVATE_PSK"
+    next
+end
+```
+
+- **Arguments:** `interface`: WAN; `ike-version 2`: IKEv2; `remote-gw`: branch WAN; `proposal`: IKE encryption/integrity; `dhgrp`: key exchange group; `add-route disable`: use manual route; `psksecret`: shared key.
+- **Verification:** `show vpn ipsec phase1-interface S2S-HQ-BR`
+- **Use case:** Use an identical strong PSK on the branch and confirm peer IP/crypto match.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; change secrets, WAN interfaces and IPs for the real site.
+
+#### Step 5 — Configure IPsec phase 2 at HQ
+
+- **Goal:** Bind phase 2 to the HQ tunnel with HQ-to-branch selectors.
+- **Run on:** HQ FortiGate
+
+```text
+config vpn ipsec phase2-interface
+    edit "S2S-HQ-BR-P2"
+        set phase1name "S2S-HQ-BR"
+        set proposal aes256-sha256
+        set pfs enable
+        set dhgrp 14
+        set src-subnet 10.10.10.0 255.255.255.0
+        set dst-subnet 10.20.20.0 255.255.255.0
+        set auto-negotiate enable
+    next
+end
+```
+
+- **Arguments:** `phase1name`: parent tunnel; `proposal`: ESP profile; `pfs/dhgrp`: perfect forward secrecy; `src-subnet/dst-subnet`: traffic selectors; `auto-negotiate`: initiate phase2.
+- **Verification:** `show vpn ipsec phase2-interface S2S-HQ-BR-P2`
+- **Use case:** Confirm the branch uses the same crypto and inverted selectors.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; change secrets, WAN interfaces and IPs for the real site.
+
+#### Step 6 — Install the HQ branch-subnet static route
+
+- **Goal:** Send traffic to branch LAN over HQ's virtual IPsec interface.
+- **Run on:** HQ FortiGate
+
+```text
+config router static
+    edit 0
+        set dst 10.20.20.0 255.255.255.0
+        set device "S2S-HQ-BR"
+        set comment "S2S branch LAN via IPsec"
+    next
+end
+```
+
+- **Arguments:** `edit 0`: allocate a new route ID; `dst`: remote LAN; `device`: virtual IPsec interface; `comment`: label; no next-hop gateway required for this example.
+- **Verification:** `get router info routing-table all`
+- **Use case:** Check route selection and record the actual allocated static route ID.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; change secrets, WAN interfaces and IPs for the real site.
+
+#### Step 7 — Create HQ LAN-to-IPsec firewall policy
+
+- **Goal:** Permit defined HQ-initiated traffic to branch without NAT.
+- **Run on:** HQ FortiGate
+
+```text
+config firewall policy
+    edit 0
+        set name "S2S-HQ-TO-BR"
+        set srcintf "port2"
+        set dstintf "S2S-HQ-BR"
+        set srcaddr "S2S-HQ-LAN"
+        set dstaddr "S2S-BR-LAN"
+        set action accept
+        set schedule "always"
+        set service "PING" "HTTPS"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `edit 0`: new policy ID; `srcintf/dstintf`: LAN to VPN; `srcaddr/dstaddr`: address objects; `service`: PING/HTTPS; `nat disable`: preserve origin IP; `logtraffic all`: record traffic.
+- **Verification:** `show firewall policy`
+- **Use case:** Allow approved HQ-to-branch sessions; check policy order after creation.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; verify real policy priority, crypto compatibility and VDOM.
+
+#### Step 8 — Create HQ IPsec-to-LAN firewall policy
+
+- **Goal:** Allow the branch to initiate new sessions toward HQ LAN.
+- **Run on:** HQ FortiGate
+
+```text
+config firewall policy
+    edit 0
+        set name "S2S-BR-TO-HQ"
+        set srcintf "S2S-HQ-BR"
+        set dstintf "port2"
+        set srcaddr "S2S-BR-LAN"
+        set dstaddr "S2S-HQ-LAN"
+        set action accept
+        set schedule "always"
+        set service "PING" "HTTPS"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `srcintf/dstintf`: VPN to LAN; `srcaddr/dstaddr`: remote to local; `service`: permitted services; `nat disable`: no SNAT.
+- **Verification:** `show firewall policy`
+- **Use case:** Only required for branch-initiated sessions; return packets for an established HQ session are stateful.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; verify real policy priority, crypto compatibility and VDOM.
+
+#### Step 9 — Configure IKEv2 phase 1 at branch
+
+- **Goal:** Create branch's reciprocal phase 1 pointing at HQ's WAN.
+- **Run on:** branch FortiGate
+
+```text
+config vpn ipsec phase1-interface
+    edit "S2S-BR-HQ"
+        set interface "port1"
+        set ike-version 2
+        set remote-gw 198.51.100.10
+        set proposal aes256-sha256
+        set dhgrp 14
+        set add-route disable
+        set psksecret "REPLACE_WITH_PRIVATE_PSK"
+    next
+end
+```
+
+- **Arguments:** `interface`: branch WAN; `ike-version`: IKEv2; `remote-gw`: HQ WAN; `proposal/dhgrp`: must match HQ; `add-route disable`: manual route; `psksecret`: shared PSK.
+- **Verification:** `show vpn ipsec phase1-interface S2S-BR-HQ`
+- **Use case:** Use exactly the same securely generated PSK and compatible IKE proposals on both peers.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; verify real policy priority, crypto compatibility and VDOM.
+
+#### Step 10 — Configure IPsec phase 2 at branch
+
+- **Goal:** Create phase 2 selectors reversed from HQ, with compatible ESP and PFS.
+- **Run on:** branch FortiGate
+
+```text
+config vpn ipsec phase2-interface
+    edit "S2S-BR-HQ-P2"
+        set phase1name "S2S-BR-HQ"
+        set proposal aes256-sha256
+        set pfs enable
+        set dhgrp 14
+        set src-subnet 10.20.20.0 255.255.255.0
+        set dst-subnet 10.10.10.0 255.255.255.0
+        set auto-negotiate enable
+    next
+end
+```
+
+- **Arguments:** `phase1name`: tunnel reference; `proposal`: ESP; `pfs/dhgrp`: PFS; `src-subnet`: branch LAN; `dst-subnet`: HQ LAN; `auto-negotiate`: start phase2.
+- **Verification:** `show vpn ipsec phase2-interface S2S-BR-HQ-P2`
+- **Use case:** Check proposal and selectors match HQ in reverse.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; check model, release, VDOM and existing policy order.
+
+#### Step 11 — Install branch route to HQ LAN
+
+- **Goal:** Route HQ traffic from branch through its IPsec virtual interface.
+- **Run on:** branch FortiGate
+
+```text
+config router static
+    edit 0
+        set dst 10.10.10.0 255.255.255.0
+        set device "S2S-BR-HQ"
+        set comment "HQ LAN over IPsec"
+    next
+end
+```
+
+- **Arguments:** `edit 0`: allocate ID; `dst`: HQ LAN; `device`: route-based IPsec interface; `comment`: description.
+- **Verification:** `get router info routing-table all`
+- **Use case:** Record the real created route ID and inspect route preference.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; check model, release, VDOM and existing policy order.
+
+#### Step 12 — Create branch LAN-to-IPsec policy
+
+- **Goal:** Permit permitted sessions initiated from branch LAN towards HQ without NAT.
+- **Run on:** branch FortiGate
+
+```text
+config firewall policy
+    edit 0
+        set name "S2S-BR-TO-HQ"
+        set srcintf "port2"
+        set dstintf "S2S-BR-HQ"
+        set srcaddr "S2S-BR-LAN"
+        set dstaddr "S2S-HQ-LAN"
+        set action accept
+        set schedule "always"
+        set service "PING" "HTTPS"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `edit 0`: new ID; `srcintf/dstintf`: LAN/VPN; `srcaddr/dstaddr`: protected networks; `service`: PING, HTTPS; `nat disable`: preserve IP.
+- **Verification:** `show firewall policy`
+- **Use case:** Ensure this policy is above more general deny/egress policies where needed.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified; check model, release, VDOM and existing policy order.
+
+#### Step 13 — Create branch IPsec-to-LAN policy
+
+- **Goal:** Allow HQ to initiate new sessions toward branch LAN with matching source/destination objects.
+- **Run on:** branch FortiGate
+
+```text
+config firewall policy
+    edit 0
+        set name "S2S-HQ-TO-BR"
+        set srcintf "S2S-BR-HQ"
+        set dstintf "port2"
+        set srcaddr "S2S-HQ-LAN"
+        set dstaddr "S2S-BR-LAN"
+        set action accept
+        set schedule "always"
+        set service "PING" "HTTPS"
+        set nat disable
+        set logtraffic all
+    next
+end
+```
+
+- **Arguments:** `srcintf/dstintf`: VPN-to-LAN; `srcaddr/dstaddr`: HQ/branch networks; `nat disable`: no SNAT; `service`: restrict to test services.
+- **Verification:** `show firewall policy`
+- **Use case:** Return traffic to established branch sessions is stateful; this policy handles HQ-initiated traffic.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified. Capture only authorized traffic; stop running diagnostics after use.
+
+#### Step 14 — Verify S2S tunnel and diagnose common problems
+
+- **Goal:** Validate IKE/ESP SAs, selectors, static routes and test flow visibility on each device.
+- **Run on:** both FortiGates
+
+```text
+get vpn ipsec tunnel summary
+diagnose vpn tunnel list
+get router info routing-table all
+diagnose sniffer packet any 'host 10.10.10.10 and host 10.20.20.10' 4 10 a
+```
+
+- **Arguments:** `get vpn ipsec tunnel summary`: condensed tunnel state; `diagnose vpn tunnel list`: phase2/selectors and counters; `get router info routing-table all`: active routes; `diagnose sniffer packet`: capture packets; `any`: all interfaces; filter: test hosts; `4`: packet detail level; `10`: up to ten packets; `a`: absolute timestamp.
+- **Verification:** `get vpn ipsec tunnel summary`
+- **Use case:** Generate an authorized PING/HTTPS flow between reachable test hosts, checking host firewalls and return routes. If down: examine peer WAN/UDP 500/4500, PSK, proposals, selectors and policy order; captures can contain sensitive data.
+- **Official reference:** https://docs.fortinet.com/document/fortigate/7.4.6/administration-guide/913287/basic-site-to-site-vpn-with-pre-shared-key
+
+> Not lab-verified. Capture only authorized traffic; stop running diagnostics after use.
+
+---
+
