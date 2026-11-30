@@ -42,3 +42,19 @@ set address S2S-BR-LAN ip-netmask 10.20.20.0/24
 
 > Pending lab validation. No commit at this step.
 
+
+## 3. Create and populate trust LAN zone
+
+- **Purpose:** Associate the existing Layer3 LAN interface with a trust zone.
+
+```text
+set zone S2S-TRUST network layer3 ethernet1/2
+```
+
+- **Arguments / flags:** `zone S2S-TRUST`: zone name; `network layer3`: Layer3 membership; `ethernet1/2`: LAN port.
+- **Use case:** Control traffic coming from the local protected subnet.
+- **Candidate check:** `show zone S2S-TRUST`; filter `show | match S2S-` (PAN-OS `match`, not `grep`).
+- **Caution:** Check if interfaces already belong to another zone; moving them can alter traffic.
+- **Official reference:** https://docs.paloaltonetworks.com/ngfw/getting-started/segment-your-network-using-interfaces-and-zones/configure-interfaces-and-zones-on-the-ngfw
+
+> Not lab-verified.

@@ -42,3 +42,19 @@ set address S2S-BR-LAN ip-netmask 10.20.20.0/24
 
 > Pendiente de validación en laboratorio. No ejecutar commit en este paso.
 
+
+## 3. Crear y asociar zona LAN trust
+
+- **Sirve para:** Asociar la interfaz LAN Layer3 existente a una zona trust.
+
+```text
+set zone S2S-TRUST network layer3 ethernet1/2
+```
+
+- **Parámetros / flags:** `zone S2S-TRUST`: zona; `network layer3`: membresía Layer3; `ethernet1/2`: puerto LAN.
+- **Caso de uso:** Controlar tráfico proveniente de la red local protegida.
+- **Validación candidata:** `show zone S2S-TRUST`; filtro `show | match S2S-` (`match` de PAN-OS, no `grep`).
+- **Precaución:** Revisar si las interfaces pertenecen ya a otra zona; cambiarlas afecta tráfico.
+- **Referencia oficial:** https://docs.paloaltonetworks.com/ngfw/getting-started/segment-your-network-using-interfaces-and-zones/configure-interfaces-and-zones-on-the-ngfw
+
+> Pendiente de validación en laboratorio.
