@@ -182,3 +182,21 @@ set network tunnel ipsec S2S-IPSEC auto-key ipsec-crypto-profile S2S-ESP
 - **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn
 
 > Pendiente de validación en laboratorio.
+
+## 11. Instalar ruta estática a la red sucursal
+
+- **Sirve para:** Enviar tráfico hacia LAN sucursal por tunnel.1 en VR clásico default.
+
+```text
+set network virtual-router default routing-table ip static-route S2S-TO-BR destination 10.20.20.0/24
+set network virtual-router default routing-table ip static-route S2S-TO-BR interface tunnel.1
+set network virtual-router default routing-table ip static-route S2S-TO-BR metric 10
+```
+
+- **Parámetros / flags:** `static-route S2S-TO-BR`: nombre de ruta; `destination`: prefijo remoto; `interface`: túnel; `metric`: preferencia.
+- **Caso de uso:** Seleccionar ruta hacia 10.20.20.0/24; confirmar que VR contiene LAN y túnel.
+- **Validación candidata:** `show network virtual-router default routing-table ip static-route` (opcional `show | match S2S-`); en modo operativo revisar rutas con `show routing route | match 10.20.20` donde se admita.
+- **Precaución:** Revisar zonas, motor de rutas, orden de políticas y App-ID antes del commit; se supone **sin SNAT** entre redes no solapadas. Revisar NAT existentes por separado.
+- **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
+
+> Pendiente de validación en laboratorio.

@@ -182,3 +182,21 @@ set network tunnel ipsec S2S-IPSEC auto-key ipsec-crypto-profile S2S-ESP
 - **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn
 
 > Not lab-verified.
+
+## 11. Install static route to branch network
+
+- **Purpose:** Send branch LAN traffic through tunnel.1 on the classic default virtual router.
+
+```text
+set network virtual-router default routing-table ip static-route S2S-TO-BR destination 10.20.20.0/24
+set network virtual-router default routing-table ip static-route S2S-TO-BR interface tunnel.1
+set network virtual-router default routing-table ip static-route S2S-TO-BR metric 10
+```
+
+- **Arguments / flags:** `static-route S2S-TO-BR`: route name; `destination`: remote prefix; `interface`: tunnel egress; `metric`: preference.
+- **Use case:** Select route-based VPN forwarding to 10.20.20.0/24; confirm the virtual-router actually owns LAN and tunnel interfaces.
+- **Candidate check:** `show network virtual-router default routing-table ip static-route` (optionally `show | match S2S-`); operating mode routing: `show routing route | match 10.20.20` where supported.
+- **Caution:** Confirm zone and routing mode, policy order and App-ID availability before commit; **no SNAT** for nonoverlapping site-to-site networks is assumed. Review existing NAT rules separately.
+- **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
+
+> Not lab-verified.
