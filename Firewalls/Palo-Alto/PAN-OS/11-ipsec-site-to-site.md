@@ -144,3 +144,23 @@ set network ike crypto-profiles ipsec-crypto-profiles S2S-ESP lifetime hours 1
 - **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn
 
 > Not lab-verified.
+
+## 9. Configure HQ IKEv2 peer gateway
+
+- **Purpose:** Define IKEv2 authentication, local WAN, remote peer and crypto profile.
+
+```text
+set network ike gateway S2S-BRANCH authentication pre-shared-key key REPLACE_WITH_PRIVATE_STRONG_PSK
+set network ike gateway S2S-BRANCH local-address interface ethernet1/1
+set network ike gateway S2S-BRANCH local-address ip 198.51.100.10
+set network ike gateway S2S-BRANCH peer-address ip 203.0.113.20
+set network ike gateway S2S-BRANCH protocol ikev2 ike-crypto-profile S2S-IKE
+```
+
+- **Arguments / flags:** `authentication pre-shared-key key`: shared secret; `local-address`: outgoing interface/IP; `peer-address`: remote WAN; `protocol ikev2`: IKEv2 profile.
+- **Use case:** Establish IKE SA to the branch using matching peer PSK and profile.
+- **Candidate check:** `show network ike gateway S2S-BRANCH`; filter `show | match S2S-` for selected configuration lines.
+- **Caution:** The PSK is a nonsecret placeholder. Never commit a real PSK to Git or paste unreviewed configurations; local/remote IPs must be reachable.
+- **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn
+
+> Not lab-verified.

@@ -144,3 +144,23 @@ set network ike crypto-profiles ipsec-crypto-profiles S2S-ESP lifetime hours 1
 - **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn
 
 > Pendiente de validación en laboratorio.
+
+## 9. Configurar gateway IKEv2 hacia sucursal
+
+- **Sirve para:** Definir autenticación IKEv2, WAN local, peer remoto y perfil de cifrado.
+
+```text
+set network ike gateway S2S-BRANCH authentication pre-shared-key key REPLACE_WITH_PRIVATE_STRONG_PSK
+set network ike gateway S2S-BRANCH local-address interface ethernet1/1
+set network ike gateway S2S-BRANCH local-address ip 198.51.100.10
+set network ike gateway S2S-BRANCH peer-address ip 203.0.113.20
+set network ike gateway S2S-BRANCH protocol ikev2 ike-crypto-profile S2S-IKE
+```
+
+- **Parámetros / flags:** `authentication pre-shared-key key`: secreto; `local-address`: interfaz/IP propia; `peer-address`: WAN remota; `protocol ikev2`: perfil IKEv2.
+- **Caso de uso:** Establecer SA IKE con sucursal usando PSK y perfil coincidentes.
+- **Validación candidata:** `show network ike gateway S2S-BRANCH`; filtro `show | match S2S-` para localizar la configuración.
+- **Precaución:** La PSK es un marcador ficticio. Nunca guardar PSK reales en Git ni pegar comandos sin validar; ambas IP deben ser alcanzables.
+- **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn
+
+> Pendiente de validación en laboratorio.
