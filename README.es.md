@@ -73,3 +73,8 @@ Las [recetas de configuración FortiOS](Firewalls/Fortinet/FortiOS/12-configurat
 - **[Full site-to-site VPN walkthrough — English](Firewalls/Fortinet/FortiOS/13-ipsec-site-to-site.md)**
 
 Incluye ambos equipos (sede y sucursal): requisitos, objetos de dirección, fase 1 IKEv2, fase 2 IPsec, rutas con `edit 0`, políticas en ambos sentidos, consideraciones NAT y verificación. Los ejemplos son de laboratorio y requieren IP, interfaces y PSK privadas propias.
+
+## 📚 Referencias de firewalls actualizadas
+
+- [Fortinet: referencia CLI completa en una página](Firewalls/Fortinet/README.es.md)
+- [Palo Alto Networks: VPN sitio a sitio por CLI](Firewalls/Palo-Alto/PAN-OS/11-ipsec-site-to-site.es.md)

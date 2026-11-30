@@ -10,3 +10,8 @@ PAN-OS operations with focused filters, troubleshooting, interfaces, VPN, config
 **Version:** verify using `show system info | match sw-version` and `?` help.
 
 - [Five additional commands](PAN-OS/09-operational-checks.md)
+
+## 🔐 Site-to-site VPN configuration
+
+- [PAN-OS step-by-step CLI VPN site-to-site guide](PAN-OS/11-ipsec-site-to-site.md)
+- [Versión en español](PAN-OS/11-ipsec-site-to-site.es.md)

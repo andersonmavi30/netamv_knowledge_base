@@ -56,3 +56,5 @@ Confirma la versión exacta y revisa la ayuda contextual (usa `?` en el nivel co
 **Empieza aquí:** [VPN S2S paso a paso (Español)](13-ipsec-site-to-site.es.md) · [S2S VPN walkthrough (English)](13-ipsec-site-to-site.md)
 
 Guía **independiente de 14 pasos** para sede y sucursal: requisitos, objetos de red en ambos equipos, fase 1 IKEv2, fase 2 ESP, rutas estáticas para VPN route-based (`edit 0`), políticas en ambos sentidos y verificaciones. Es distinta de las [recetas generales](12-configuration-recipes.es.md).
+
+> **Referencia Fortinet en una sola página:** [Todos los comandos FortiOS y guía VPN completa](../README.es.md), sin abrir cada documento individual.

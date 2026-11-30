@@ -28,3 +28,10 @@ show system info | match hostname
 **Safety:** packet capture consumes resources and commits may apply pending changes.
 
 - [Ten focused operational commands](10-targeted-queries.md)
+
+## 🔐 IPsec Site-to-Site VPN — CLI walkthrough
+
+- **[Full English guide: address objects, zones, IKEv2, ESP, tunnel, static route, inbound/outbound rules and validation](11-ipsec-site-to-site.md)**
+- [Guía en español](11-ipsec-site-to-site.es.md)
+
+Uses PAN-OS `| match` / `| except` filters, not `grep`/`include`; examples require real interfaces, strong private PSKs and release verification.
