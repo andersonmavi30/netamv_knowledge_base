@@ -58,3 +58,19 @@ set zone S2S-TRUST network layer3 ethernet1/2
 - **Official reference:** https://docs.paloaltonetworks.com/ngfw/getting-started/segment-your-network-using-interfaces-and-zones/configure-interfaces-and-zones-on-the-ngfw
 
 > Not lab-verified.
+
+## 4. Create VPN zone and add tunnel interface
+
+- **Purpose:** Create the dedicated VPN security zone and associate the logical tunnel.
+
+```text
+set zone S2S-VPN network layer3 tunnel.1
+```
+
+- **Arguments / flags:** `zone S2S-VPN`: VPN zone; `network layer3`: interface membership; `tunnel.1`: logical tunnel.
+- **Use case:** Use distinct LAN/VPN zones for outbound/inbound security policies.
+- **Candidate check:** `show zone S2S-VPN`; filter `show | match S2S-` (PAN-OS `match`, not `grep`).
+- **Caution:** Check if interfaces already belong to another zone; moving them can alter traffic.
+- **Official reference:** https://docs.paloaltonetworks.com/ngfw/getting-started/segment-your-network-using-interfaces-and-zones/configure-interfaces-and-zones-on-the-ngfw
+
+> Not lab-verified.
