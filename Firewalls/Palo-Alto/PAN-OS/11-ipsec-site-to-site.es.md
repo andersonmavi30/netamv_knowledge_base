@@ -246,3 +246,20 @@ set rulebase security rules S2S-BR-TO-HQ log-end yes
 - **Referencia oficial:** https://docs.paloaltonetworks.com/ngfw/pan-os-cli-quick-start/use-the-cli/cli-jump-start
 
 > Pendiente de validación en laboratorio.
+
+## 14. Revisar candidato y ejecutar commit explícito
+
+- **Sirve para:** Revisar cambios reunidos y aplicar el candidato aprobado.
+
+```text
+show | match S2S-
+commit
+```
+
+- **Parámetros / flags:** `show | match S2S-`: filtro de texto, no es diff completo; `commit`: aplica todos los cambios pendientes; revisar diff completo.
+- **Caso de uso:** Aprobar cambios tras revisión y evitar aplicar ediciones pendientes de otros administradores.
+- **Verificación / filtro:** `show config diff` (en el modo correspondiente; usar `| match` para restringir la salida).
+- **Precaución:** Seguir control de cambios; un commit puede aplicar ajustes pendientes no relacionados. No ejecutar sin revisar en producción.
+- **Referencia oficial:** https://docs.paloaltonetworks.com/ngfw/pan-os-cli-quick-start/use-the-cli/cli-jump-start
+
+> Pendiente de validación en laboratorio.

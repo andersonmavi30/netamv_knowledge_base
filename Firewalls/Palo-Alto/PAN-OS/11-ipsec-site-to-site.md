@@ -246,3 +246,20 @@ set rulebase security rules S2S-BR-TO-HQ log-end yes
 - **Official reference:** https://docs.paloaltonetworks.com/ngfw/pan-os-cli-quick-start/use-the-cli/cli-jump-start
 
 > Not lab-verified.
+
+## 14. Review candidate and commit explicitly
+
+- **Purpose:** Review the collected configuration and commit the approved candidate changes.
+
+```text
+show | match S2S-
+commit
+```
+
+- **Arguments / flags:** `show | match S2S-`: text filter for S2S objects, not a complete diff; `commit`: applies all pending candidate changes; check full diff before applying.
+- **Use case:** Approve the change set with peer review and ensure no unrelated admin edits are pending.
+- **Verification / filter:** `show config diff` (in the relevant CLI mode; use `| match` to narrow output).
+- **Caution:** Follow approved change-control; a commit can activate unrelated pending modifications. Never run unreviewed in production.
+- **Official reference:** https://docs.paloaltonetworks.com/ngfw/pan-os-cli-quick-start/use-the-cli/cli-jump-start
+
+> Not lab-verified.
