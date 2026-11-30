@@ -200,3 +200,26 @@ set network virtual-router default routing-table ip static-route S2S-TO-BR metri
 - **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
 
 > Not lab-verified.
+
+## 12. Allow HQ-to-branch security policy
+
+- **Purpose:** Allow specific HQ-initiated apps to reach the branch VPN zone.
+
+```text
+set rulebase security rules S2S-HQ-TO-BR from S2S-TRUST
+set rulebase security rules S2S-HQ-TO-BR to S2S-VPN
+set rulebase security rules S2S-HQ-TO-BR source S2S-HQ-LAN
+set rulebase security rules S2S-HQ-TO-BR destination S2S-BR-LAN
+set rulebase security rules S2S-HQ-TO-BR application [ ping ssl web-browsing ]
+set rulebase security rules S2S-HQ-TO-BR service application-default
+set rulebase security rules S2S-HQ-TO-BR action allow
+set rulebase security rules S2S-HQ-TO-BR log-end yes
+```
+
+- **Arguments / flags:** `from/to`: security zones; `source/destination`: address objects; `application`: App-IDs; `service application-default`: application port mapping; `action allow`: permit; `log-end`: log session end.
+- **Use case:** Restrict HQ traffic to ping/HTTPS-oriented applications instead of permitting all.
+- **Candidate check:** `show rulebase security rules S2S-HQ-TO-BR` (optionally `show | match S2S-`); operating mode routing: `show routing route | match 10.20.20` where supported.
+- **Caution:** Confirm zone and routing mode, policy order and App-ID availability before commit; **no SNAT** for nonoverlapping site-to-site networks is assumed. Review existing NAT rules separately.
+- **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
+
+> Not lab-verified.

@@ -200,3 +200,26 @@ set network virtual-router default routing-table ip static-route S2S-TO-BR metri
 - **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
 
 > Pendiente de validación en laboratorio.
+
+## 12. Permitir política de salida sede a sucursal
+
+- **Sirve para:** Permitir aplicaciones específicas iniciadas desde sede hacia zona VPN.
+
+```text
+set rulebase security rules S2S-HQ-TO-BR from S2S-TRUST
+set rulebase security rules S2S-HQ-TO-BR to S2S-VPN
+set rulebase security rules S2S-HQ-TO-BR source S2S-HQ-LAN
+set rulebase security rules S2S-HQ-TO-BR destination S2S-BR-LAN
+set rulebase security rules S2S-HQ-TO-BR application [ ping ssl web-browsing ]
+set rulebase security rules S2S-HQ-TO-BR service application-default
+set rulebase security rules S2S-HQ-TO-BR action allow
+set rulebase security rules S2S-HQ-TO-BR log-end yes
+```
+
+- **Parámetros / flags:** `from/to`: zonas; `source/destination`: objetos; `application`: App-ID; `service application-default`: puertos de aplicación; `action allow`: permitir; `log-end`: log al terminar.
+- **Caso de uso:** Limitar tráfico hacia sucursal a aplicaciones de prueba en lugar de permitir todo.
+- **Validación candidata:** `show rulebase security rules S2S-HQ-TO-BR` (opcional `show | match S2S-`); en modo operativo revisar rutas con `show routing route | match 10.20.20` donde se admita.
+- **Precaución:** Revisar zonas, motor de rutas, orden de políticas y App-ID antes del commit; se supone **sin SNAT** entre redes no solapadas. Revisar NAT existentes por separado.
+- **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
+
+> Pendiente de validación en laboratorio.
