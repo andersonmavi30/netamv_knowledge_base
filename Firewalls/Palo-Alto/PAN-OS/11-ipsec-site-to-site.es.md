@@ -90,3 +90,19 @@ set network interface tunnel units tunnel.1
 - **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
 
 > Pendiente de validación en laboratorio.
+
+## 6. Agregar túnel al virtual router
+
+- **Sirve para:** Asociar tunnel.1 al virtual router clásico existente.
+
+```text
+set network virtual-router default interface tunnel.1
+```
+
+- **Parámetros / flags:** `virtual-router default`: VR de ejemplo; `interface tunnel.1`: incluir túnel en enrutamiento.
+- **Caso de uso:** Permitir instalar la ruta hacia sucursal por tunnel.1.
+- **Validación candidata:** `show network virtual-router default` (filtrar con `| match tunnel.1` si está disponible en el contexto).
+- **Precaución:** El laboratorio usa `virtual-router` clásico; Advanced Routing Engine tiene otras rutas CLI.
+- **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
+
+> Pendiente de validación en laboratorio.

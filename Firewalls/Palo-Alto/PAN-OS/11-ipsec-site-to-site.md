@@ -90,3 +90,19 @@ set network interface tunnel units tunnel.1
 - **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
 
 > Not lab-verified.
+
+## 6. Add tunnel interface to virtual router
+
+- **Purpose:** Attach tunnel.1 to the existing classic virtual router.
+
+```text
+set network virtual-router default interface tunnel.1
+```
+
+- **Arguments / flags:** `virtual-router default`: example VR; `interface tunnel.1`: participate in routing.
+- **Use case:** Allow route installation toward the remote branch through tunnel.1.
+- **Candidate check:** `show network virtual-router default` (narrow using `| match tunnel.1` if supported in current CLI context).
+- **Caution:** Classic `virtual-router` is used in this lab; PAN-OS Advanced Routing Engine uses different CLI paths.
+- **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
+
+> Not lab-verified.
