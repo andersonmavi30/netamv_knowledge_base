@@ -56,3 +56,5 @@ Identify the precise firmware and use `?` at the appropriate CLI level.
 **Start here:** [Step-by-step VPN S2S (English)](13-ipsec-site-to-site.md) · [VPN sitio a sitio (Español)](13-ipsec-site-to-site.es.md)
 
 A separate **14-step walkthrough** for both FortiGates covers prerequisites, both address-object sets, IKEv2 phase 1, ESP phase 2, route-based VPN static routes (`edit 0`), traffic policies in both directions and verification. This is different from the shorter [general configuration recipes](12-configuration-recipes.md).
+
+> **One-page Fortinet CLI quick reference:** [All FortiOS commands and full VPN walkthrough in one page](../README.md), without opening individual topic files.

@@ -4,13 +4,20 @@
 
 FortiGate system information, diagnostics, interface configuration and CLI filters.
 
-## 📋 CLI quick reference
+## 📋 CLI quick reference — jump to commands on this page
 
-- [Show / status](FortiOS/01-show.md) · [ES](FortiOS/01-show.es.md)
-- [Troubleshooting](FortiOS/02-troubleshooting.md) · [ES](FortiOS/02-troubleshooting.es.md)
-- [Interface configuration](FortiOS/03-interfaces.md) · [ES](FortiOS/03-interfaces.es.md)
-- [Output filters](FortiOS/04-filters.md) · [ES](FortiOS/04-filters.es.md)
-- [General configuration](FortiOS/05-configuration.md) · [ES](FortiOS/05-configuration.es.md)
+- [Show / status](#1-status-and-show-commands)
+- [Troubleshooting](#2-troubleshooting)
+- [Interface configuration](#3-interface-configuration)
+- [Output filters](#4-output-filters)
+- [General configuration](#5-general-configuration)
+- [Operations](#6-operational-commands)
+- [Field commands](#7-field-commands)
+- [Packet capture and debug](#8-packet-capture-and-debug)
+- [Extended checks](#9-extended-operational-checks)
+- [Targeted queries](#10-targeted-queries)
+- [Configuration recipes](#11-step-by-step-configuration-recipes)
+- [Full FortiGate-to-FortiGate IPsec VPN](#12-complete-site-to-site-ipsec-vpn-two-fortigates)
 
 **Versions:** FortiOS 7.x (illustrative; verify exact command syntax on the target release). Examples are **not marked as lab-verified**.
 

@@ -4,13 +4,20 @@
 
 Información de FortiGate, diagnóstico, interfaces y filtros CLI.
 
-## 📋 Guías rápidas CLI
+## 📋 Referencia CLI — ir a cada sección de esta misma página
 
-- [Consultas / estado](FortiOS/01-show.es.md) · [EN](FortiOS/01-show.md)
-- [Diagnóstico](FortiOS/02-troubleshooting.es.md) · [EN](FortiOS/02-troubleshooting.md)
-- [Configuración de interfaces](FortiOS/03-interfaces.es.md) · [EN](FortiOS/03-interfaces.md)
-- [Filtros de salida](FortiOS/04-filters.es.md) · [EN](FortiOS/04-filters.md)
-- [Configuración general](FortiOS/05-configuration.es.md) · [EN](FortiOS/05-configuration.md)
+- [Consultas y estado](#1-estado-y-consultas)
+- [Diagnóstico](#2-diagnóstico)
+- [Configuración de interfaces](#3-configuración-de-interfaces)
+- [Filtros de salida](#4-filtros-de-salida)
+- [Configuración general](#5-configuración-general)
+- [Comandos operativos](#6-comandos-operativos)
+- [Comandos de campo](#7-comandos-de-campo)
+- [Captura y debug](#8-captura-y-diagnóstico-de-paquetes)
+- [Verificaciones extendidas](#9-verificaciones-operativas-extendidas)
+- [Consultas específicas](#10-consultas-específicas)
+- [Recetas paso a paso](#11-recetas-de-configuración-paso-a-paso)
+- [VPN IPsec completa entre dos FortiGate](#12-vpn-ipsec-sitio-a-sitio-completa-dos-fortigate)
 
 **Versiones:** FortiOS 7.x (orientativo; confirma la sintaxis en tu versión). Los ejemplos **no están marcados como validados en laboratorio**.
 

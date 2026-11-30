@@ -28,3 +28,10 @@ show system info | match hostname
 **Seguridad:** la captura consume recursos y el commit puede aplicar cambios pendientes.
 
 - [Diez consultas operativas específicas](10-targeted-queries.es.md)
+
+## 🔐 VPN IPsec sitio a sitio — guía CLI paso a paso
+
+- **[Guía completa: objetos, zonas, IKEv2, ESP, túnel, ruta, políticas de entrada/salida y validación](11-ipsec-site-to-site.es.md)**
+- [English guide](11-ipsec-site-to-site.md)
+
+Usa filtros PAN-OS `| match` / `| except`, no `grep`/`include`; adaptar interfaces, PSK privada y versión.
