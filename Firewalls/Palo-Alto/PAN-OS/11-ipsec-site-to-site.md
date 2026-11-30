@@ -164,3 +164,21 @@ set network ike gateway S2S-BRANCH protocol ikev2 ike-crypto-profile S2S-IKE
 - **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn
 
 > Not lab-verified.
+
+## 10. Create route-based IPsec tunnel
+
+- **Purpose:** Bind logical tunnel.1 to the configured IKE gateway and ESP profile.
+
+```text
+set network tunnel ipsec S2S-IPSEC tunnel-interface tunnel.1
+set network tunnel ipsec S2S-IPSEC auto-key ike-gateway S2S-BRANCH
+set network tunnel ipsec S2S-IPSEC auto-key ipsec-crypto-profile S2S-ESP
+```
+
+- **Arguments / flags:** `tunnel-interface`: logical interface; `auto-key ike-gateway`: IKE peer; `ipsec-crypto-profile`: ESP suite.
+- **Use case:** Carry packets matching routing and security policies over the VPN.
+- **Candidate check:** `show network tunnel ipsec S2S-IPSEC`; filter `show | match S2S-` for selected configuration lines.
+- **Caution:** The PSK is a nonsecret placeholder. Never commit a real PSK to Git or paste unreviewed configurations; local/remote IPs must be reachable.
+- **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn
+
+> Not lab-verified.
