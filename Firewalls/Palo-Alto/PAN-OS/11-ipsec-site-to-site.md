@@ -1,0 +1,28 @@
+---
+tags: [cli, palo-alto-networks, pan-os, ipsec, vpn, site-to-site]
+validation: not-lab-verified
+---
+# 🔐 PAN-OS IPsec Site-to-Site VPN — Complete CLI Configuration
+
+[🇬🇧 English](11-ipsec-site-to-site.md) · [🇨🇴 Español](11-ipsec-site-to-site.es.md) · [↩ PAN-OS](README.md)
+
+**Reference:** standalone PAN-OS NGFW with a legacy virtual router (`default`), local vsys, IKEv2 and route-based VPN. HQ WAN `ethernet1/1` = `198.51.100.10`, LAN `ethernet1/2` = `10.10.10.0/24`; branch WAN = `203.0.113.20`, LAN = `10.20.20.0/24`. WAN addresses are RFC 5737 documentation-only, **not routable on the internet**. Use real WAN IPs, existing WAN/LAN Layer3 interfaces, peer accessibility and correct virtual routers/zones. Do not modify production without reviewed backups and change control.
+
+**Execution:** enter `configure` once on the HQ firewall, then run the `set` commands for Steps 1–13 in order. Check candidate values with `show ... | match ...`; only commit after review. These snippets illustrate **the HQ side**, with a **branch-side mirror checklist and reciprocal commands** at the end. A command-level example may need adjustment by PAN-OS version. Filters use PAN-OS `| match` or `| except`, **not Linux `grep` or Cisco `include`**.
+
+## 1. Create HQ address object
+
+- **Purpose:** Create the headquarters LAN network object in the appropriate vsys.
+- **Command (configuration mode):**
+
+```text
+set address S2S-HQ-LAN ip-netmask 10.10.10.0/24
+```
+
+- **Arguments / flags:** `set address`: address object; `S2S-HQ-LAN`: identifier; `ip-netmask`: prefix.
+- **Use case:** Use this object as source in the HQ-to-branch security policy.
+- **Candidate check:** `show address S2S-HQ-LAN` (configuration mode; optionally `show | match S2S-` for a focused text filter).
+- **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
+
+> Pending lab validation. No commit at this step.
+

@@ -1,0 +1,28 @@
+---
+tags: [cli, palo-alto-networks, pan-os, ipsec, vpn, site-to-site]
+validation: not-lab-verified
+---
+# 🔐 VPN IPsec sitio a sitio PAN-OS — Configuración CLI completa
+
+[🇬🇧 English](11-ipsec-site-to-site.md) · [🇨🇴 Español](11-ipsec-site-to-site.es.md) · [↩ PAN-OS](README.es.md)
+
+**Referencia:** NGFW PAN-OS independiente con virtual router clásico (`default`), vsys local, IKEv2 y VPN route-based. WAN de sede `ethernet1/1` = `198.51.100.10`, LAN `ethernet1/2` = `10.10.10.0/24`; WAN sucursal = `203.0.113.20`, LAN sucursal = `10.20.20.0/24`. Las direcciones WAN son reservadas RFC 5737, **no enrutables en Internet**. Sustituir por IP reales, interfaces Layer3 existentes y comprobar alcance entre peers, virtual routers y zonas. No tocar producción sin respaldo y aprobación.
+
+**Ejecución:** entrar una vez a `configure` en sede y ejecutar `set` de los pasos 1–13 en orden. Revisar candidatos con `show ... | match ...`, y hacer `commit` solo tras aprobación. Se explica **la sede principal** y al final se incluyen **los pasos y comandos recíprocos para la sucursal**. La sintaxis puede requerir ajustes según PAN-OS. Los filtros son `| match` y `| except`, **no `grep` de Linux ni `include` de Cisco**.
+
+## 1. Crear objeto de la sede principal
+
+- **Sirve para:** Crear el objeto de red de la sede principal en el vsys correspondiente.
+- **Comando (modo configuración):**
+
+```text
+set address S2S-HQ-LAN ip-netmask 10.10.10.0/24
+```
+
+- **Parámetros / flags:** `set address`: objeto; `S2S-HQ-LAN`: identificador; `ip-netmask`: red/prefijo.
+- **Caso de uso:** Usarlo como origen de la política sede a sucursal.
+- **Validación candidata:** `show address S2S-HQ-LAN` (en configuración; opcional `show | match S2S-` como filtro).
+- **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
+
+> Pendiente de validación en laboratorio. No ejecutar commit en este paso.
+
