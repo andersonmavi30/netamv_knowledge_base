@@ -223,3 +223,26 @@ set rulebase security rules S2S-HQ-TO-BR log-end yes
 - **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
 
 > Pendiente de validación en laboratorio.
+
+## 13. Permitir política de entrada desde sucursal
+
+- **Sirve para:** Permitir sesiones nuevas iniciadas desde sucursal hacia sede.
+
+```text
+set rulebase security rules S2S-BR-TO-HQ from S2S-VPN
+set rulebase security rules S2S-BR-TO-HQ to S2S-TRUST
+set rulebase security rules S2S-BR-TO-HQ source S2S-BR-LAN
+set rulebase security rules S2S-BR-TO-HQ destination S2S-HQ-LAN
+set rulebase security rules S2S-BR-TO-HQ application [ ping ssl web-browsing ]
+set rulebase security rules S2S-BR-TO-HQ service application-default
+set rulebase security rules S2S-BR-TO-HQ action allow
+set rulebase security rules S2S-BR-TO-HQ log-end yes
+```
+
+- **Parámetros / flags:** `from`: zona VPN; `to`: zona sede; `source/destination`: sucursal/sede; `application`/`service`: restringir; `action`: permitir.
+- **Caso de uso:** Necesaria para sesiones iniciadas desde sucursal; el retorno es stateful.
+- **Verificación / filtro:** `show rulebase security rules S2S-BR-TO-HQ` (en el modo correspondiente; usar `| match` para restringir la salida).
+- **Precaución:** Seguir control de cambios; un commit puede aplicar ajustes pendientes no relacionados. No ejecutar sin revisar en producción.
+- **Referencia oficial:** https://docs.paloaltonetworks.com/ngfw/pan-os-cli-quick-start/use-the-cli/cli-jump-start
+
+> Pendiente de validación en laboratorio.

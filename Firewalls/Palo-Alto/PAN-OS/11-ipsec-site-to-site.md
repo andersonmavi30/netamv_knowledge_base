@@ -223,3 +223,26 @@ set rulebase security rules S2S-HQ-TO-BR log-end yes
 - **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
 
 > Not lab-verified.
+
+## 13. Allow branch-to-HQ security policy
+
+- **Purpose:** Allow new connections initiated at the branch toward the HQ.
+
+```text
+set rulebase security rules S2S-BR-TO-HQ from S2S-VPN
+set rulebase security rules S2S-BR-TO-HQ to S2S-TRUST
+set rulebase security rules S2S-BR-TO-HQ source S2S-BR-LAN
+set rulebase security rules S2S-BR-TO-HQ destination S2S-HQ-LAN
+set rulebase security rules S2S-BR-TO-HQ application [ ping ssl web-browsing ]
+set rulebase security rules S2S-BR-TO-HQ service application-default
+set rulebase security rules S2S-BR-TO-HQ action allow
+set rulebase security rules S2S-BR-TO-HQ log-end yes
+```
+
+- **Arguments / flags:** `from`: VPN zone; `to`: HQ zone; `source/destination`: branch/HQ; `application`/`service`: limit ports and App-ID; `action`: allow.
+- **Use case:** Only required for branch-initiated sessions; established return traffic remains stateful.
+- **Verification / filter:** `show rulebase security rules S2S-BR-TO-HQ` (in the relevant CLI mode; use `| match` to narrow output).
+- **Caution:** Follow approved change-control; a commit can activate unrelated pending modifications. Never run unreviewed in production.
+- **Official reference:** https://docs.paloaltonetworks.com/ngfw/pan-os-cli-quick-start/use-the-cli/cli-jump-start
+
+> Not lab-verified.
