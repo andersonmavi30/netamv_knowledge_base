@@ -125,3 +125,22 @@ set network ike crypto-profiles ike-crypto-profiles S2S-IKE lifetime hours 8
 - **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn
 
 > Not lab-verified.
+
+## 8. Define IPsec phase-2 crypto profile
+
+- **Purpose:** Specify ESP encryption, integrity, PFS group and tunnel SA lifetime.
+
+```text
+set network ike crypto-profiles ipsec-crypto-profiles S2S-ESP esp encryption aes-256-cbc
+set network ike crypto-profiles ipsec-crypto-profiles S2S-ESP esp authentication sha256
+set network ike crypto-profiles ipsec-crypto-profiles S2S-ESP dh-group group14
+set network ike crypto-profiles ipsec-crypto-profiles S2S-ESP lifetime hours 1
+```
+
+- **Arguments / flags:** `esp encryption`: AES-256-CBC; `esp authentication`: SHA-256; `dh-group`: PFS group14; `lifetime`: hours.
+- **Use case:** Match the branch phase-2 parameters to prevent tunnel negotiation failures.
+- **Candidate check:** `show network ike crypto-profiles ipsec-crypto-profiles S2S-ESP`; `show | match S2S-` is a text filter, not proof of negotiation.
+- **Caution:** Every peer must agree on IKE and ESP proposals; confirm syntax with `?` for your PAN-OS version.
+- **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn
+
+> Not lab-verified.

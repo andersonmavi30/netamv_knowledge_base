@@ -125,3 +125,22 @@ set network ike crypto-profiles ike-crypto-profiles S2S-IKE lifetime hours 8
 - **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn
 
 > Pendiente de validación en laboratorio.
+
+## 8. Definir perfil criptográfico IPsec fase 2
+
+- **Sirve para:** Definir cifrado ESP, integridad, PFS y duración de SA.
+
+```text
+set network ike crypto-profiles ipsec-crypto-profiles S2S-ESP esp encryption aes-256-cbc
+set network ike crypto-profiles ipsec-crypto-profiles S2S-ESP esp authentication sha256
+set network ike crypto-profiles ipsec-crypto-profiles S2S-ESP dh-group group14
+set network ike crypto-profiles ipsec-crypto-profiles S2S-ESP lifetime hours 1
+```
+
+- **Parámetros / flags:** `esp encryption`: AES-256-CBC; `esp authentication`: SHA-256; `dh-group`: PFS grupo14; `lifetime`: horas.
+- **Caso de uso:** Igualar parámetros fase 2 en sucursal para evitar fallas de negociación.
+- **Validación candidata:** `show network ike crypto-profiles ipsec-crypto-profiles S2S-ESP`; `show | match S2S-` es un filtro textual y no valida negociación.
+- **Precaución:** Ambos peers deben coincidir en IKE y ESP; revisar la sintaxis con `?` según PAN-OS.
+- **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn
+
+> Pendiente de validación en laboratorio.
