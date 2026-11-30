@@ -106,3 +106,22 @@ set network virtual-router default interface tunnel.1
 - **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
 
 > Not lab-verified.
+
+## 7. Define IKEv2 phase-1 crypto profile
+
+- **Purpose:** Create a named IKE phase-1 encryption/integrity/DH proposal.
+
+```text
+set network ike crypto-profiles ike-crypto-profiles S2S-IKE encryption aes-256-cbc
+set network ike crypto-profiles ike-crypto-profiles S2S-IKE hash sha256
+set network ike crypto-profiles ike-crypto-profiles S2S-IKE dh-group group14
+set network ike crypto-profiles ike-crypto-profiles S2S-IKE lifetime hours 8
+```
+
+- **Arguments / flags:** `encryption`: AES-256-CBC; `hash`: SHA-256; `dh-group`: group14; `lifetime hours 8`: SA lifetime.
+- **Use case:** Negotiate compatible parameters on both IPsec peers.
+- **Candidate check:** `show network ike crypto-profiles ike-crypto-profiles S2S-IKE`; `show | match S2S-` is a text filter, not proof of negotiation.
+- **Caution:** Every peer must agree on IKE and ESP proposals; confirm syntax with `?` for your PAN-OS version.
+- **Official reference:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn
+
+> Not lab-verified.

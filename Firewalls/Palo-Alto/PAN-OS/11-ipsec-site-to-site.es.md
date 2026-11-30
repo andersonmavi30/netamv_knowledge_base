@@ -106,3 +106,22 @@ set network virtual-router default interface tunnel.1
 - **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/site-to-site-vpn-quick-configs/site-to-site-vpn-with-static-routing
 
 > Pendiente de validación en laboratorio.
+
+## 7. Definir perfil criptográfico fase 1 IKEv2
+
+- **Sirve para:** Crear una propuesta IKE de fase 1 con cifrado, integridad y DH.
+
+```text
+set network ike crypto-profiles ike-crypto-profiles S2S-IKE encryption aes-256-cbc
+set network ike crypto-profiles ike-crypto-profiles S2S-IKE hash sha256
+set network ike crypto-profiles ike-crypto-profiles S2S-IKE dh-group group14
+set network ike crypto-profiles ike-crypto-profiles S2S-IKE lifetime hours 8
+```
+
+- **Parámetros / flags:** `encryption`: AES-256-CBC; `hash`: SHA-256; `dh-group`: grupo14; `lifetime hours 8`: duración SA.
+- **Caso de uso:** Negociar parámetros compatibles entre los dos extremos VPN.
+- **Validación candidata:** `show network ike crypto-profiles ike-crypto-profiles S2S-IKE`; `show | match S2S-` es un filtro textual y no valida negociación.
+- **Precaución:** Ambos peers deben coincidir en IKE y ESP; revisar la sintaxis con `?` según PAN-OS.
+- **Referencia oficial:** https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn
+
+> Pendiente de validación en laboratorio.
