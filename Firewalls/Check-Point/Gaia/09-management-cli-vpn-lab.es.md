@@ -118,3 +118,18 @@ mgmt_cli show simple-gateway name "CP-BR-GW" details-level full -s id.txt
 
 > Pendiente de validación en laboratorio; compatibilidad según topología y API instalada.
 
+## 8. Establecer dominio VPN de sede
+
+**Objetivo:** Asignar la LAN de sede como dominio VPN manual del objeto de gateway.
+
+```bash
+mgmt_cli set simple-gateway name "CP-HQ-GW" vpn true vpn-settings.vpn-domain-type manual vpn-settings.vpn-domain "S2S-HQ-LAN" -s id.txt
+```
+
+- **Parámetros / flags:** `set simple-gateway`: editar gateway; `vpn true`: blade VPN; `vpn-settings.vpn-domain-type manual`: dominio manual; `vpn-settings.vpn-domain`: objeto de red; `-s`: sesión.
+- **Caso de uso / precaución:** No reemplazar dominios existentes sin revisar las demás comunidades VPN y la topología.
+- **Verificación:** `mgmt_cli show simple-gateway name CP-HQ-GW details-level full -s id.txt`
+- **Referencia oficial:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Pendiente de validación en laboratorio; compatibilidad según topología y API instalada.
+

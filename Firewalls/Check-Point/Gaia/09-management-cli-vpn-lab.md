@@ -118,3 +118,18 @@ mgmt_cli show simple-gateway name "CP-BR-GW" details-level full -s id.txt
 
 > Not lab-verified; gateway topology and Management API version affect support.
 
+## 8. Set HQ VPN encryption domain
+
+**Purpose:** Assign HQ protected network as manually defined VPN domain on HQ Security Gateway object.
+
+```bash
+mgmt_cli set simple-gateway name "CP-HQ-GW" vpn true vpn-settings.vpn-domain-type manual vpn-settings.vpn-domain "S2S-HQ-LAN" -s id.txt
+```
+
+- **Arguments / flags:** `set simple-gateway`: edit existing gateway; `vpn true`: enable VPN blade property; `vpn-settings.vpn-domain-type manual`: manually defined domain; `vpn-settings.vpn-domain`: subnet object; `-s`: session.
+- **Use case / caution:** Do not replace existing encryption domains without analyzing all other VPN communities and gateway topology.
+- **Verify:** `mgmt_cli show simple-gateway name CP-HQ-GW details-level full -s id.txt`
+- **Official reference:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Not lab-verified; gateway topology and Management API version affect support.
+
