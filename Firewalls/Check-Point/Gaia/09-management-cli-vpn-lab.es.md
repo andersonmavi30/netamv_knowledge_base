@@ -57,3 +57,18 @@ mgmt_cli add network name "S2S-BR-LAN" subnet 10.20.20.0 subnet-mask 255.255.255
 
 > Pendiente de validación en laboratorio. Verificar contexto y permisos.
 
+## 4. Crear un grupo de redes
+
+**Objetivo:** Agrupar objetos de red existentes para reutilizarlos en políticas.
+
+```bash
+mgmt_cli add group name "S2S-PROTECTED-NETS" members.1 "S2S-HQ-LAN" members.2 "S2S-BR-LAN" -s id.txt
+```
+
+- **Parámetros / flags:** `add group`: crear grupo; `members.1/.2`: primer y segundo miembro; `-s`: sesión.
+- **Caso de uso / precaución:** Usar grupo para consultas, no como dominio VPN individual de cada peer (debe ser propio de cada sitio).
+- **Verificación:** `mgmt_cli show group name S2S-PROTECTED-NETS -s id.txt`
+- **Referencia oficial:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Pendiente de validación en laboratorio; revisar API y objetos/reglas existentes.
+

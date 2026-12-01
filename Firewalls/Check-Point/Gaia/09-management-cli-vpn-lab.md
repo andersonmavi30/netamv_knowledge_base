@@ -57,3 +57,18 @@ mgmt_cli add network name "S2S-BR-LAN" subnet 10.20.20.0 subnet-mask 255.255.255
 
 > Not lab-verified. Confirm context and privileges.
 
+## 4. Create a network group
+
+**Purpose:** Collect existing network objects into a reusable policy group.
+
+```bash
+mgmt_cli add group name "S2S-PROTECTED-NETS" members.1 "S2S-HQ-LAN" members.2 "S2S-BR-LAN" -s id.txt
+```
+
+- **Arguments / flags:** `add group`: create group; `members.1/.2`: first and second member; `-s`: session.
+- **Use case / caution:** Use group for reporting, not as each peer's encryption domain (domains must stay site-specific).
+- **Verify:** `mgmt_cli show group name S2S-PROTECTED-NETS -s id.txt`
+- **Official reference:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Not lab-verified; check API schema and existing object/rule names.
+
