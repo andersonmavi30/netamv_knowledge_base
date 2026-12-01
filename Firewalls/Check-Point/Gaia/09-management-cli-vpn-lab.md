@@ -163,3 +163,18 @@ mgmt_cli add vpn-community-meshed name "S2S-HQ-BR" gateways '["CP-HQ-GW","CP-BR-
 
 > Not lab-verified; validate rules, implied access and VPN community settings.
 
+## 11. Create HQ-to-branch access rule
+
+**Purpose:** Permit a narrowly scoped HTTPS connection initiated from HQ to branch in the VPN community.
+
+```bash
+mgmt_cli add access-rule layer "Network" position top name "S2S-HQ-TO-BR" source "S2S-HQ-LAN" destination "S2S-BR-LAN" service "https" action "Accept" vpn "S2S-HQ-BR" track.type "Log" -s id.txt
+```
+
+- **Arguments / flags:** `layer`: access layer; `position top`: precedence; `source/destination`: network objects; `service`: allowed service; `action Accept`: permit; `vpn`: VPN community match; `track.type Log`: log; `-s`: session.
+- **Use case / caution:** Review access layer, HTTPS object naming, implied rules, and existing rules so this policy does not override restrictions.
+- **Verify:** `mgmt_cli show access-rulebase name Network details-level standard -s id.txt`
+- **Official reference:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Not lab-verified; validate rules, implied access and VPN community settings.
+

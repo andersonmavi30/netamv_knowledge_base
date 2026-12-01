@@ -163,3 +163,18 @@ mgmt_cli add vpn-community-meshed name "S2S-HQ-BR" gateways '["CP-HQ-GW","CP-BR-
 
 > Pendiente de validación en laboratorio; revisar reglas, acceso implícito y ajustes VPN.
 
+## 11. Crear política de sede hacia sucursal
+
+**Objetivo:** Permitir conexiones HTTPS iniciadas desde sede hacia sucursal a través de la comunidad VPN.
+
+```bash
+mgmt_cli add access-rule layer "Network" position top name "S2S-HQ-TO-BR" source "S2S-HQ-LAN" destination "S2S-BR-LAN" service "https" action "Accept" vpn "S2S-HQ-BR" track.type "Log" -s id.txt
+```
+
+- **Parámetros / flags:** `layer`: capa; `position top`: prioridad; `source/destination`: redes; `service`: servicio permitido; `action Accept`: permitir; `vpn`: comunidad VPN; `track.type Log`: registro; `-s`: sesión.
+- **Caso de uso / precaución:** Revisar capa, nombre del servicio HTTPS, reglas implícitas y políticas existentes para no saltar restricciones.
+- **Verificación:** `mgmt_cli show access-rulebase name Network details-level standard -s id.txt`
+- **Referencia oficial:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Pendiente de validación en laboratorio; revisar reglas, acceso implícito y ajustes VPN.
+
