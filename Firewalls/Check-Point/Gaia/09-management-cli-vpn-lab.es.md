@@ -72,3 +72,18 @@ mgmt_cli add group name "S2S-PROTECTED-NETS" members.1 "S2S-HQ-LAN" members.2 "S
 
 > Pendiente de validación en laboratorio; revisar API y objetos/reglas existentes.
 
+## 5. Crear objeto IP para traducción SNAT
+
+**Objetivo:** Crear objeto host con IP de traducción para Hide NAT (equivalente a pool NAT de una sola IP).
+
+```bash
+mgmt_cli add host name "S2S-SNAT-IP" ip-address 198.51.100.50 -s id.txt
+```
+
+- **Parámetros / flags:** `add host`: crear host; `name`: nombre; `ip-address`: IP externa SNAT; `-s`: sesión.
+- **Caso de uso / precaución:** Usar solo con IP realmente asignada/enrutada por el ISP; la IP de documentación no sirve en producción.
+- **Verificación:** `mgmt_cli show host name S2S-SNAT-IP -s id.txt`
+- **Referencia oficial:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Pendiente de validación en laboratorio; revisar API y objetos/reglas existentes.
+

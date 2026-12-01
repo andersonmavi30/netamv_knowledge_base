@@ -72,3 +72,18 @@ mgmt_cli add group name "S2S-PROTECTED-NETS" members.1 "S2S-HQ-LAN" members.2 "S
 
 > Not lab-verified; check API schema and existing object/rule names.
 
+## 5. Create an SNAT translation address object
+
+**Purpose:** Create a single translated IPv4 host object for Hide NAT (closest analogue to a one-IP NAT pool).
+
+```bash
+mgmt_cli add host name "S2S-SNAT-IP" ip-address 198.51.100.50 -s id.txt
+```
+
+- **Arguments / flags:** `add host`: create an IP host; `name`: object name; `ip-address`: external SNAT IP; `-s`: session.
+- **Use case / caution:** Use only with an IP truly assigned/routed by the ISP; documentation WAN IP is not usable.
+- **Verify:** `mgmt_cli show host name S2S-SNAT-IP -s id.txt`
+- **Official reference:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Not lab-verified; check API schema and existing object/rule names.
+
