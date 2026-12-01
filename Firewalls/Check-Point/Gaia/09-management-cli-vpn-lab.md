@@ -225,3 +225,18 @@ mgmt_cli publish -s id.txt
 
 > Not lab-verified; validate release and change impact.
 
+## 15. Install policy to reviewed gateways
+
+**Purpose:** Deploy the reviewed access/NAT/VPN policy package to both managed gateways after publishing.
+
+```bash
+mgmt_cli install-policy policy-package "Standard" targets.1 "CP-HQ-GW" targets.2 "CP-BR-GW" access true threat-prevention false -s id.txt
+```
+
+- **Arguments / flags:** `install-policy`: deployment; `policy-package`: existing package; `targets.1/.2`: gateway names; `access true`: access policy; `threat-prevention false`: skip TP; `-s`: session.
+- **Use case / caution:** Verify installation task succeeds, IKE SAs and VPN traffic on both gateways; inspect NAT exemptions and logs. Finish with `mgmt_cli logout -s id.txt` and securely remove id.txt. Never use sample WAN or NAT public IPs in production.
+- **Verify:** `mgmt_cli show tasks -s id.txt`
+- **Official reference:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Not lab-verified; validate release and change impact.
+

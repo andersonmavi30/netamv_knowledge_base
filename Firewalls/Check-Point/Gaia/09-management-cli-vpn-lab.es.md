@@ -225,3 +225,18 @@ mgmt_cli publish -s id.txt
 
 > Pendiente de validación en laboratorio; revisar versión e impacto.
 
+## 15. Instalar política en gateways aprobados
+
+**Objetivo:** Instalar paquete aprobado de acceso/NAT/VPN en ambos gateways después de publicar.
+
+```bash
+mgmt_cli install-policy policy-package "Standard" targets.1 "CP-HQ-GW" targets.2 "CP-BR-GW" access true threat-prevention false -s id.txt
+```
+
+- **Parámetros / flags:** `install-policy`: instalar; `policy-package`: paquete existente; `targets.1/.2`: gateways; `access true`: política de acceso; `threat-prevention false`: sin TP; `-s`: sesión.
+- **Caso de uso / precaución:** Verificar instalación, SA IKE y tráfico en ambos equipos; revisar exenciones NAT y logs. Finalizar con `mgmt_cli logout -s id.txt` y borrar de forma segura id.txt. Nunca usar IP públicas ficticias en producción.
+- **Verificación:** `mgmt_cli show tasks -s id.txt`
+- **Referencia oficial:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Pendiente de validación en laboratorio; revisar versión e impacto.
+
