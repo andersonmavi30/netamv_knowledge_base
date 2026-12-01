@@ -133,3 +133,18 @@ mgmt_cli set simple-gateway name "CP-HQ-GW" vpn true vpn-settings.vpn-domain-typ
 
 > Pendiente de validación en laboratorio; compatibilidad según topología y API instalada.
 
+## 9. Establecer dominio VPN de sucursal
+
+**Objetivo:** Asignar la red de sucursal como dominio VPN remoto propio.
+
+```bash
+mgmt_cli set simple-gateway name "CP-BR-GW" vpn true vpn-settings.vpn-domain-type manual vpn-settings.vpn-domain "S2S-BR-LAN" -s id.txt
+```
+
+- **Parámetros / flags:** `name`: gateway sucursal; `vpn true`: VPN habilitada; `vpn-domain-type manual`: dominio explícito; `vpn-domain`: red remota; `-s`: sesión.
+- **Caso de uso / precaución:** Cada gateway protege su propio dominio, no el grupo conjunto de sede y sucursal.
+- **Verificación:** `mgmt_cli show simple-gateway name CP-BR-GW details-level full -s id.txt`
+- **Referencia oficial:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Pendiente de validación en laboratorio; compatibilidad según topología y API instalada.
+

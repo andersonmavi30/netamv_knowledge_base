@@ -133,3 +133,18 @@ mgmt_cli set simple-gateway name "CP-HQ-GW" vpn true vpn-settings.vpn-domain-typ
 
 > Not lab-verified; gateway topology and Management API version affect support.
 
+## 9. Set branch VPN encryption domain
+
+**Purpose:** Assign branch subnet as its own remote encryption domain.
+
+```bash
+mgmt_cli set simple-gateway name "CP-BR-GW" vpn true vpn-settings.vpn-domain-type manual vpn-settings.vpn-domain "S2S-BR-LAN" -s id.txt
+```
+
+- **Arguments / flags:** `name`: existing branch gateway object; `vpn true`: VPN enabled; `vpn-domain-type manual`: explicit domain; `vpn-domain`: remote network object; `-s`: session.
+- **Use case / caution:** Each gateway encrypts traffic for its own domain, not the combined HQ-and-branch group.
+- **Verify:** `mgmt_cli show simple-gateway name CP-BR-GW details-level full -s id.txt`
+- **Official reference:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Not lab-verified; gateway topology and Management API version affect support.
+
