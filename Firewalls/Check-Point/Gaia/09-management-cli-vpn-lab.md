@@ -193,3 +193,20 @@ mgmt_cli add access-rule layer "Network" position top name "S2S-BR-TO-HQ" source
 
 > Not lab-verified; validate rules, implied access and VPN community settings.
 
+## 13. Add an optional Gaia static route to the WAN peer
+
+**Purpose:** Demonstrate optional underlay routing towards the peer public WAN, **not a route to the protected remote subnet**.
+
+```bash
+set static-route 203.0.113.20/32 nexthop gateway address 198.51.100.1 on
+show route static
+save config
+```
+
+- **Arguments / flags:** `set static-route`: Gaia Clish; `203.0.113.20/32`: example peer WAN; `nexthop gateway address`: reachable ISP router; `on`: enable; `show route static`: inspect; `save config`: persist.
+- **Use case / caution:** Run on HQ Security Gateway's Gaia Clish only if its default/underlay routing does not already reach the peer. Policy-based/domain-based VPN normally does not require a static route to remote LAN; VTI route-based VPN has a different design.
+- **Verify:** `show route static`
+- **Official reference:** https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_Gaia_AdminGuide/Content/Topics-GAG/IPv4-Static-Routes-Gaia-Clish.htm
+
+> Not lab-verified; validate release and change impact.
+
