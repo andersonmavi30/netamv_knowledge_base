@@ -1,0 +1,29 @@
+---
+tags: [cli, checkpoint, gaia, mgmt-cli, nat, vpn, site-to-site]
+validation: not-lab-verified
+---
+# 🔐 Check Point — 15 procedimientos CLI: objetos, NAT, políticas y VPN sitio a sitio
+
+[🇬🇧 English](09-management-cli-vpn-lab.md) · [🇨🇴 Español](09-management-cli-vpn-lab.es.md) · [↩ Índice](README.es.md)
+
+**Alcance:** laboratorio Check Point Quantum Security Management con dos Security Gateways **ya administrados** (objetos `CP-HQ-GW` y `CP-BR-GW`), Gaia R81.20/R82. LAN sede `10.10.10.0/24`, LAN sucursal `10.20.20.0/24`; las IP WAN `198.51.100.10` y `203.0.113.20` son de **documentación RFC 5737, no públicas enrutables**. Reemplazarlas. **Los objetos gateway deben existir previamente**, con VPN blade habilitado, IP reales de peers, interfaces/topología válidas y parámetros IKE/IPsec compatibles. Los dominios VPN y políticas se gestionan centralmente; Gaia tiene sus propias rutas.
+
+**Contexto:** ejecutar `mgmt_cli` desde **Expert del Management Server** (no Gaia Clish); `-s id.txt` usa la sesión de `login`. Los comandos de rutas se ejecutan **en el Security Gateway correspondiente, en Gaia Clish**, no en Management Server. `publish` guarda la base de gestión; `install-policy` instala una política aprobada. No se incluyen claves reales ni PSK en Git.
+
+**Seguridad:** respaldo, revisión, topología real, permisos y comprobación de `mgmt_cli --help` / API de la versión antes de producción. **No validado en laboratorio**. Se presuponen paquete de políticas `Standard` y capa `Network` existentes; adaptar los nombres.
+
+## 1. Abrir sesión de gestión
+
+**Objetivo:** Iniciar sesión autenticada desde Expert del Management Server.
+
+```bash
+mgmt_cli login -r true > id.txt
+```
+
+- **Parámetros / flags:** `login`: nueva sesión API; `-r true`: autorización local como root (solo cuando esté permitida); `>`: guardar JSON sensible de sesión en archivo.
+- **Caso de uso:** Usar un archivo temporal protegido; nunca subirlo a Git.
+- **Verificación:** `mgmt_cli show sessions -s id.txt`
+- **Referencia oficial:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Pendiente de validación en laboratorio. Verificar contexto y permisos.
+

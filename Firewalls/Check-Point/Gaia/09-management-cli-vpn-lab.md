@@ -1,0 +1,29 @@
+---
+tags: [cli, checkpoint, gaia, mgmt-cli, nat, vpn, site-to-site]
+validation: not-lab-verified
+---
+# 🔐 Check Point — 15 CLI workflows: objects, NAT, policy and site-to-site VPN
+
+[🇬🇧 English](09-management-cli-vpn-lab.md) · [🇨🇴 Español](09-management-cli-vpn-lab.es.md) · [↩ Index](README.md)
+
+**Scope:** Lab-only Check Point Quantum Security Management and two **already managed** Security Gateways (objects `CP-HQ-GW` and `CP-BR-GW`), Gaia R81.20/R82-family. HQ LAN `10.10.10.0/24`, branch LAN `10.20.20.0/24`; peer WAN IP examples `198.51.100.10` and `203.0.113.20` are **RFC 5737 documentation addresses, not public routable IPs**. Replace with real values. A management session must be established and **both gateway objects must already have the VPN blade enabled, valid peer IPs, working interfaces/topology, and IKE/IPsec settings supported on both ends**. Configure VPN domains and access policy centrally; Gaia routes are separate from domain-based VPN.
+
+**Environment:** Run `mgmt_cli` from the **Management Server Expert shell** (not Gaia Clish); `-s id.txt` uses the session saved by `login`. Run route commands **on the appropriate Security Gateway in Gaia Clish**, not the Management Server. `publish` saves the management database; `install-policy` deploys an approved policy. No actual credentials or VPN PSK are included in Git.
+
+**Safety:** No production execution without backups, review, real topology, permission, and version-specific `mgmt_cli --help` / API validation. These are example commands **not tested against a lab**. Some steps depend on an already prepared Security Management policy package `Standard` and access layer `Network` (replace their names).
+
+## 1. Open a management session
+
+**Purpose:** Start an authenticated session from the Management Server's Expert shell.
+
+```bash
+mgmt_cli login -r true > id.txt
+```
+
+- **Arguments / flags:** `login`: create API session; `-r true`: local management-root authorization (only when permitted); `>`: redirect sensitive session JSON to a local file.
+- **Use case:** Use a protected temporary session file; never commit it to Git.
+- **Verify:** `mgmt_cli show sessions -s id.txt`
+- **Official reference:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Not lab-verified. Confirm context and privileges.
+
