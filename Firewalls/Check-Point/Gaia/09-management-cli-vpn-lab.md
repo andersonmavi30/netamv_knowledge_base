@@ -87,3 +87,18 @@ mgmt_cli add host name "S2S-SNAT-IP" ip-address 198.51.100.50 -s id.txt
 
 > Not lab-verified; check API schema and existing object/rule names.
 
+## 6. Create a manual Hide NAT rule
+
+**Purpose:** Stage source Hide NAT for permitted internet-bound HQ traffic, using the new translation IP.
+
+```bash
+mgmt_cli add nat-rule package "Standard" position top original-source "S2S-HQ-LAN" original-destination "Any" original-service "Any" translated-source "S2S-SNAT-IP" translated-destination "Original" translated-service "Original" method hide -s id.txt
+```
+
+- **Arguments / flags:** `add nat-rule`: NAT rule; `package`: policy package; `position top`: priority; `original-*`: match; `translated-*`: result; `method hide`: PAT/Hide NAT; `-s`: session.
+- **Use case / caution:** **Important:** Scope this example to actual internet egress: as written it can overlap VPN flows. Add an appropriate no-NAT exemption above it or narrow the destination before enabling. Do not deploy unchanged.
+- **Verify:** `mgmt_cli show nat-rulebase package Standard -s id.txt`
+- **Official reference:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Not lab-verified; check API schema and existing object/rule names.
+

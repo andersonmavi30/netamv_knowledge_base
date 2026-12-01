@@ -87,3 +87,18 @@ mgmt_cli add host name "S2S-SNAT-IP" ip-address 198.51.100.50 -s id.txt
 
 > Pendiente de validación en laboratorio; revisar API y objetos/reglas existentes.
 
+## 6. Crear regla manual Hide NAT
+
+**Objetivo:** Preparar Hide NAT de origen para tráfico autorizado hacia Internet usando la IP creada.
+
+```bash
+mgmt_cli add nat-rule package "Standard" position top original-source "S2S-HQ-LAN" original-destination "Any" original-service "Any" translated-source "S2S-SNAT-IP" translated-destination "Original" translated-service "Original" method hide -s id.txt
+```
+
+- **Parámetros / flags:** `add nat-rule`: regla NAT; `package`: paquete; `position top`: prioridad; `original-*`: coincidencia; `translated-*`: resultado; `method hide`: Hide/PAT; `-s`: sesión.
+- **Caso de uso / precaución:** **Importante:** restringir NAT a salida real a Internet: así puede coincidir con VPN. Añadir exención no-NAT anterior o limitar destino antes de habilitar. No desplegar sin adaptar.
+- **Verificación:** `mgmt_cli show nat-rulebase package Standard -s id.txt`
+- **Referencia oficial:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Pendiente de validación en laboratorio; revisar API y objetos/reglas existentes.
+
