@@ -148,3 +148,18 @@ mgmt_cli set simple-gateway name "CP-BR-GW" vpn true vpn-settings.vpn-domain-typ
 
 > Not lab-verified; gateway topology and Management API version affect support.
 
+## 10. Create a meshed site-to-site VPN community
+
+**Purpose:** Create a VPN community containing both managed Check Point gateway objects.
+
+```bash
+mgmt_cli add vpn-community-meshed name "S2S-HQ-BR" gateways '["CP-HQ-GW","CP-BR-GW"]' -s id.txt
+```
+
+- **Arguments / flags:** `add vpn-community-meshed`: create encrypted mesh; `gateways`: JSON-style list of object names; `-s`: session.
+- **Use case / caution:** Validate IKEv2/ESP encryption suites, certificate/PSK choice, trusted certificates, permanent tunnels, topology and NAT exclusion on your actual Management version; defaults are not a complete security design.
+- **Verify:** `mgmt_cli show vpn-community-meshed name S2S-HQ-BR -s id.txt`
+- **Official reference:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Not lab-verified; validate rules, implied access and VPN community settings.
+

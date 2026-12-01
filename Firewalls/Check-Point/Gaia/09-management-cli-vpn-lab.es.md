@@ -148,3 +148,18 @@ mgmt_cli set simple-gateway name "CP-BR-GW" vpn true vpn-settings.vpn-domain-typ
 
 > Pendiente de validación en laboratorio; compatibilidad según topología y API instalada.
 
+## 10. Crear comunidad VPN mesh sitio a sitio
+
+**Objetivo:** Crear comunidad VPN con los dos gateways Check Point administrados.
+
+```bash
+mgmt_cli add vpn-community-meshed name "S2S-HQ-BR" gateways '["CP-HQ-GW","CP-BR-GW"]' -s id.txt
+```
+
+- **Parámetros / flags:** `add vpn-community-meshed`: comunidad mesh; `gateways`: lista de nombres estilo JSON; `-s`: sesión.
+- **Caso de uso / precaución:** Verificar suites IKEv2/ESP, certificados/PSK, confianza, túneles permanentes, topología y exclusión NAT en la versión instalada; los defaults no sustituyen un diseño.
+- **Verificación:** `mgmt_cli show vpn-community-meshed name S2S-HQ-BR -s id.txt`
+- **Referencia oficial:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Pendiente de validación en laboratorio; revisar reglas, acceso implícito y ajustes VPN.
+
