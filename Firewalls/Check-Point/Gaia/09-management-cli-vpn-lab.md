@@ -27,3 +27,18 @@ mgmt_cli login -r true > id.txt
 
 > Not lab-verified. Confirm context and privileges.
 
+## 2. Create HQ network object
+
+**Purpose:** Create the headquarters protected subnet in the management database.
+
+```bash
+mgmt_cli add network name "S2S-HQ-LAN" subnet 10.10.10.0 subnet-mask 255.255.255.0 -s id.txt
+```
+
+- **Arguments / flags:** `add network`: create object; `name`: unique identifier; `subnet/subnet-mask`: network; `-s`: existing session file.
+- **Use case:** Reference HQ LAN in the VPN domain and rules.
+- **Verify:** `mgmt_cli show network name S2S-HQ-LAN -s id.txt`
+- **Official reference:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Not lab-verified. Confirm context and privileges.
+
