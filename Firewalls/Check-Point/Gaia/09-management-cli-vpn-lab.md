@@ -102,3 +102,19 @@ mgmt_cli add nat-rule package "Standard" position top original-source "S2S-HQ-LA
 
 > Not lab-verified; check API schema and existing object/rule names.
 
+## 7. Inspect both existing VPN gateway objects
+
+**Purpose:** Confirm managed gateway objects already exist, with correct topology, VPN blade and peer-facing interface IPs.
+
+```bash
+mgmt_cli show simple-gateway name "CP-HQ-GW" details-level full -s id.txt
+mgmt_cli show simple-gateway name "CP-BR-GW" details-level full -s id.txt
+```
+
+- **Arguments / flags:** `show simple-gateway`: inspect manager object; `name`: exact object name; `details-level full`: expanded settings; `-s`: session.
+- **Use case / caution:** If gateways are clusters, use the matching cluster API instead of simple-gateway. Validate topology/link-selection separately.
+- **Verify:** `mgmt_cli show gateways-and-servers -s id.txt`
+- **Official reference:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Not lab-verified; gateway topology and Management API version affect support.
+

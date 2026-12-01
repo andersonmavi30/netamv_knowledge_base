@@ -102,3 +102,19 @@ mgmt_cli add nat-rule package "Standard" position top original-source "S2S-HQ-LA
 
 > Pendiente de validación en laboratorio; revisar API y objetos/reglas existentes.
 
+## 7. Consultar ambos gateways VPN existentes
+
+**Objetivo:** Confirmar existencia de ambos gateways, topología, blade VPN y direcciones WAN de peer.
+
+```bash
+mgmt_cli show simple-gateway name "CP-HQ-GW" details-level full -s id.txt
+mgmt_cli show simple-gateway name "CP-BR-GW" details-level full -s id.txt
+```
+
+- **Parámetros / flags:** `show simple-gateway`: consultar objeto; `name`: nombre exacto; `details-level full`: datos ampliados; `-s`: sesión.
+- **Caso de uso / precaución:** Si son clúster, usar la API de clúster y no simple-gateway. Verificar topología y selección de enlace aparte.
+- **Verificación:** `mgmt_cli show gateways-and-servers -s id.txt`
+- **Referencia oficial:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Pendiente de validación en laboratorio; compatibilidad según topología y API instalada.
+
