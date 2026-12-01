@@ -78,3 +78,8 @@ Includes both peers (HQ and branch): prerequisites, address objects, IKEv2 phase
 
 - [Fortinet complete one-page CLI quick reference](Firewalls/Fortinet/README.md)
 - [Palo Alto Networks site-to-site VPN — complete CLI guide](Firewalls/Palo-Alto/PAN-OS/11-ipsec-site-to-site.md)
+
+## 🔐 Check Point Management CLI / VPN guide
+
+- [Check Point — 15 bilingual CLI recipes, NAT and IPsec site-to-site VPN](Firewalls/Check-Point/Gaia/09-management-cli-vpn-lab.md)
+- [Guía en español](Firewalls/Check-Point/Gaia/09-management-cli-vpn-lab.es.md)

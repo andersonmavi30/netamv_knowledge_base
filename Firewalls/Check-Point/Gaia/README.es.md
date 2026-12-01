@@ -20,3 +20,10 @@ Referencia operacional de Gaia y Security Gateway, diferenciando **Gaia Clish**,
 **Filtros:** dentro de **Expert**, usa `clish -c "show ..." | grep ...`; no presupongas que el pipe Bash está disponible en el prompt Clish.
 
 > Captura y debug pueden afectar el rendimiento y exponer datos.
+
+## 🔐 VPN sitio a sitio y recetas de configuración
+
+- [15 ejemplos CLI: objetos, grupos, NAT, comunidad VPN, políticas y ruta (Español)](09-management-cli-vpn-lab.es.md)
+- [English version](09-management-cli-vpn-lab.md)
+
+**Importante:** `mgmt_cli` se ejecuta en Management Server; `set static-route` se ejecuta aparte en Gaia. Publicar cambios e instalar políticas son pasos diferentes.
