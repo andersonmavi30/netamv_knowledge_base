@@ -178,3 +178,18 @@ mgmt_cli add access-rule layer "Network" position top name "S2S-HQ-TO-BR" source
 
 > Pendiente de validación en laboratorio; revisar reglas, acceso implícito y ajustes VPN.
 
+## 12. Crear política de sucursal hacia sede
+
+**Objetivo:** Permitir HTTPS iniciado desde sucursal; el retorno de sesiones existentes es stateful.
+
+```bash
+mgmt_cli add access-rule layer "Network" position top name "S2S-BR-TO-HQ" source "S2S-BR-LAN" destination "S2S-HQ-LAN" service "https" action "Accept" vpn "S2S-HQ-BR" track.type "Log" -s id.txt
+```
+
+- **Parámetros / flags:** `source/destination`: invertidos; `vpn`: comunidad; `service https`: servicio específico; `action Accept`: permitir; `track.type Log`: log; `-s`: sesión.
+- **Caso de uso / precaución:** Usar solo si sucursal puede iniciar conexiones nuevas; no duplicar reglas solo para el retorno.
+- **Verificación:** `mgmt_cli show access-rulebase name Network -s id.txt`
+- **Referencia oficial:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Pendiente de validación en laboratorio; revisar reglas, acceso implícito y ajustes VPN.
+

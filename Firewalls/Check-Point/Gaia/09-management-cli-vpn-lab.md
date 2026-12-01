@@ -178,3 +178,18 @@ mgmt_cli add access-rule layer "Network" position top name "S2S-HQ-TO-BR" source
 
 > Not lab-verified; validate rules, implied access and VPN community settings.
 
+## 12. Create branch-to-HQ access rule
+
+**Purpose:** Permit new branch-initiated HTTPS sessions; return traffic for established sessions is stateful.
+
+```bash
+mgmt_cli add access-rule layer "Network" position top name "S2S-BR-TO-HQ" source "S2S-BR-LAN" destination "S2S-HQ-LAN" service "https" action "Accept" vpn "S2S-HQ-BR" track.type "Log" -s id.txt
+```
+
+- **Arguments / flags:** `source/destination`: reversed; `vpn`: community; `service https`: constrained; `action Accept`: allow; `track.type Log`: log; `-s`: session.
+- **Use case / caution:** Use only when new connections must be initiated from the branch; do not duplicate solely for return packets.
+- **Verify:** `mgmt_cli show access-rulebase name Network -s id.txt`
+- **Official reference:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Not lab-verified; validate rules, implied access and VPN community settings.
+
