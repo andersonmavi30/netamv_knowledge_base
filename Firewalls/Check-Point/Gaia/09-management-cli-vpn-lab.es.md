@@ -210,3 +210,18 @@ save config
 
 > Pendiente de validación en laboratorio; revisar versión e impacto.
 
+## 14. Publicar cambios aprobados de gestión
+
+**Objetivo:** Guardar cambios de objetos, NAT, comunidad VPN y reglas en la base de Security Management.
+
+```bash
+mgmt_cli publish -s id.txt
+```
+
+- **Parámetros / flags:** `publish`: publicar sesión API; `-s id.txt`: sesión con cambios; no instala políticas.
+- **Caso de uso / precaución:** Revisar todo lo pendiente, sobre todo orden NAT y dominios VPN; publicar afecta la base compartida.
+- **Verificación:** `mgmt_cli show vpn-community-meshed name S2S-HQ-BR -s id.txt`
+- **Referencia oficial:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Pendiente de validación en laboratorio; revisar versión e impacto.
+

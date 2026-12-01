@@ -210,3 +210,18 @@ save config
 
 > Not lab-verified; validate release and change impact.
 
+## 14. Publish approved management changes
+
+**Purpose:** Save object, NAT, community and access-rule changes to the Security Management database.
+
+```bash
+mgmt_cli publish -s id.txt
+```
+
+- **Arguments / flags:** `publish`: publish API session; `-s id.txt`: session with staged changes; does not itself install policy.
+- **Use case / caution:** Review all pending session changes first, especially NAT ordering and VPN domain changes; publishing affects shared management database.
+- **Verify:** `mgmt_cli show vpn-community-meshed name S2S-HQ-BR -s id.txt`
+- **Official reference:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Not lab-verified; validate release and change impact.
+
