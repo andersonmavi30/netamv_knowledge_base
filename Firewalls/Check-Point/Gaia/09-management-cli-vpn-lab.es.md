@@ -42,3 +42,18 @@ mgmt_cli add network name "S2S-HQ-LAN" subnet 10.10.10.0 subnet-mask 255.255.255
 
 > Pendiente de validación en laboratorio. Verificar contexto y permisos.
 
+## 3. Crear objeto de red de sucursal
+
+**Objetivo:** Crear objeto de red protegida de sucursal.
+
+```bash
+mgmt_cli add network name "S2S-BR-LAN" subnet 10.20.20.0 subnet-mask 255.255.255.0 -s id.txt
+```
+
+- **Parámetros / flags:** `add network`: nueva red; `subnet`: red remota; `subnet-mask`: máscara; `-s`: sesión.
+- **Caso de uso:** Usar red sucursal como dominio remoto y destino.
+- **Verificación:** `mgmt_cli show network name S2S-BR-LAN -s id.txt`
+- **Referencia oficial:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Pendiente de validación en laboratorio. Verificar contexto y permisos.
+

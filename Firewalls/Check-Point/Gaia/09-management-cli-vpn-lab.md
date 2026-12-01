@@ -42,3 +42,18 @@ mgmt_cli add network name "S2S-HQ-LAN" subnet 10.10.10.0 subnet-mask 255.255.255
 
 > Not lab-verified. Confirm context and privileges.
 
+## 3. Create branch network object
+
+**Purpose:** Create the remote branch protected subnet object.
+
+```bash
+mgmt_cli add network name "S2S-BR-LAN" subnet 10.20.20.0 subnet-mask 255.255.255.0 -s id.txt
+```
+
+- **Arguments / flags:** `add network`: add a network; `subnet`: remote network; `subnet-mask`: mask; `-s`: session.
+- **Use case:** Use branch subnet as remote encryption domain and destination.
+- **Verify:** `mgmt_cli show network name S2S-BR-LAN -s id.txt`
+- **Official reference:** https://sc1.checkpoint.com/documents/latest/APIs/
+
+> Not lab-verified. Confirm context and privileges.
+
