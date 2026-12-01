@@ -78,3 +78,8 @@ Incluye ambos equipos (sede y sucursal): requisitos, objetos de dirección, fase
 
 - [Fortinet: referencia CLI completa en una página](Firewalls/Fortinet/README.es.md)
 - [Palo Alto Networks: VPN sitio a sitio por CLI](Firewalls/Palo-Alto/PAN-OS/11-ipsec-site-to-site.es.md)
+
+## 🔐 Check Point: gestión por CLI y VPN
+
+- [Check Point — 15 recetas CLI, NAT y VPN IPsec sitio a sitio](Firewalls/Check-Point/Gaia/09-management-cli-vpn-lab.es.md)
+- [English guide](Firewalls/Check-Point/Gaia/09-management-cli-vpn-lab.md)
