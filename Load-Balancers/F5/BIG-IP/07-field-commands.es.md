@@ -129,3 +129,12 @@ tcpdump -nni 0.0:nnn -s0 host 192.0.2.10 and port 443
 - **Propósito:** Capturar tráfico de un host y puerto en todas las interfaces TMM.
 - **Flags:** `-nn` evita resolver nombres y servicios; `-i 0.0:nnn` escucha todas las VLAN TMM con detalles de flujo; `-s0` captura el paquete completo.
 - **Uso:** Confirmar si una conexión HTTPS entra al BIG-IP y sale hacia el servidor. Se ejecuta en Bash y se detiene con `Ctrl+C`.
+
+## Crear un health check HTTP
+
+```bash
+tmsh create ltm monitor http monitor_http_app defaults-from http interval 5 timeout 16 send "GET /health HTTP/1.1\r\nHost: app.example.com\r\nConnection: close\r\n\r\n" recv "200 OK"
+```
+
+- **Propósito:** Validar el endpoint `/health`.
+- **Parámetros:** `interval 5` sondea cada 5 segundos; `timeout 16` marca fallo tras 16 segundos; `send` y `recv` definen la solicitud y respuesta esperada.
