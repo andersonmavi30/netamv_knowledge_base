@@ -156,3 +156,12 @@ tmsh create ltm node node_app_01 address 10.10.20.11
 
 - **Purpose:** Register a reusable backend server.
 - **Parameters:** `node_app_01` is the object name and `address` defines its IP.
+
+## Create a pool with a health check
+
+```bash
+tmsh create ltm pool pool_https_app load-balancing-mode round-robin monitor monitor_https_app
+```
+
+- **Purpose:** Create the backend set and attach the HTTPS monitor.
+- **Parameters:** `round-robin` rotates connections; `monitor` assigns the health check.
