@@ -220,3 +220,13 @@ tmsh create net route default_route network default gw 192.0.2.1
 
 - **Propósito:** Definir el siguiente salto para destinos sin una ruta más específica.
 - **Parámetros:** `network default` representa `0.0.0.0/0` y `gw` define el gateway.
+
+## Guardar la configuración
+
+```bash
+tmsh save sys config
+```
+
+- **Propósito:** Persistir en disco los cambios de la configuración activa.
+- **Parámetros:** `save` guarda los cambios y `sys config` identifica la configuración de BIG-IP.
+- **Uso:** Evitar perder virtual servers, pools, monitores o rutas después de un reinicio.
