@@ -174,3 +174,12 @@ tmsh modify ltm pool pool_https_app members add { node_app_01:443 }
 
 - **Purpose:** Add the node and its HTTPS port to the pool.
 - **Parameters:** `members add` preserves existing members and appends `node_app_01:443`.
+
+## Create a virtual server
+
+```bash
+tmsh create ltm virtual vs_https_app destination 198.51.100.20:443 ip-protocol tcp pool pool_https_app profiles add { tcp clientssl http } source-address-translation { type automap }
+```
+
+- **Purpose:** Publish the HTTPS application through a VIP.
+- **Parameters:** `destination` defines VIP and port; `pool` selects the backends; `profiles add` applies TCP, Client SSL, and HTTP; `automap` uses a Self IP for SNAT.
