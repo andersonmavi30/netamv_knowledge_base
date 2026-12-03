@@ -193,3 +193,12 @@ tmsh create ltm snatpool snatpool_app members add { 10.10.30.10 10.10.30.11 }
 - **Purpose:** Create a source-IP set for connections toward the backends.
 - **Parameters:** `ltm snatpool` creates the object and `members add` appends translation addresses.
 - **Note:** On BIG-IP, `ltm snatpool` is the operational equivalent of an SNAT “IP pool.”
+
+## Assign the SNAT pool to the virtual server
+
+```bash
+tmsh modify ltm virtual vs_https_app source-address-translation { type snat pool snatpool_app }
+```
+
+- **Purpose:** Replace Automap with controlled SNAT pool addresses.
+- **Parameters:** `type snat` enables explicit SNAT and `pool snatpool_app` selects the address set.

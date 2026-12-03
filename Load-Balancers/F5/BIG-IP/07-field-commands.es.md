@@ -193,3 +193,12 @@ tmsh create ltm snatpool snatpool_app members add { 10.10.30.10 10.10.30.11 }
 - **Propósito:** Crear un conjunto de IP de origen para conexiones hacia los backends.
 - **Parámetros:** `ltm snatpool` crea el objeto y `members add` agrega las IP de traducción.
 - **Nota:** En BIG-IP, `ltm snatpool` es el equivalente operativo del “IP pool” para SNAT.
+
+## Asignar el SNAT pool al virtual server
+
+```bash
+tmsh modify ltm virtual vs_https_app source-address-translation { type snat pool snatpool_app }
+```
+
+- **Propósito:** Reemplazar Automap por las direcciones controladas del SNAT pool.
+- **Parámetros:** `type snat` activa SNAT explícito y `pool snatpool_app` selecciona el conjunto de IP.
