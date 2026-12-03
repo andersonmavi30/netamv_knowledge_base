@@ -147,3 +147,12 @@ tmsh create ltm monitor https monitor_https_app defaults-from https interval 5 t
 
 - **Purpose:** Validate application availability over TLS.
 - **Parameters:** `defaults-from https` inherits the base HTTPS monitor; `interval`, `timeout`, `send`, and `recv` control the check.
+
+## Create an LTM node
+
+```bash
+tmsh create ltm node node_app_01 address 10.10.20.11
+```
+
+- **Purpose:** Register a reusable backend server.
+- **Parameters:** `node_app_01` is the object name and `address` defines its IP.
