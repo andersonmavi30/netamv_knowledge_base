@@ -119,3 +119,13 @@ tmsh show sys cpu
 - **Parameters / flags:** show: runtime counters; sys cpu: system CPU utilization; release-dependent.
 - **Operational use:** Check CPU pressure during application traffic latency.
 - **Validation:** Not lab verified; confirm release and CLI context.
+
+## Traffic sniffer with tcpdump
+
+```bash
+tcpdump -nni 0.0:nnn -s0 host 192.0.2.10 and port 443
+```
+
+- **Purpose:** Capture traffic for one host and port across all TMM interfaces.
+- **Flags:** `-nn` disables name and service resolution; `-i 0.0:nnn` listens on all TMM VLANs with flow details; `-s0` captures complete packets.
+- **Use:** Confirm whether an HTTPS connection enters BIG-IP and leaves toward the server. Run from Bash and stop with `Ctrl+C`.
