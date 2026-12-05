@@ -138,3 +138,12 @@ tmsh create ltm monitor http monitor_http_app defaults-from http interval 5 time
 
 - **Purpose:** Validate the `/health` endpoint.
 - **Parameters:** `interval 5` probes every 5 seconds; `timeout 16` marks failure after 16 seconds; `send` and `recv` define the request and expected response.
+
+## Create an HTTPS health check
+
+```bash
+tmsh create ltm monitor https monitor_https_app defaults-from https interval 5 timeout 16 send "GET /health HTTP/1.1\r\nHost: app.example.com\r\nConnection: close\r\n\r\n" recv "200 OK"
+```
+
+- **Purpose:** Validate application availability over TLS.
+- **Parameters:** `defaults-from https` inherits the base HTTPS monitor; `interval`, `timeout`, `send`, and `recv` control the check.
