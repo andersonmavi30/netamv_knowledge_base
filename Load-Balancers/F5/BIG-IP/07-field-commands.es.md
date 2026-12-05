@@ -202,3 +202,12 @@ tmsh modify ltm virtual vs_https_app source-address-translation { type snat pool
 
 - **Propósito:** Reemplazar Automap por las direcciones controladas del SNAT pool.
 - **Parámetros:** `type snat` activa SNAT explícito y `pool snatpool_app` selecciona el conjunto de IP.
+
+## Crear una ruta estática
+
+```bash
+tmsh create net route route_backend_10_20 network 10.20.0.0/16 gw 10.10.10.1
+```
+
+- **Propósito:** Enviar una red remota por un gateway específico.
+- **Parámetros:** `network` define el prefijo de destino y `gw` el siguiente salto.
