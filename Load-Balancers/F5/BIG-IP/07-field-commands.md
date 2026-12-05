@@ -183,3 +183,13 @@ tmsh create ltm virtual vs_https_app destination 198.51.100.20:443 ip-protocol t
 
 - **Purpose:** Publish the HTTPS application through a VIP.
 - **Parameters:** `destination` defines VIP and port; `pool` selects the backends; `profiles add` applies TCP, Client SSL, and HTTP; `automap` uses a Self IP for SNAT.
+
+## Create a SNAT pool (IP pool)
+
+```bash
+tmsh create ltm snatpool snatpool_app members add { 10.10.30.10 10.10.30.11 }
+```
+
+- **Purpose:** Create a source-IP set for connections toward the backends.
+- **Parameters:** `ltm snatpool` creates the object and `members add` appends translation addresses.
+- **Note:** On BIG-IP, `ltm snatpool` is the operational equivalent of an SNAT “IP pool.”
