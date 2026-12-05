@@ -1,0 +1,22 @@
+---
+tags: [cli, aruba]
+validation: not-lab-verified
+---
+
+# show lldp neighbor-info
+
+[English](09-show-lldp-neighbor-info.md) · [Español](09-show-lldp-neighbor-info.es.md) · [Index](README.md)
+
+**Platform:** Aruba AOS-CX; verify syntax with the installed release.
+
+## Command
+
+```text
+show lldp neighbor-info
+```
+
+- **Purpose:** Inspect or validate operational network or security state.
+- **Arguments:** Replace values and interface names according to the target device.
+- **Use case:** Controlled troubleshooting and pre/post-change validation.
+
+> Not lab-verified; confirm exact syntax before production use.
