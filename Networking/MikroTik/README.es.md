@@ -9,3 +9,7 @@
 - [Interfaces](RouterOS/03-interfaces.es.md)
 - [Filtros prácticos](RouterOS/04-filters.es.md)
 - [Configuración](RouterOS/05-configuration.es.md)
+
+## Comandos adicionales
+
+[10 comandos adicionales](11-additional-commands/README.es.md)

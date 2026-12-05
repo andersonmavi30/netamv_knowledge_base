@@ -15,3 +15,7 @@ Comandos operativos PAN-OS con filtros, troubleshooting, interfaces, VPN, config
 
 - [Guía VPN IPsec paso a paso por CLI — PAN-OS](PAN-OS/11-ipsec-site-to-site.es.md)
 - [English version](PAN-OS/11-ipsec-site-to-site.md)
+
+## Comandos adicionales
+
+[10 comandos adicionales](11-additional-commands/README.es.md)

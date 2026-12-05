@@ -17,3 +17,7 @@ display version
 - [Operational filters](VRP/04-filters.md)
 - [Configuration](VRP/05-configuration.md)
 - [Additional operations](VRP/06-operations.md)
+
+## Additional commands
+
+[10 additional commands](11-additional-commands/README.md)

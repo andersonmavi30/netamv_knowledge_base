@@ -2162,3 +2162,6 @@ diagnose sniffer packet any 'host 10.10.10.10 and host 10.20.20.10' 4 10 a
 
 ---
 
+## Comandos adicionales
+
+[10 comandos adicionales](11-additional-commands/README.es.md)

@@ -17,3 +17,7 @@ CLI references for classic Cisco IOS, IOS XE and Nexus NX-OS, maintained separat
 [CLI reference](NX-OS/README.md) · [Show](NX-OS/01-show.md) · [Interfaces](NX-OS/03-interfaces.md) · [Layer 2](NX-OS/06-operations.md) · [Routing](NX-OS/07-field-commands.md)
 
 **Note:** verify version and syntax with `show version` and `?`. Pending lab verification.
+
+## Additional commands
+
+[10 additional commands](11-additional-commands/README.md)

@@ -17,3 +17,7 @@ Comandos de Cisco IOS clásico, IOS XE y Nexus NX-OS, separados por sistema oper
 [Referencia CLI](NX-OS/README.es.md) · [Consultas](NX-OS/01-show.es.md) · [Interfaces](NX-OS/03-interfaces.es.md) · [Capa 2](NX-OS/06-operations.es.md) · [Enrutamiento](NX-OS/07-field-commands.es.md)
 
 **Nota:** valida versiones y sintaxis con `show version` y `?`. Pendiente de verificación en laboratorio.
+
+## Comandos adicionales
+
+[10 comandos adicionales](11-additional-commands/README.es.md)
