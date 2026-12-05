@@ -165,3 +165,12 @@ tmsh create ltm pool pool_https_app load-balancing-mode round-robin monitor moni
 
 - **Purpose:** Create the backend set and attach the HTTPS monitor.
 - **Parameters:** `round-robin` rotates connections; `monitor` assigns the health check.
+
+## Add a pool member
+
+```bash
+tmsh modify ltm pool pool_https_app members add { node_app_01:443 }
+```
+
+- **Purpose:** Add the node and its HTTPS port to the pool.
+- **Parameters:** `members add` preserves existing members and appends `node_app_01:443`.
