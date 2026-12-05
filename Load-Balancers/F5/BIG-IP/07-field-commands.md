@@ -129,3 +129,12 @@ tcpdump -nni 0.0:nnn -s0 host 192.0.2.10 and port 443
 - **Purpose:** Capture traffic for one host and port across all TMM interfaces.
 - **Flags:** `-nn` disables name and service resolution; `-i 0.0:nnn` listens on all TMM VLANs with flow details; `-s0` captures complete packets.
 - **Use:** Confirm whether an HTTPS connection enters BIG-IP and leaves toward the server. Run from Bash and stop with `Ctrl+C`.
+
+## Create an HTTP health check
+
+```bash
+tmsh create ltm monitor http monitor_http_app defaults-from http interval 5 timeout 16 send "GET /health HTTP/1.1\r\nHost: app.example.com\r\nConnection: close\r\n\r\n" recv "200 OK"
+```
+
+- **Purpose:** Validate the `/health` endpoint.
+- **Parameters:** `interval 5` probes every 5 seconds; `timeout 16` marks failure after 16 seconds; `send` and `recv` define the request and expected response.
