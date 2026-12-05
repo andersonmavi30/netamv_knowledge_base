@@ -220,3 +220,13 @@ tmsh create net route default_route network default gw 192.0.2.1
 
 - **Purpose:** Define the next hop for destinations without a more specific route.
 - **Parameters:** `network default` represents `0.0.0.0/0` and `gw` defines the gateway.
+
+## Save the configuration
+
+```bash
+tmsh save sys config
+```
+
+- **Purpose:** Persist active configuration changes to disk.
+- **Parameters:** `save` writes changes and `sys config` identifies the BIG-IP configuration.
+- **Use:** Prevent loss of virtual servers, pools, monitors, or routes after a reboot.
