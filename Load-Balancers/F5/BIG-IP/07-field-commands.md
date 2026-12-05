@@ -211,3 +211,12 @@ tmsh create net route route_backend_10_20 network 10.20.0.0/16 gw 10.10.10.1
 
 - **Purpose:** Send a remote network through a specific gateway.
 - **Parameters:** `network` defines the destination prefix and `gw` the next hop.
+
+## Create the default route
+
+```bash
+tmsh create net route default_route network default gw 192.0.2.1
+```
+
+- **Purpose:** Define the next hop for destinations without a more specific route.
+- **Parameters:** `network default` represents `0.0.0.0/0` and `gw` defines the gateway.
