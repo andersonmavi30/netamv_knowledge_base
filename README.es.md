@@ -24,7 +24,9 @@
     - [RHEL / Rocky Linux / AlmaLinux / Fedora](Servers/Linux/Networking/RHEL-Rocky-AlmaLinux-Fedora/README.es.md)
     - [Debian / Ubuntu Server](Servers/Linux/Networking/Debian-Ubuntu-Server/README.es.md)
   - ↳ [Windows Server · PowerShell](Servers/Windows-Server/README.es.md) — interfaces, rutas, DNS, conectividad TCP, servicios y registros de eventos
-- 📦 **Virtualización** *(próximamente)*
+-   - 🖥️ **[Virtualización](Virtualization/README.es.md)**
+    - [Proxmox VE](Virtualization/Proxmox/README.es.md)
+    - [VMware ESXi](Virtualization/VMware-ESXi/README.es.md)
 - ⚙️ **[NetDevOps & Network Automation - DevNet](NetDevOps/README.es.md)**
   - ↳ [Python](NetDevOps/Python/README.es.md)
   - ↳ [Git](NetDevOps/Git/README.es.md)

@@ -24,7 +24,9 @@
     - [RHEL / Rocky Linux / AlmaLinux / Fedora](Servers/Linux/Networking/RHEL-Rocky-AlmaLinux-Fedora/README.md)
     - [Debian / Ubuntu Server](Servers/Linux/Networking/Debian-Ubuntu-Server/README.md)
   - ↳ [Windows Server · PowerShell](Servers/Windows-Server/README.md)
-- 📦 **Virtualization** *(planned)*
+-   - 🖥️ **[Virtualization](Virtualization/README.md)**
+    - [Proxmox VE](Virtualization/Proxmox/README.md)
+    - [VMware ESXi](Virtualization/VMware-ESXi/README.md)
 - ⚙️ **[NetDevOps & Network Automation - DevNet](NetDevOps/README.md)**
   - ↳ [Python](NetDevOps/Python/README.md)
   - ↳ [Git](NetDevOps/Git/README.md)
