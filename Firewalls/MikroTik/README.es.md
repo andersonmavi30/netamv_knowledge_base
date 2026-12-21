@@ -1,8 +1,10 @@
 # MikroTik — RouterOS
 
-[🇬🇧 English](README.md) · [🇨🇴 Español](README.es.md) · [↩ Networking](../README.es.md)
+[🇬🇧 English](README.md) · [🇨🇴 Español](README.es.md) · [↩ Firewalls](../README.es.md)
 
 **Versión orientativa:** 7.x. Revisar sintaxis y funcionalidades por modelo.
+
+MikroTik queda organizado aquí como plataforma de firewall y seguridad de red porque RouterOS incluye firewall stateful, NAT, VPN y controles de routing.
 
 - [Consultas y estado](RouterOS/01-show.es.md)
 - [Diagnóstico](RouterOS/02-troubleshooting.es.md)
